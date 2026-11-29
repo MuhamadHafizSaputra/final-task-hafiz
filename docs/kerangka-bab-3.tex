@@ -1,4 +1,4 @@
-% Dokumen kerja untuk pembaruan kerangka Bab 3 proposal.
+%Dokumen kerja untuk pembaruan kerangka Bab 3 proposal.
 \documentclass[12pt,a4paper]{report}
 \usepackage[margin=3cm]{geometry}
 \renewcommand{\chaptername}{Bab}
@@ -47,11 +47,23 @@ lintasan tertunda dari tag lama tetap tersimpan untuk penelusuran di luar
 riwayat bobot resmi. Pengiriman ulang data yang sama tidak menambah catatan
 bobot resmi.
 
-\subsection{Perancangan Aplikasi dan Basis Data}
-Rancang alur pengelolaan profil, pengisian catatan pemeliharaan, penggantian
-tag, dan penelusuran riwayat bobot. Siapkan diagram relasi entitas yang
+\subsection{Perancangan Basis Data}
+Siapkan diagram relasi entitas yang
 menunjukkan hubungan antara identitas tetap domba, penugasan tag beserta masa
 berlakunya, catatan pemeliharaan, lintasan, dan catatan bobot resmi.
+
+\subsection{Perancangan Antarmuka Pengguna}
+Turunkan alur penggunaan dan sketsa layar aplikasi dari kebutuhan pada
+Subbab~3.2.1. Rancang tampilan untuk mengelola profil domba, menyimpan dan
+menelusuri catatan pemeliharaan, mengganti tag RFID, serta melihat riwayat
+bobot pada profil yang sama.
+
+Pada alur penggantian tag, tampilkan profil yang dipilih dan hasil
+pemindaian tag baru sebelum operator menyimpan perubahan. Rancang juga
+tampilan status unggahan yang belum selesai ketika status tersebut diketahui
+aplikasi. Luaran tahap ini berupa alur penggunaan dan sketsa layar yang
+akan digunakan sebagai acuan implementasi serta pengujian fungsional dan
+pengujian menyeluruh dari timbangan hingga aplikasi.
 
 \subsection{Perancangan Integrasi Timbangan dan Rekonsiliasi}
 Rancang format data lintasan, penomoran sampel, pemeriksaan kelengkapan,
@@ -94,8 +106,10 @@ sebelum unggahan lintasan A selesai. Timbang dengan tag B, selesaikan
 unggahan lintasan A, lalu kirim ulang lintasan tersebut. Periksa bahwa
 lintasan A tetap dapat ditelusuri dengan tag dan waktu ukur asal, bobot
 resmi hanya bertambah satu dari lintasan B, dan pengiriman ulang menghasilkan
-nol duplikasi. Uji pula unggahan sebagian, konflik penugasan tag, serta
-waktu pengukuran yang meragukan.
+nol duplikasi. Saat aplikasi mengetahui bahwa unggahan belum selesai,
+periksa kesesuaian status yang ditampilkan kepada operator dengan keadaan
+unggahan. Uji pula unggahan sebagian, konflik penugasan tag, serta waktu
+pengukuran yang meragukan.
 \end{enumerate}
 Jumlah domba, jumlah pengulangan, prosedur kalibrasi, aturan deteksi bobot
 stabil, dan ambang galat masih perlu disepakati sebelum pengujian.
