@@ -204,6 +204,7 @@ Aturan berikut dirumuskan dari pola penulisan pada `examples/contoh_proposal.pdf
 3. **Tanyakan sebelum membuat pilihan besar:** Mintalah konfirmasi pengguna sebelum mengambil keputusan yang mengubah klaim kebaruan atau cakupan penelitian.
 4. **Validasi setiap pernyataan:** Beri label atau peringatan jika sebuah pernyataan teknis melampaui apa yang sebenarnya dilaporkan dalam makalah yang dikutip.
 5. **Konteks Proyek:** Gunakan `docs/project-handoff-context.md` sebagai referensi utama untuk judul, latar belakang, cakupan, dan detail teknis proyek ini.
+6. **Tinjau setiap keputusan pengguna secara kritis.** Periksa dasar keputusan, kesesuaiannya dengan tujuan penelitian dan pedoman, serta dampaknya pada cakupan, kelayakan, dan pengujian. Jika ada kelemahan, jelaskan alasan dan konsekuensinya secara konkret, lalu ajukan alternatif jika relevan. Jika keputusan sudah layak, lanjutkan sesuai arahan pengguna. Sampaikan hasil penilaian secara proporsional terhadap dampak keputusan.
 
 ---
 
