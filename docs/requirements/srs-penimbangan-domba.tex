@@ -1,0 +1,274 @@
+% !TeX program = pdflatex
+% Dokumen mandiri. Jalankan pdflatex dua kali untuk mengisi daftar isi dan rujukan.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{array,tabularx,booktabs,xcolor,tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=teal!55!black,urlcolor=teal!55!black,
+  pdftitle={Spesifikasi kebutuhan perangkat lunak sistem penimbangan dan pencatatan domba}]{hyperref}
+\renewcommand{\contentsname}{Daftar isi}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2em}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{ink}{HTML}{224D47}
+\newcommand{\pagepart}[1]{\clearpage\section{#1}}
+\newcommand{\minor}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\entry}[3]{\par\smallskip\noindent\hypertarget{#1}{\textcolor{ink}{\bfseries #1}}\quad\textbf{#2.} #3\par}
+\newcommand{\idref}[1]{\hyperlink{#1}{\mbox{#1}}}
+\newcommand{\src}[1]{\nolinkurl{#1}}
+\renewcommand{\arraystretch}{1.18}
+\begin{document}
+{\small\bfseries\color{ink} UGM \enspace / \enspace PROYEK KOLABORATIF \enspace / \enspace DRAF 0.1}
+\par\bigskip
+{\LARGE\bfseries Spesifikasi Kebutuhan Perangkat Lunak\par}
+{\Large Aplikasi dan layanan pencatatan domba\\terintegrasi timbangan IoT\par}
+\medskip
+\textit{Software Requirements Specification} (SRS) \hfill 30 November 2026
+\par\smallskip\hrule
+\section{Tujuan dan batas produk}
+Peternak perlu dapat membuka satu profil domba untuk menemukan catatan pemeliharaan dan hasil timbang meskipun tag identifikasi frekuensi radio (RFID) domba telah diganti. SRS ini menetapkan kebutuhan pekerjaan Hafiz pada aplikasi seluler, layanan dan basis data. Timbangan berbasis \textit{Internet of Things} (IoT) milik tim menyediakan data melalui kontrak integrasi.
+
+Dokumen ini ditujukan kepada Hafiz dan Lutfi untuk menyepakati antarmuka, kepada peternak mitra untuk meninjau alur penggunaan, serta kepada penguji untuk membandingkan hasil aktual dengan hasil yang diharapkan. Judul dokumen menjelaskan produk. Judul tugas akhir masih menunggu kesepakatan.
+
+\textbf{Batas penerimaan.} Prototipe mencakup profil dan catatan pemeliharaan individu, integrasi timbangan, penugasan tag serta rekonsiliasi unggahan. Marketplace, transaksi, alur pembeli dan konfirmasi manual identitas lintasan tertahan merupakan pengembangan lanjutan. Pertambahan bobot badan harian, situs web tersendiri dan tampilan bobot langsung di ponsel masih berupa opsi.
+
+\textbf{Cara membaca.} Kebutuhan bernomor menetapkan perilaku yang diuji. Skenario U-01 dan seterusnya menyediakan bukti penerimaan. Angka kerja dan keputusan terbuka pada bagian terakhir perlu divalidasi sebelum dipakai sebagai ambang kelulusan.
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+
+\pagepart{Konteks sistem dan tanggung jawab}
+Peternak memilih profil melalui ponsel dan membawa domba ke timbangan. Perangkat dapat menyelesaikan pengukuran lokal saat jaringan putus. Pemindaian tag atas permintaan aplikasi memerlukan hubungan aktif dengan perangkat yang dipilih.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw=ink,rounded corners=2pt,
+ fill=ink!4,text width=4.2cm,align=center,inner sep=6pt,font=\small},
+ lab/.style={font=\scriptsize,fill=white,align=center,inner sep=2pt},line/.style={thick,draw=ink}]
+ \node[box] (dev) at (0,0) {\textbf{Timbangan / ESP32}\\RFID, sensor, layar dan microSD};
+ \node[box] (mobile) at (8.3,0) {\textbf{Aplikasi peternak}\\Expo / React Native};
+ \node[box] (ingest) at (0,-2.5) {\textbf{Antarmuka perangkat}\\Supabase PostgREST};
+ \node[box] (api) at (8.3,-2.5) {\textbf{Layanan aplikasi}\\Next.js / API};
+ \node[box] (data) at (4.15,-4.6) {\textbf{Rekonsiliasi dan data}\\Supabase / PostgreSQL};
+ \draw[line,<->] (dev)--node[lab]{HTTPS\\lintasan, bukti simpan, pindai} (ingest);
+ \draw[line,<->] (mobile)--node[lab]{profil, permintaan pindai,\\catatan dan riwayat} (api);
+ \draw[line,<->] (ingest.south)--(data.west);
+ \draw[line,<->] (api.south)--(data.east);
+\end{tikzpicture}
+\caption{Jalur pertukaran data pada rancangan prototipe. Panah dua arah mencakup permintaan dan tanggapan.}
+\label{fig:arsitektur}
+\end{figure}
+
+\minor{Pembagian kerja}
+\textbf{Hafiz} merancang kontrak unggah dan permintaan pindai, mengembangkan aplikasi, basis data, layanan penerimaan dan rekonsiliasi, serta menguji perilaku perangkat lunak. \textbf{Lutfi} mengembangkan platform timbang, akuisisi ESP32, pembacaan RFID, deteksi keberadaan dan stabilitas, penyimpanan lokal serta umpan balik timbangan. Keduanya memeriksa pertukaran pesan, urutan kejadian saat jaringan putus dan hasil uji integrasi. Peternak mitra menunjukkan alur lapangan dan menilai apakah status pada layar dapat dipahami.
+
+\minor{Lingkungan operasi}
+Rancangan perangkat menggunakan platform Youta, sel beban berkapasitas nominal 300~kg dan HX711, pembaca WL-134 (134,2~kHz), sensor inframerah E3Z-T81, jam DS3231, microSD serta LCD $20\times4$. Kapasitas nominal sensor hanya menjelaskan rencana perangkat. Rentang ukur dan galat yang dapat diterima perlu dibuktikan terhadap timbangan acuan. API berarti antarmuka pemrograman aplikasi. HTTPS digunakan pada jalur perangkat ke layanan.
+
+\pagepart{Profil domba dan catatan pemeliharaan}
+\entry{PR-01}{Akses profil}{Setelah masuk, peternak harus dapat membuat, menemukan kembali, membuka dan memperbarui profil domba dalam cakupan aksesnya. Sistem memberikan identitas tetap sejak profil dibuat, termasuk ketika tag pertama belum dipasang. Perubahan nama, ciri pengenal atau tag mempertahankan identitas ini.}
+\entry{PR-02}{Kesehatan}{Peternak harus dapat menyimpan tanggal kejadian, jenis kejadian atau tindakan, dan keterangannya pada domba terpilih. Untuk pencatatan vaksinasi, peternak dapat menyebutkan jenis vaksin dan tanggal pemberian.}
+\entry{PR-03}{Pemberian pakan}{Peternak harus dapat menyimpan tanggal pemberian dan jenis pakan untuk domba terpilih. Bila jumlah dicatat, aplikasi harus memasangkannya dengan satuan dan memeriksa bahwa nilainya positif.}
+\entry{PR-04}{Reproduksi}{Peternak harus dapat mencatat jenis dan tanggal peristiwa reproduksi pada profil yang sesuai, misalnya perkawinan, pemeriksaan kebuntingan atau kelahiran. Keterangan peristiwa harus dapat dibuka kembali bersama tanggalnya.}
+\entry{PR-05}{Riwayat pemeliharaan}{Pada profil terpilih, aplikasi harus menyajikan kembali jenis, tanggal dan isi catatan yang disimpan. Peternak harus dapat menelusuri urutannya menurut tanggal kejadian. Catatan mengikuti identitas tetap setelah penggantian tag.}
+\entry{PR-06}{Riwayat bobot}{Peternak harus dapat menemukan hasil resmi pada profilnya menurut waktu pengukuran, beserta bobot dalam kg dan sumber timbangan. Ketika data sebelumnya telah tersimpan, penggantian atau pelepasan tag mempertahankan seluruh bobot resmi tersebut.}
+\entry{PR-07}{Grafik bobot individual}{Pada profil domba, peternak dapat beralih antara daftar dan grafik bobot resmi. Grafik menampilkan waktu ukur dan bobot dalam kilogram. Seluruh titik mengikuti identitas tetap domba, termasuk hasil resmi sebelum dan sesudah penggantian tag. Jika belum ada bobot resmi, aplikasi menampilkan keadaan kosong.}
+
+\minor{Alur layar yang diperiksa}
+Peternak masuk, memilih domba dari daftar, lalu memeriksa identitas pada layar profil sebelum membuka formulir. Formulir menampilkan profil sasaran, kategori dan tanggal kejadian serta isian sesuai kategori. Setelah penyimpanan berhasil, entri dapat dibuka kembali dari profil yang sama. Jika isian wajib kosong atau penyimpanan gagal, aplikasi menunjukkan penyebab yang diketahui dan memberi kesempatan memperbaiki atau mengulangi penyimpanan.
+
+\textbf{Contoh uji.} Peternak mencatat pemberian rumput pada hari Senin, vaksinasi pada hari Rabu dan kelahiran pada hari Jumat untuk domba D1. Saat membuka D1 setelah tag berubah, ketiga catatan harus memuat tanggal kejadian semula. Saat membuka D2, tidak satu pun dari ketiga catatan itu muncul. Contoh ini merupakan data uji.
+
+\pagepart{Kontrak aplikasi dengan layanan}
+Peternak menggunakan aplikasi Expo / React Native. Layanan aplikasi mengikat operasi pada akun yang sedang masuk. Operasi berikut menjelaskan masukan, pemeriksaan dan keluaran untuk implementasi Hafiz. Nama rute dan bentuk respons dapat dipilih saat implementasi selama perilaku ini dapat diperiksa dari klien.
+
+\begin{table}[ht]\centering\small
+\caption{Operasi aplikasi dan respons layanan yang dapat diuji}\label{tab:api}
+\begin{tabularx}{\linewidth}{@{}L{3.15cm}YY@{}}\toprule
+Operasi & Masukan dan pemeriksaan & Keluaran yang dipakai aplikasi\\\midrule
+Masuk dan keluar & Bukti identitas melalui mekanisme yang disepakati. Setiap operasi terlindungi memeriksa sesi. & Akses ke daftar domba akun. Saat sesi berakhir, aplikasi meminta masuk kembali.\\
+Daftar dan detail profil & Akun aktif, ID profil bila membuka detail. Saring berdasarkan cakupan akses. & Daftar domba yang boleh dilihat, detail pengenal domba dan tag aktif jika ada. Daftar kosong dapat dibedakan dari kegagalan memuat.\\
+Buat atau ubah profil & Ciri pengenal, ID profil untuk perubahan. Pertahankan ID tetap saat data deskriptif berubah. & Profil tersimpan yang dapat dibuka kembali. Kesalahan menunjuk isian atau masalah akses.\\
+Simpan dan baca catatan & ID profil, kategori, tanggal, rincian kategori. Periksa isian dan akses pada profil sasaran. & Entri tersimpan dengan ID dan profilnya, atau alasan gagal. Riwayat menyajikan tanggal kejadian.\\
+Pindai dan simpan penugasan & ID perangkat, profil, permintaan serta konteks penugasan yang akan diubah. Periksa kembali hasil pindai dan keadaan profil saat menyimpan. & Status kesiapan, kode yang perlu diperiksa, hasil pemasangan atau konflik yang meminta peternak memeriksa profil kembali.\\
+Ambil riwayat bobot & ID profil dan akun berwenang. Ambil keputusan resmi untuk identitas domba tetap. & Waktu ukur, nilai, satuan dan sumber. Daftar kosong ditampilkan bila belum ada bobot resmi.\\\bottomrule
+\end{tabularx}\end{table}
+
+\entry{AP-01}{Sesi berakhir}{Setelah peternak keluar atau sesi berakhir, permintaan terlindungi harus meminta autentikasi kembali. Saat pengguna berganti akun, aplikasi harus memuat ulang profil sesuai akun baru dan membersihkan tampilan data akun sebelumnya.}
+\entry{AP-02}{Kepastian penyimpanan}{Aplikasi hanya menampilkan perubahan sebagai tersimpan setelah layanan mengonfirmasinya. Jika respons hilang setelah penyimpanan catatan, percobaan ulang tindakan yang sama harus mengenali entri sebelumnya. Dua kegiatan yang memang dibuat terpisah tetap boleh memiliki tanggal dan isi yang sama.}
+
+\pagepart{Pemindaian dan siklus penugasan RFID}
+\entry{TG-01}{Memulai permintaan}{Dari profil, peternak memilih \textit{Pasang tag pertama} atau \textit{Ganti tag RFID}, memilih perangkat dan menekan \textit{Pindai tag baru}. Layanan membuat permintaan beridentitas unik dengan batas berlaku. Aplikasi menampilkan \textit{Memeriksa koneksi timbangan}.}
+\entry{TG-02}{Konfirmasi kesiapan}{ESP32 memeriksa permintaan melalui HTTPS. Jika sedang bebas, ESP32 mengakui permintaan dan masuk mode pindai. Baru setelah jawaban itu, aplikasi menunjukkan \textit{Timbangan terhubung} dan meminta peternak mendekatkan tag. Saat menimbang, perangkat menjawab sibuk dan meneruskan pengukuran.}
+\entry{TG-03}{Hasil, batal dan kedaluwarsa}{Hasil satu kode tag harus terikat pada identitas permintaan dan perangkat. Aplikasi menampilkan kode untuk diperiksa. Saat tidak ada respons hingga masa berlaku berakhir, tampilkan \textit{Timbangan belum merespons} dan \textit{Coba lagi}. Pembatalan, hasil yang terlambat, atau hasil milik permintaan lain tidak boleh mengubah profil. Setelah membaca, menerima pembatalan, atau mencapai batas waktu lokal, perangkat kembali ke mode timbang. Pemindaian ini tidak membuat lintasan.}
+\entry{TG-04}{Pemasangan pertama}{Saat peternak menekan \textit{Simpan}, layanan memeriksa hak akses serta keadaan profil dan ketersediaan tag kembali. Jika profil belum memiliki tag aktif dan tag tersedia, layanan membuat satu penugasan dengan profil, tag, waktu mulai dan pelaku perubahan.}
+\entry{TG-05}{Penggantian serentak}{Pada satu transaksi, layanan harus mengakhiri penugasan lama dan memulai penugasan baru pada profil yang sama dengan satu waktu efektif. Jika pemeriksaan gagal atau penugasan telah berubah sejak profil dibuka, operasi gagal secara utuh. Dua peternak yang bersamaan memilih satu tag untuk dua domba tidak dapat sama-sama berhasil.}
+\entry{TG-06}{Pelepasan dan penggunaan kembali}{Peternak berakses dapat memilih \textit{Lepas tag RFID} pada profil asal. Sistem mencatat waktu akhir dan pelaku serta menyimpan penugasan historis. Setelah pelepasan berhasil, tag tersedia untuk domba lain. Penugasan baru mendapat identitas riwayat tersendiri, termasuk saat kode fisik yang sama kembali ke domba semula.}
+
+\minor{Batas waktu penugasan}
+Gunakan konvensi interval $[mulai, akhir)$ untuk menentukan hasil tepat pada waktu penggantian. Penugasan baru berlaku sejak waktu efektif, sedangkan penugasan lama berakhir tepat saat itu. Satu tag hanya boleh dimiliki satu domba pada suatu waktu, dan satu domba hanya memiliki satu tag RFID aktif untuk penimbangan. Jika bukti waktu tidak cukup untuk memilih interval, simpan lintasan dengan alasan penahanan.
+
+\pagepart{Kontrak integrasi dengan timbangan}
+TB-01 hingga TB-06 menjelaskan perilaku perangkat yang diperlukan untuk menafsirkan data dan menguji integrasi. Lutfi menangani perangkat tegar dan gerbang otomatis. Bagi perangkat lunak Hafiz, gerbang tetap terbuka selama timbangan belum memperoleh bobot akhir. Selama itu, layanan tidak boleh menafsirkan kehadiran domba, lewatnya waktu atau posisi gerbang sebagai bukti bahwa bobot telah diterima.
+\entry{TB-01}{Sesi dan lintasan}{Peternak memulai sesi penimbangan. Satu sesi dapat memuat banyak lintasan. Saat domba memasuki platform, perangkat memeriksa keberadaan melalui inframerah dan ambang beban serta membaca tag. Jika tag belum terbaca atau beberapa kode membingungkan, ulangi pembacaan. Setelah satu kode terkonfirmasi, mulai satu lintasan dengan identitas tetap.}
+\entry{TB-02}{Akuisisi lokal}{Perangkat harus memberi nomor urut dan waktu pada sampel, menyimpan bacaan mentah ke microSD dengan identitas lintasan dan menampilkan bobot berjalan pada LCD. Perekaman dan pemilihan bobot lokal tetap berjalan ketika jaringan terputus.}
+\entry{TB-03}{Evaluasi jendela}{ESP32 harus memeriksa jendela sampel berurutan dengan konfigurasi penyaringan dan aturan stabilitas yang dapat diidentifikasi. Rancangan awal menggunakan 10 sampel/s dan jendela geser 2~s (20 sampel), diperiksa setiap sampel baru. Validasi harus membedakan pembacaan stabil saat domba sepenuhnya di atas platform dari beban parsial yang juga tampak stabil.}
+\entry{TB-04}{Penimbangan belum stabil}{Selama domba masih ditimbang, jika belum ada jendela yang memenuhi syarat dalam interval peringatan, perangkat memberi isyarat timbang ulang dan memulai lagi penghitung peringatan. Pengambilan sampel berlanjut dengan ID lintasan yang sama. Nilai awal interval adalah 10~s.}
+\entry{TB-05}{Penerimaan lokal}{Ketika satu jendela memenuhi aturan yang digunakan, perangkat mengakhiri lintasan berhasil, menampilkan bobot akhir pada LCD, memberi isyarat penerimaan dan memasukkan data lengkap ke antrean. Peternak tetap memperoleh umpan balik lokal saat luring. Sistem menyimpan nomor sampel jendela terpilih, bobot dan versi aturan yang digunakan.}
+\entry{TB-06}{Ketahanan antrean}{Gangguan koneksi atau mulai ulang perangkat harus mempertahankan lintasan yang sudah masuk antrean beserta tag asli, waktu, sampel dan hasil lokalnya. Kegagalan menulis ke microSD harus dapat diketahui peternak. Perangkat hanya boleh melepaskan salinan lokal setelah menerima bukti simpan yang cocok sesuai \idref{UP-04}.}
+
+\minor{Batas validasi perangkat}
+Peringatan periodik sendiri tidak menghasilkan lintasan gagal. Jika domba pergi sebelum ada bobot akhir, layanan hanya dapat mencatat keadaan yang benar-benar dilaporkan perangkat. Bila perangkat melaporkan percobaan gagal atau kehabisan waktu, layanan menyimpan bukti dan alasan menurut \idref{RK-03}. Keputusan gerak gerbang sesudah bobot akhir berada pada rancangan perangkat.
+
+\pagepart{Kontrak unggah dan pemulihan koneksi}
+Perangkat mengunggah lintasan ke Supabase PostgREST melalui HTTPS. Kontrak berikut menyatakan makna data dan respons. Nama kolom, alamat layanan, format pesan serta pemicu rekonsiliasi akan disepakati Hafiz dan Lutfi.
+
+\begin{table}[ht]\centering\small
+\caption{Isi logis pertukaran data lintasan}\label{tab:kontrak}
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}YY@{}}\toprule
+Bagian & Isi minimum & Pemeriksaan penerima\\\midrule
+Identitas & ID perangkat, sesi dan lintasan, tag RFID asli, versi kontrak. & Perangkat berwenang. ID lintasan tetap sama saat dikirim ulang.\\
+Waktu & Waktu pengukuran, status jam, waktu atau urutan temporal tiap sampel sesuai kontrak. & Layanan merekam waktu penerimaan tersendiri dan mempertahankan waktu asli.\\
+Sampel & Nomor awal dan akhir yang diharapkan, nomor dan nilai mentah tiap sampel berikut satuannya. & Periksa rentang, urutan logis, nomor hilang serta kesamaan nilai bila nomor berulang.\\
+Penutupan & Hasil lokal beserta alasan jika gagal. Jika diterima, sertakan jendela, nilai akhir dalam kg dan versi aturan. & Batas jendela berada dalam rentang. Periksa konsistensi hasil dan kelengkapan bukti yang disyaratkan.\\
+Tanggapan & Identitas lintasan, status penerimaan dan bukti simpan setelah penyimpanan lengkap berhasil. & Perangkat membedakan data sebagian, tersimpan, konflik, dan kegagalan komunikasi.\\\bottomrule
+\end{tabularx}\end{table}
+
+\entry{UP-01}{Pengiriman bertahap}{Layanan harus dapat merakit bagian yang tiba terpisah atau tidak berurutan menurut ID lintasan dan nomor sampel. Selama penutup atau sampel yang diharapkan belum lengkap, pertahankan data yang telah diterima dan tandai menunggu. Aplikasi menampilkan unggahan tertunda bila status itu telah diketahui.}
+\entry{UP-02}{Pengiriman ulang}{Setelah koneksi pulih, ESP32 dapat mengirim ulang seluruh lintasan tersangga. Nomor yang sama dengan isi identik menggunakan rekaman yang sudah ada. Ini juga berlaku saat respons hilang setelah penyimpanan server berhasil.}
+\entry{UP-03}{Isi bertentangan}{Jika ID lintasan atau nomor sampel yang sama membawa identitas, nilai atau hasil yang berbeda, layanan harus mempertahankan bukti awal, menandai konflik untuk pemeriksaan dan menahan data yang disengketakan. Perangkat mempertahankan salinannya.}
+\entry{UP-04}{Bukti simpan tahan gangguan}{Layanan hanya boleh mengonfirmasi penyimpanan lengkap setelah bukti lintasan tersimpan secara persisten dan konsisten. Bukti harus terikat pada lintasan yang dikirim. Perangkat dapat menghapus antrean untuk lintasan itu meskipun keputusan identitas menahan bobot di luar riwayat resmi.}
+
+\pagepart{Aturan rekonsiliasi dan riwayat resmi}
+\entry{RK-01}{Kelayakan}{Layanan hanya boleh mencatat satu bobot resmi jika lintasan lengkap, konsisten dan valid, waktu pengukurannya tepercaya serta tepat satu penugasan tag cocok pada waktu ukur. Penugasan yang cocok itu sendiri harus masih aktif saat keputusan pencatatan dibuat.}
+\entry{RK-02}{Serialisasi keputusan}{Pemeriksaan kelayakan, pengaitan dengan profil dan pencatatan bobot harus konsisten terhadap penggantian tag yang berjalan bersamaan. Jika bobot resmi sudah tersimpan sebelum penggantian, bobot tetap di profil asal. Jika penggantian tersimpan lebih dahulu, lintasan lama ditahan.}
+\entry{RK-03}{Bukti dan alasan}{Untuk lintasan lengkap yang ditahan, simpan data asli, hasil lokal dan alasan, misalnya penugasan berakhir, identitas ambigu, jam meragukan atau pengukuran gagal. Petugas uji berwenang dapat menelusuri bukti melalui ID lintasan. Pada prototipe, lintasan itu berada di luar riwayat resmi.}
+\entry{RK-04}{Pencatatan sekali}{Pengiriman ulang identik mempertahankan bukti, keputusan yang sudah tersimpan dan jumlah bobot resmi. Dua pemroses yang menyelesaikan lintasan layak yang sama secara bersamaan menghasilkan tepat satu bobot resmi.}
+
+\begin{table}[ht]\centering\small
+\caption{Keputusan berdasarkan bukti yang tersedia saat pemrosesan}\label{tab:keputusan}
+\begin{tabularx}{\linewidth}{@{}Y L{3.4cm} L{3.8cm}@{}}\toprule
+Kondisi & Tindakan terhadap bukti & Dampak pada riwayat resmi\\\midrule
+Bagian atau penutup belum lengkap & Simpan bagian, minta pengiriman ulang & Belum ada bobot baru\\
+Isi bertentangan untuk kunci yang sama & Tandai konflik, jaga bukti asal & Tidak menambah atau menimpa bobot\\
+Lengkap, hasil gagal atau waktu meragukan & Simpan beserta alasan & Tidak ada bobot baru\\
+Tag tanpa penugasan, ambigu, atau penugasan saat ukur telah berakhir & Simpan tag dan waktu ukur asal & Tidak ada bobot baru, termasuk jika tag dipakai lagi\\
+Seluruh syarat \idref{RK-01} terpenuhi & Simpan lintasan dan keputusan & Satu bobot pada profil pemilik penugasan\\
+Pengiriman ulang identik setelah keputusan & Gunakan rekaman sebelumnya & Jumlah dan pemilik bobot tetap\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Tiga status yang perlu dibedakan.} LCD dapat menunjukkan bahwa ESP32 menerima bobot ketika lintasan masih di microSD. Bukti simpan menunjukkan bahwa layanan telah menyimpan data lengkap. Kemunculan bobot pada aplikasi bergantung pada keputusan rekonsiliasi. Aplikasi yang belum menerima informasi dari perangkat luring tidak dapat memastikan isi antreannya.
+
+\pagepart{Model informasi dan integritas data}
+\begin{table}[ht]\centering\small
+\caption{Entitas logis dan hubungan yang harus dapat ditelusuri}\label{tab:entitas}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}\toprule
+Entitas & Identitas, atribut dan hubungan\\\midrule
+Peternak dan perangkat & Identitas akun menentukan profil yang dapat dikelola. Identitas perangkat menentukan timbangan asal dan sasaran permintaan pindai.\\
+Domba & Satu ID tetap dengan ciri pengenal yang digunakan peternak. Satu profil dapat memiliki banyak catatan dan penugasan sepanjang waktu.\\
+Catatan pemeliharaan & Satu ID entri, satu ID domba, kategori, tanggal kejadian dan rincian kategori. Simpan identitas pencatat agar entri dapat ditelusuri.\\
+Penugasan RFID & Satu ID penugasan menghubungkan kode fisik, domba, awal, akhir, serta pelaku pemasangan dan pelepasan. Akhir kosong berarti masih aktif.\\
+Permintaan pindai & ID permintaan, profil sasaran, perangkat, pemohon, waktu kedaluwarsa, status dan hasil tag jika tersedia. Hasil hanya berlaku bagi permintaan asal.\\
+Sesi dan lintasan & Satu sesi berisi beberapa lintasan perangkat. Satu lintasan mengikat tag asal, waktu ukur, status jam, batas sampel dan hasil lokal. Identitas domba dapat belum terselesaikan.\\
+Sampel dan jendela & Pasangan ID lintasan dan nomor sampel mengidentifikasi satu bacaan. Jendela menyebutkan nomor awal dan akhir dalam lintasan yang sama.\\
+Penerimaan dan keputusan & Simpan status kelengkapan, waktu penerimaan, alasan penahanan serta penugasan rujukan bila teridentifikasi. Keadaan penerimaan dan kelayakan resmi dapat dibaca tersendiri.\\
+Bobot resmi & Satu lintasan menghasilkan nol atau satu bobot resmi. Setiap bobot menunjuk satu domba, satu lintasan sumber, waktu ukur dan nilai dalam kg.\\\bottomrule
+\end{tabularx}\end{table}
+
+\minor{Implikasi untuk rancangan basis data}
+Skema kerja di repositori memberikan titik awal implementasi. Pada \src{docs/system-design/schema.sql}, keunikan global \texttt{animal\_tags.tag\_code} akan menghalangi pemakaian kembali tag pada penugasan baru. Implementasi perlu membatasi keunikan menurut masa penugasan sekaligus menjaga riwayat lama. Kunci unik bobot resmi perlu berlaku per lintasan agar satu sesi berisi beberapa domba tetap dapat menghasilkan beberapa bobot resmi. Pemetaan tabel fisik menjadi tanggung jawab perancangan.
+
+\textbf{Waktu dan satuan.} Pertahankan acuan waktu yang dapat dibandingkan antara perangkat dan layanan, sertakan status keandalan jam, dan tampilkan waktu dengan konteks zona yang diketahui. Pertahankan urutan logis sampel dari perangkat ketika paket tiba acak. Bandingkan bobot menggunakan satuan dan pembulatan yang sama.
+
+\pagepart{Kebutuhan mutu dan penanganan kegagalan}
+\entry{MT-01}{Kontrol akses}{Layanan harus memeriksa otorisasi akun pada setiap pembacaan atau perubahan profil, catatan, permintaan pindai dan riwayat bobot. Mengganti identitas profil dalam permintaan tidak boleh membuka data atau mengubah penugasan milik peternak di luar cakupan akses.}
+\entry{MT-02}{Identitas perangkat}{Layanan harus memverifikasi perangkat pengirim dan ruang lingkup izinnya. Perangkat hanya boleh memperoleh permintaan pindai yang ditujukan kepadanya. Kredensial yang tidak sah harus ditolak sebelum data operasional berubah. Log uji tidak boleh memuat rahasia akses.}
+\entry{MT-03}{Pemulihan dan integritas}{Setelah jaringan atau proses penerimaan terhenti, bagian yang sudah tersimpan harus tetap konsisten. Uji mulai ulang, kegagalan di tengah transaksi penggantian, respons hilang serta permintaan bersamaan harus mempertahankan riwayat penugasan dan batas satu bobot per lintasan.}
+\entry{MT-04}{Keterlacakan}{Untuk setiap lintasan uji, penguji berwenang harus dapat mencocokkan ID, perangkat, tag asal, waktu ukur, urutan sampel, hasil lokal dan keputusan server. Untuk bobot resmi, penguji harus dapat mengikuti hubungan hingga profil yang tampil di aplikasi. Untuk lintasan tertahan, alasan harus dapat ditemukan kembali.}
+\entry{MT-05}{Umpan balik peternak}{Aplikasi harus membedakan menunggu respons, siap dipindai, sibuk, kedaluwarsa, hasil pindai dan perubahan tersimpan. Pesan sibuk mengarahkan peternak menunggu penimbangan selesai. Pesan kedaluwarsa menyediakan percobaan baru. Pada timbangan, umpan balik penerimaan dan peringatan tidak stabil harus dapat dibedakan selama penggunaan di kandang.}
+\entry{MT-06}{Kinerja terukur}{Uji harus merekam laju sampel aktual, jeda antarsampel, durasi hingga bobot lokal diterima, waktu pemindaian serta waktu dari unggahan lengkap hingga hasil resmi dapat dibuka. Catat lintasan yang gagal mencapai hasil agar ringkasan durasi dan keberhasilan dapat ditafsirkan bersama.}
+
+\minor{Batas operasi yang diuji}
+Jalankan alur acuan saat daring, luring dan saat koneksi pulih. Ulangi dengan media penyimpanan gagal ditulis dan proses penerima terhenti di tengah unggah. Ukur jumlah sampel yang tetap tersedia dan cocokkan dengan rentang yang dijanjikan perangkat. Jika sampel hilang sejak akuisisi, pengiriman ulang tidak dapat memulihkannya. Simpan bukti kegagalan dan cegah penerbitan bobot tanpa kelengkapan yang disyaratkan.
+
+\pagepart{Uji penerimaan aplikasi, RFID dan timbangan}
+Siapkan dua profil D1 dan D2, dua tag A dan B, satu perangkat uji, akun peternak berwenang dan akun di luar cakupan profil. Rekam keadaan awal dan akhir setiap kasus. Semua hasil pada bagian ini adalah hasil yang diharapkan.
+
+\entry{U-01}{Profil dan tiga jenis catatan}{Buat D1 tanpa tag. Ubah ciri pengenal, lalu simpan satu vaksinasi, satu pemberian pakan dan satu kelahiran dengan tanggal berbeda. Buka ulang D1 dan D2. ID D1 tetap, ketiga entri cocok dengan masukan dan hanya tampil pada D1. Coba simpan entri tanpa tanggal dan jumlah pakan negatif. Aplikasi memberi umpan balik dan basis data tidak memuat entri keliru.}
+\entry{U-02}{Pemasangan pertama}{Saat timbangan bebas, minta pindai A untuk D1. Periksa urutan pesan, ID permintaan, ID perangkat dan kode yang ditampilkan. Sebelum disimpan terdapat nol penugasan. Sesudah disimpan terdapat satu penugasan aktif dengan waktu dan pelaku serta nol lintasan tambahan.}
+\entry{U-03}{Pindai sibuk, batal atau kedaluwarsa}{Minta pindai saat timbangan sedang menimbang, lalu ulangi dengan perangkat terputus. Periksa pesan sibuk, batas tunggu dan percobaan baru. Batalkan permintaan yang sudah siap. Kirim hasil lama setelah percobaan baru dimulai. Hanya respons yang cocok dapat tampil, tidak ada penugasan berubah dan perangkat kembali dapat menimbang.}
+\entry{U-04}{Konflik saat menyimpan}{Dua peternak memindai tag tersedia untuk profil berbeda dan menyimpan bersamaan. Tepat satu penugasan berhasil. Ulangi penggantian dengan kegagalan di antara penutupan lama dan pembukaan baru. Jika transaksi gagal, tag lama tetap aktif dan tag baru tetap tersedia.}
+\entry{U-05}{Timbang normal dan sampel tidak stabil}{Mulai sesi dengan tag ambigu, lalu satu tag sah. Hanya satu lintasan dimulai. Berikan sampel tidak stabil sepanjang dua interval peringatan. Periksa gerbang masih terbuka, ID tetap dan belum ada bobot resmi. Setelah satu jendela layak, cocokkan hasil LCD dengan bobot resmi pada profil setelah unggah. Ulangi dua lintasan dalam satu sesi.}
+\entry{U-06}{Beban parsial dan pembanding}{Catat posisi domba secara independen. Uji beban parsial yang tampak stabil, domba bergerak dan posisi penuh dengan timbangan acuan. Catat penerimaan keliru atas beban parsial, galat untuk pasangan pengukuran yang sah dan lintasan tanpa hasil. Jika beban parsial lolos, tandai kegagalan validasi aturan okupansi.}
+\entry{U-07}{Pelepasan dan pemakaian kembali}{Lepas A dari D1, lalu pasang A ke D2 dan timbang D2. Kirim lintasan tertunda dari masa A pada D1. Lintasan lama tersimpan tanpa bobot resmi pada kedua profil. Bobot baru yang sah hanya tampil pada D2, sedangkan bobot resmi D1 sebelumnya tetap utuh.}
+
+\pagepart{Uji penerimaan unggahan dan keamanan}
+\entry{U-08}{Bagian hilang dan urutan terbalik}{Kirim akhir rentang terlebih dahulu, kirim penutup, lalu sisakan satu nomor sampel. Pastikan status menunggu, belum ada bobot resmi atau bukti simpan lengkap, dan salinan perangkat tetap ada. Lengkapi nomor yang hilang melalui pengiriman ulang. Bandingkan seluruh sampel dengan berkas asal.}
+\entry{U-09}{Respons hilang dan pengiriman bersamaan}{Putuskan koneksi setelah komit penyimpanan tetapi sebelum bukti simpan diterima ESP32. Mulai ulang perangkat, lalu kirim dua salinan identik lintasan layak secara bersamaan. Periksa satu lintasan, satu sampel per nomor dan tepat satu bobot resmi. ESP32 baru boleh mengosongkan antrean terkait setelah bukti simpan diterima.}
+\entry{U-10}{Konflik isi}{Untuk ID lintasan dan nomor sampel yang sudah diterima, kirim nilai berbeda. Ulangi dengan tag berbeda pada ID lintasan yang sama. Periksa bukti awal tetap utuh, konflik dapat ditelusuri, perangkat mempertahankan salinan yang disengketakan, dan tidak muncul bobot resmi tambahan.}
+\entry{U-11}{Kelayakan gagal}{Jalankan terpisah lintasan lengkap dengan jam tidak tepercaya, tag tanpa penugasan, dua penugasan yang cocok pada data uji historis, serta hasil lokal gagal. Setiap lintasan mempertahankan alasan dan bukti, memperoleh konfirmasi penyimpanan lengkap bila konsisten, dan menghasilkan nol bobot resmi.}
+\entry{U-12}{Akses tanpa izin}{Gunakan akun di luar cakupan D1 untuk membaca dan mengubah catatannya, mengganti tag serta memulai pindai. Kirim unggahan dengan kredensial perangkat tidak sah dan coba ambil permintaan milik timbangan lain. Akses ditolak, isi profil dan antrean sah tetap utuh, serta log tidak menampilkan rahasia.}
+\entry{U-13}{Kegagalan penyimpanan}{Saat luring, selesaikan lintasan lalu mulai ulang ESP32. Cocokkan isi antrean dengan berkas asal. Hentikan proses penerima sebelum komit, mulai ulang, lalu kirim ulang hingga selesai. Ulangi terpisah dengan microSD gagal ditulis. Gangguan lokal harus terlihat dan lintasan tanpa bukti lengkap tidak menghasilkan bobot resmi.}
+
+\entry{U-15}{Pergantian akun dan simpan ulang}{Putuskan respons sesudah satu catatan vaksinasi tersimpan. Ulangi penyimpanan yang sama, lalu buat satu catatan lain dengan isi identik. Harus ada dua entri. Keluar dari akun, coba buka profil sebelumnya, lalu masuk sebagai pengguna tanpa akses. Permintaan lama ditolak dan data akun pertama tidak tampil.}
+\entry{U-16}{Grafik bobot setelah penggantian tag}{Setelah skenario \idref{U-14}, alihkan riwayat D1 dari daftar ke grafik. Periksa bahwa hanya bobot resmi P0 dan P2 yang tampil sesuai waktu ukur dan nilai dalam kilogram. Buka profil yang belum memiliki bobot resmi dan periksa keadaan kosong.}
+
+\minor{Bukti yang dikumpulkan}
+Untuk setiap kasus, simpan versi aplikasi dan perangkat tegar, konfigurasi alat, profil awal, ID sesi serta lintasan, urutan tindakan, log, salinan sampel, kueri pemeriksaan dan tampilan aplikasi yang dilihat peternak. Catat hasil aktual, waktu pengamatan, selisih dari hasil harapan dan keputusan lulus atau gagal per kasus. Gunakan identitas uji pada berkas evaluasi.
+
+\pagepart{Uji utama dan ketertelusuran kebutuhan}
+\entry{U-14}{Penggantian tag saat antrean belum selesai}{Mulai dengan satu bobot resmi P0 pada D1 yang memakai tag A. Simpan satu lintasan P1 berisi bobot lokal sah saat luring. Pulihkan koneksi, lalu selesaikan penggantian A menjadi B pada D1 ketika unggahan P1 masih tertunda. Timbang dengan B sebagai P2, selesaikan unggahan P2, lalu unggah P1 dan kirim ulang P1.}
+
+\begin{table}[ht]\centering\small
+\caption{Keadaan yang diharapkan pada uji lintasan tertunda}\label{tab:ujiutama}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}YY@{}}\toprule
+Titik pemeriksaan & Bukti sumber dan penugasan & Riwayat pada aplikasi\\\midrule
+Sebelum penggantian & P0 sudah resmi. P1 membawa tag A, waktu asli dan sampel di antrean. & D1 memuat P0.\\
+Setelah simpan B & Penugasan A berakhir dan B aktif pada ID D1 yang sama. & P0 tetap dapat dibuka.\\
+P2 selesai diunggah & P2 valid, lengkap dan cocok dengan penugasan B. & D1 memuat P0 dan P2.\\
+P1 selesai, lalu diulang & Satu P1 tersimpan, sampel cocok, tag A dan waktu asli tetap. Alasan penahanan mengacu pada akhir penugasan. & Tetap dua bobot pada D1. Tidak ada bobot P1 pada profil mana pun.\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Kontrol urutan.} Jalankan kembali dengan P1 selesai dan resmi sebelum penggantian disimpan. Dalam urutan ini D1 harus mempertahankan P0, P1 dan P2 sesudah penggantian. Ulangi pada batas waktu efektif dan periksa konvensi interval pada bagian RFID. Gunakan urutan komit untuk membedakan kedua hasil saat operasi berdekatan.
+
+\begin{table}[ht]\centering\small
+\caption{Matriks tujuan, kebutuhan dan bukti penerimaan}\label{tab:matriks}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}YY@{}}\toprule
+Tujuan dari proposal & Kebutuhan terkait & Kasus uji\\\midrule
+Profil dan riwayat pemeliharaan & PR-01 hingga PR-05, AP-01, AP-02, MT-01 & \idref{U-01}, \idref{U-12}, \idref{U-14}, \idref{U-15}\\
+Hasil timbangan pada profil & PR-06, PR-07, TB-01 hingga TB-06, RK-01, MT-04 hingga MT-06 & \idref{U-05}, \idref{U-06}, \idref{U-08}, \idref{U-13}, \idref{U-14}, \idref{U-16}, pengukuran lapangan\\
+Kesinambungan setelah penggantian tag & TG-01 hingga TG-06, RK-02, MT-01, MT-02, MT-05 & \idref{U-02} hingga \idref{U-04}, \idref{U-07}, \idref{U-12}, \idref{U-14}\\
+Rekonsiliasi unggahan tertunda dan berulang & UP-01 hingga UP-04, RK-01 hingga RK-04, MT-02 hingga MT-04 & \idref{U-07} hingga \idref{U-14}\\\bottomrule
+\end{tabularx}\end{table}
+
+\pagepart{Pengukuran lapangan dan keputusan terbuka}
+\minor{Ukuran evaluasi}
+Bandingkan alur identifikasi dan pencatatan mitra dengan prototipe untuk tugas yang sama. Catat waktu dari pengenalan domba hingga hasil ditemukan kembali, langkah penyalinan manual, profil yang benar, profil yang salah dan kasus yang belum terselesaikan. Untuk lokasi uji, catat kondisi jaringan, urutan timbang serta siapa yang mencatat hasil acuan.
+
+Untuk setiap pasangan hasil valid, hitung galat absolut $e_i=|w_i-r_i|$ dalam kg, dengan $w_i$ hasil perangkat dan $r_i$ hasil acuan. Laporkan rerata galat absolut $\sum e_i/n$ untuk $n$ pasangan valid. Laporkan jumlah lintasan diterima per seluruh percobaan, jumlah lintasan dengan peringatan timbang ulang per seluruh percobaan, dan jumlah beban parsial yang keliru diterima. Jika penyebut nol, laporkan jumlah data dan nyatakan ukuran belum dapat dihitung.
+
+Untuk uji data, hitung bobot resmi per ID lintasan, sampel unik per lintasan, lintasan tertahan dengan bukti utuh, dan bobot pada profil yang salah. Setiap skenario memiliki hasil harapan eksak pada matriks. Ambang kinerja lapangan disepakati terpisah. Untuk pembandingan rekaman utuh dan terputus, gunakan data masukan, urutan sampel, kalibrasi, filter, aturan dan pembulatan yang sama.
+
+\begin{table}[ht]\centering\small
+\caption{Keputusan yang dibutuhkan sebelum implementasi rinci atau uji lapangan}\label{tab:terbuka}
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}Y L{3.0cm}@{}}\toprule
+Topik & Keputusan dan bukti yang diperlukan & Penanggung jawab tinjauan\\\midrule
+Deteksi lokal & Validasi filter, pemilihan bobot dan okupansi. Sepakati pesan perangkat jika domba pergi saat gerbang masih terbuka dan bobot akhir belum diperoleh. & Lutfi dan Hafiz\\
+Umpan balik & Sepakati pola lampu dan bunyi, durasi LCD akhir, waktu kedaluwarsa pindai serta interval pemeriksaan permintaan. & Lutfi, Hafiz, peternak\\
+Kontrak & Sepakati format ID dan versi, sumber waktu dan toleransinya, bukti simpan, autentikasi, pemicu rekonsiliasi, pemetaan tabel serta kapasitas antrean. & Hafiz dan Lutfi\\
+Evaluasi & Tetapkan timbangan acuan, prosedur kalibrasi, jumlah domba dan ulangan, target galat, keberhasilan identifikasi, pengulangan dan latensi. & Tim, mitra, pembimbing\\
+Cakupan lanjutan & Konfirmasi fitur tambahan, judul akhir dan kriteria kebaruan sebelum mengubah lingkup penelitian. & Hafiz dan pembimbing\\\bottomrule
+\end{tabularx}\end{table}
+
+\minor{Dasar penyusunan}
+Lingkup, alur perangkat, dan kasus integrasi mengacu pada \src{docs/project-handoff-context.md}. Empat tujuan dan isi catatan profil ditelusuri ke \src{template/proposal/chapters/bab1-pendahuluan.tex} dan \src{docs/proposal/kerangka-bab-3.tex}. Model data membandingkan kebutuhan dengan rancangan kerja \src{docs/system-design/schema.sql} dan \src{docs/system-design/database.dbml}.
+\end{document}
