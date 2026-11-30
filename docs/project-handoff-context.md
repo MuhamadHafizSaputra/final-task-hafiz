@@ -1,12 +1,12 @@
 # Project Handoff — IoT Sheep Weighing
 
-Updated 25 November 2026 · UGM undergraduate capstone · DIKE, FMIPA · Planning phase
+Updated 30 November 2026 · UGM undergraduate capstone · DIKE, FMIPA · Planning phase
 
 ## Problem and thesis boundary
 
 Hafiz wants to address manual weighing and data entry, incomplete animal histories, and limited visibility into how measured weight relates to price. The thesis evaluates the operator's weighing and recording workflow. Traceable measurements can support a separate sheep marketplace later. The marketplace, buyer workflow, and transaction features are future work.
 
-The prototype combines a gated IoT scale with the farmer's Expo/React Native sheep recording system. The app maintains sheep profiles, RFID assignments, and weight history, and displays saved weighing results. Growth tracking (PBBH, average daily weight gain) and any separate website need an explicit scope decision.
+The prototype combines a gated IoT scale with the farmer's Expo/React Native sheep recording system. The app maintains sheep profiles and RFID assignments. Each profile shows official weights as a dated list and a chart in kilograms, using measurement dates and the permanent sheep ID. Growth tracking (PBBH, average daily weight gain) and any separate website need an explicit scope decision.
 
 Sheep (domba) is the target species for the product and evaluation. Final Indonesian and English thesis titles are open. Both should reflect the RFID identity and delayed-upload focus.
 
@@ -24,7 +24,7 @@ Hafiz's software plan uses Expo/React Native, a Next.js backend/API, and Supabas
 
 ## Weighing and recording workflow
 
-The current tldraw board has five pages. Pages 01 and 02 show the end-to-end flow and ESP32 weighing loop. Page 03 covers device-to-backend uploads. Page 04 covers RFID assignment and sheep history. Page 05 covers the shared RFID scan and connection checks. The [local diagrams.net copy](sheep-weighing-flow.drawio) contains the first four flows.
+The current tldraw board has five pages. Pages 01 and 02 show the end-to-end flow and ESP32 weighing loop. Page 03 covers device-to-backend uploads. Page 04 covers RFID assignment and sheep history. Page 05 covers the shared RFID scan and connection checks. The [local diagrams.net copy](system-design/sheep-weighing-flow.drawio) contains the first four flows.
 
 1. The operator starts a batch (**sesi**). When a sheep enters the platform, the ESP32 scans its RFID tag. A missing or ambiguous read loops back to scanning. A confirmed tag starts the weighing pass (**lintasan**). The device uses infrared and a weight threshold for presence. Full platform occupancy remains a separate stability requirement to validate.
 2. After the successful RFID read, the ESP32 starts numbering and timestamping weighing samples at 10 samples/s, buffers the pass on microSD, and displays live weight. The ESP32 filters samples and checks successive windows while the sheep is on the platform.
@@ -66,7 +66,7 @@ The backend checks completeness and consistency before acknowledging durable sto
 
 ## Thesis contribution and evaluation
 
-**The thesis combines IoT weighing with a sheep recording system.** Evaluate the full path from a sheep's RFID scan and local weighing through its saved profile and weight history. The delayed-upload test checks that an old-tag pass and its original evidence are retained without posting the weight to the wrong profile. A permanent animal ID ties together weights and tag assignments. Replaying the same pass should produce at most one official weighing. [Validation plan](capstone-todo.md) · [Flow comparison](flow-comparison-and-novelty.txt)
+**The thesis combines IoT weighing with a sheep recording system.** Evaluate the full path from a sheep's RFID scan and local weighing through its saved profile and weight history. The delayed-upload test checks that an old-tag pass and its original evidence are retained without posting the weight to the wrong profile. A permanent animal ID ties together weights and tag assignments. Replaying the same pass should produce at most one official weighing. [Requirements and acceptance tests](requirements/srs-penimbangan-domba.pdf) · [Earlier flow comparison](research/flow-comparison-and-novelty.txt)
 
 - **Primary evaluation:** Compare the prototype with the farm's current identification and recording workflow. Capture a pass on the old tag, replace the tag, record a pass on the new tag, then upload and replay the old pass. Verify that the new-tag weight reaches the existing sheep profile, the delayed old-tag pass is retained without creating an official weight, and replay creates no duplicate record. Include uncertain capture times, partial uploads, duplicate retries, and conflicting tag assignments in integration tests.
 - **Weighing evaluation:** Use a reference scale to measure weighing error and report how many passes yielded an accepted weight. Include unstable passes and steady readings from partial platform loading. Use the same calibration, filter settings, sample order, stability rule, and rounding when comparing interrupted and complete records.
@@ -83,6 +83,7 @@ The backend checks completeness and consistency before acknowledging durable sto
 | Feedback signals | Define the acceptance and reweigh buzzer and LED patterns and how long to leave the final weight on the display. |
 | Evaluation | Agree on calibration, reference scale, test sample size, and thresholds for weight error, reweigh rate, correct identity, and duplicate-free replay. Confirm the novelty criterion with the supervisor. |
 | Optional mobile live preview | Decide whether to include a transient preview in the farmer app. If included, use up to 1 update/s while the sheep is present and the connection is available. Supabase Realtime broadcast is one option. |
+| Weighing-session summary | Decide whether the app should show official weights and counts of pending or held passes the app knows about for each session. [Feature ideas](features/feature%20ideas.md) |
 | Implementation details | Finalize authentication, database tables, and component responsibilities with Lutfi. Confirm the scope of optional farmer-app features. |
 
 ## Background and prior-art notes
@@ -90,7 +91,7 @@ The backend checks completeness and consistency before acknowledging durable sto
 These are carried-forward research notes. Keep their source status when drafting the proposal.
 
 - **Problem evidence:** Rianto et al. (2026) is a lead for the relationship between goat weight and price. Verify the source and exact claim before citing it. The reported 8.5–8.7% estimation deviation attributed to Septyan et al. (2023) concerns Bali cattle and body-measurement formulas. Use species-specific evidence for a sheep thesis. Amrulloh et al. (2024) is a lead for the labor of manual weighing.
-- **Closest systems:** Previous notes record a full-text review of Amrulloh et al. (2024). The system used Arduino, RFID, a load cell, and a REST API for goat weighing, used a qualitative stability indication, and reported functional tests without a reference-scale accuracy test. The [local flow comparison](flow-comparison-and-novelty.txt) covers Wardhana et al. (2026), RFID replacement in Aisuwarya et al. (2019), and the Gallagher TSi 2 commercial workflow.
+- **Closest systems:** Previous notes record a full-text review of Amrulloh et al. (2024). The system used Arduino, RFID, a load cell, and a REST API for goat weighing, used a qualitative stability indication, and reported functional tests without a reference-scale accuracy test. The [earlier flow comparison](research/flow-comparison-and-novelty.txt) covers Wardhana et al. (2026), RFID replacement in Aisuwarya et al. (2019), and the Gallagher TSi 2 commercial workflow.
 - **Abstract-only leads:** Sholicha, Irfandi, and Turawan (2023) for RFID-based goat recording. Sumiharto and Malik (2026) for ESP32/RFID/Next.js/Supabase monitoring. Rahayu et al. (2023) for an IoT weighing and marketplace concept. Kushartadi, Laagu, and Asvial (2023) for BLE animal tags and MQTT monitoring.
 - **Additional leads:** The previous full-text notes describe Shuvo et al. (2026) as offline cattle weight estimation from photos and body measurements. DigiZiege (Kulesz, 2026) is a conference-talk lead about offline photo-based goat weight estimation. Efendi et al. (2025) and Farooq et al. (2022) need verification before use. Earlier notes also record Waluyo et al. (2018) and Oktaviani et al. (2023) as livestock marketplace leads, Gonzalez-Garcia et al. (2025) as a kfino lead with bibliographic details to verify, and Tru-Test as a commercial workflow comparison.
 
@@ -102,7 +103,8 @@ Show the measurement source to buyers as **self-reported**, **device-measured**,
 
 ## Repository references
 
-- [Capstone to-do list](capstone-todo.md) and [sheep-farm feature research](sheep-farm-feature-research.md) cover field questions, tests, and optional features.
-- [Architecture options](architecture-notes.txt) and [MQTT/Supabase flow](full-flow-sample-to-supabase.txt) record earlier designs. [Lutfi's Firebase notes](lutfi-firebase-db-notes.md), [concept](../Konsep_Batch1.pdf), and [flowchart](../Flowchart_Bacth1.pdf) record the hardware-side proposal.
-- [Database model](database.dbml) and [SQL schema](schema.sql) are working designs.
+- [Feature ideas](features/feature%20ideas.md) records accepted features and open options. [Sheep-farm feature research](research/sheep-farm-feature-research.md) documents the evidence and field questions behind the options.
+- The hardware-side proposal is in the [concept](../Konsep_Batch1.pdf) and [flowchart](../Flowchart_Bacth1.pdf).
+- The [database model](system-design/database.dbml) and [SQL schema](system-design/schema.sql) are working designs.
+- The [software requirements source](requirements/srs-penimbangan-domba.tex) and [Chapter 3 outline](proposal/kerangka-bab-3.tex) connect the implementation and evaluation to the proposal.
 - [Repository writing guidance](../AGENTS.md), the [official UGM guide](../examples/pedoman_ta.pdf), and the [proposal](../template/proposal/main.tex) and [skripsi](../template/skripsi/main.tex) sources govern thesis preparation. Follow the official guide when it differs from an example. Validate references before adding them to the bibliography.
