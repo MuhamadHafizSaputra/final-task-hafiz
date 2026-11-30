@@ -167,6 +167,7 @@ Aturan berikut dirumuskan dari pola penulisan pada `examples/contoh_proposal.pdf
 #### Istilah, angka, dan sitasi
 
 - Gunakan **catatan pemeliharaan** untuk entri yang disimpan di aplikasi, **riwayat pemeliharaan** untuk kumpulan catatan dari waktu ke waktu, dan **kegiatan pemeliharaan** untuk tindakan peternak, seperti memberi pakan atau obat.
+- Gunakan **peternak** sebagai sebutan untuk pengguna timbangan dan aplikasi dalam tulisan proyek.
 
 - Definisikan singkatan saat pertama kali digunakan, misalnya `Internet of Things (IoT)`, lalu gunakan bentuk singkat secara konsisten.
 - Gunakan format `dkk.` untuk tiga penulis atau lebih dalam narasi berbahasa Indonesia; gunakan `dan` untuk dua penulis.
@@ -205,6 +206,13 @@ Aturan berikut dirumuskan dari pola penulisan pada `examples/contoh_proposal.pdf
 4. **Validasi setiap pernyataan:** Beri label atau peringatan jika sebuah pernyataan teknis melampaui apa yang sebenarnya dilaporkan dalam makalah yang dikutip.
 5. **Konteks Proyek:** Gunakan `docs/project-handoff-context.md` sebagai referensi utama untuk judul, latar belakang, cakupan, dan detail teknis proyek ini.
 6. **Tinjau setiap keputusan pengguna secara kritis.** Periksa dasar keputusan, kesesuaiannya dengan tujuan penelitian dan pedoman, serta dampaknya pada cakupan, kelayakan, dan pengujian. Jika ada kelemahan, jelaskan alasan dan konsekuensinya secara konkret, lalu ajukan alternatif jika relevan. Jika keputusan sudah layak, lanjutkan sesuai arahan pengguna. Sampaikan hasil penilaian secara proporsional terhadap dampak keputusan.
+
+### Penelusuran Literatur dengan OpenAlex
+
+- Untuk pencarian pustaka, pemeriksaan DOI, dan penelusuran sitasi, gunakan OpenAlex MCP sebagai langkah awal jika tersedia.
+- Pecah topik menjadi kueri terpisah, misalnya identifikasi elektronik domba, penggantian tag RFID, penimbangan dinamis, dan rekonsiliasi data yang terlambat diunggah.
+- Gunakan pencarian web untuk melengkapi hasil OpenAlex, terutama untuk repositori Indonesia, pedoman resmi, dan teks lengkap dari penerbit. Jika OpenAlex tidak tersedia, lanjutkan dengan pencarian web.
+- Verifikasi klaim terhadap sumber asli. Nyatakan jika sumber baru diperiksa pada tingkat abstrak. Hasil pencarian kosong tidak cukup untuk menyimpulkan adanya celah penelitian.
 
 ---
 
