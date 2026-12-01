@@ -6,7 +6,7 @@ Updated 30 November 2026 · UGM undergraduate capstone · DIKE, FMIPA · Plannin
 
 Hafiz wants to address manual weighing and data entry, incomplete animal histories, and limited visibility into how measured weight relates to price. The thesis evaluates the operator's weighing and recording workflow. Traceable measurements can support a separate sheep marketplace later. The marketplace, buyer workflow, and transaction features are future work.
 
-The prototype combines a gated IoT scale with the farmer's Expo/React Native sheep recording system. The app maintains sheep profiles and RFID assignments. Each profile shows official weights as a dated list and a chart in kilograms, using measurement dates and the permanent sheep ID. Growth tracking (PBBH, average daily weight gain) and any separate website need an explicit scope decision.
+The prototype combines a gated IoT scale with the farmer's Expo/React Native sheep recording system. The app maintains sheep profiles and RFID assignments. Each profile shows official weights as a dated list and a chart in kilograms, using measurement dates and the permanent sheep ID. It also shows percentage weight change and average daily weight gain (PBBH) from the two latest official weights by measurement time. Any separate website needs an explicit scope decision.
 
 Sheep (domba) is the target species for the product and evaluation. Final Indonesian and English thesis titles are open. Both should reflect the RFID identity and delayed-upload focus.
 
