@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 664" width="1280" height="664" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" fill="#172e37">
+  <title id="title">Identitas RFID dan rekonsiliasi penimbangan</title>
+  <desc id="desc">Enam tabel inti. Satu profil memiliki riwayat penugasan tag. Setiap lintasan lengkap dalam satu sesi kelompok memiliki sampel dan tepat satu keputusan. Keputusan yang resmi menghubungkan lintasan ke profil melalui penugasan RFID.</desc>
+  <rect width="1280" height="664" fill="#f6f8f6" />
+  <text x="44" y="58" font-size="34" font-weight="bold">Dari tag RFID ke riwayat bobot</text>
+  <text x="45" y="92" font-size="17" fill="#415b64">Satu lintasan lengkap menghasilkan satu keputusan. Hanya keputusan resmi yang menambah bobot pada profil domba.</text>
+  <path d="M350 202H480 M790 202H930 M1079 259V332H635V400 M350 456H480 M790 456H930" fill="none" stroke="#657e85" stroke-width="2" />
+  <g font-size="14" font-weight="bold" font-family="Consolas, monospace" fill="#405a63">
+    <text x="358" y="194">1</text>
+    <text x="438" y="194">0..n</text>
+    <text x="798" y="194">0..1</text>
+    <text x="888" y="194">0..n</text>
+    <text x="1090" y="280">1</text>
+    <text x="647" y="390">1</text>
+    <text x="358" y="448">1</text>
+    <text x="438" y="448">0..n</text>
+    <text x="798" y="448">1</text>
+    <text x="888" y="448">1..n</text>
+  </g>
+  <g text-anchor="middle" font-size="14" fill="#405a63">
+    <text x="415" y="225">riwayat tag</text>
+    <text x="860" y="225">rujukan RFID</text>
+    <text x="849" y="322">keputusan per lintasan</text>
+    <text x="415" y="479">lintasan</text>
+    <text x="860" y="479">bacaan</text>
+  </g>
+  <g transform="translate(44 145)">
+    <rect width="306" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
+    <rect width="7" height="114" rx="3" fill="#386289" />
+    <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">sheep</text>
+    <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK  sheep_id</text>
+    <text x="20" y="93" font-size="17" fill="#415b64">Identitas permanen domba</text>
+  </g>
+  <g transform="translate(480 145)">
+    <rect width="310" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
+    <rect width="7" height="114" rx="3" fill="#916120" />
+    <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">tag_assignments</text>
+    <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK  assignment_id</text>
+    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">FK  sheep_id</text>
+  </g>
+  <g transform="translate(930 145)">
+    <rect width="306" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
+    <rect width="7" height="114" rx="3" fill="#674e87" />
+    <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">pass_decisions</text>
+    <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK/FK  pass_id</text>
+    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">FK     assignment_id (opsional)</text>
+  </g>
+  <g transform="translate(44 400)">
+    <rect width="306" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
+    <rect width="7" height="114" rx="3" fill="#285c84" />
+    <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">weighing_batches</text>
+    <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK  batch_id</text>
+    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">FK  scale_id</text>
+  </g>
+  <g transform="translate(480 400)">
+    <rect width="310" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
+    <rect width="7" height="114" rx="3" fill="#285c84" />
+    <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">weighing_passes</text>
+    <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK  pass_id</text>
+    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">FK  batch_id</text>
+  </g>
+  <g transform="translate(930 400)">
+    <rect width="306" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
+    <rect width="7" height="114" rx="3" fill="#285c84" />
+    <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">weighing_samples</text>
+    <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK/FK  pass_id</text>
+    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">PK     sample_no</text>
+  </g>
+  <rect x="44" y="550" width="1192" height="66" rx="8" fill="#e7eeea" />
+  <text x="63" y="578" font-size="17" font-weight="600">Jika unggahan tiba setelah penugasan tag berakhir</text>
+  <text x="63" y="602" font-size="16">Lintasan dan sampel tetap tersimpan. Keputusan merujuk penugasan lama, dan riwayat bobot kedua domba tetap utuh.</text>
+  <text x="45" y="644" font-size="14" fill="#405a63">PK = kunci primer   ·   FK = kunci asing   ·   0..1 = opsional   ·   0..n = nol atau lebih   ·   1..n = sedikitnya satu</text>
+</svg>
