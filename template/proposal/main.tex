@@ -1,3 +1,4 @@
+%!LW recipe=xelatex → bibtex → xelatex × 2
 \documentclass[proposal,indonesia]{ugmskripsi}
 % Options:
 %   skripsi / proposal        (default: skripsi)
@@ -24,8 +25,10 @@
 %------------------------------------------------------------
 % Packages
 %------------------------------------------------------------
-\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
 \usepackage{graphicx}
+\usepackage{tikz}
 \graphicspath{{figures/}}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -115,10 +118,15 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 %------------------------------------------------------------
 % Chapters
 %------------------------------------------------------------
+\begingroup
+% Normal 12 pt text has a 14.5 TeX pt baseline. Match the examples'
+% measured PDF baseline of 20.7 bp (20.777625 TeX pt).
+\setstretch{1.43294}
 \include{chapters/bab1-pendahuluan}
 \include{chapters/bab2-penelitian-terkait}
 \include{chapters/bab3-metodologi}
 \include{chapters/bab4-jadwal-penelitian}
+\endgroup
 
 %------------------------------------------------------------
 % Bibliography
