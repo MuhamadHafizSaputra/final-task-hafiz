@@ -50,9 +50,9 @@
 \textit{Software Requirements Specification} (SRS) \hfill 30 November 2026
 \par\smallskip\hrule
 \section{Tujuan dan batas produk}
-Peternak perlu dapat membuka satu profil domba untuk menemukan catatan pemeliharaan dan hasil timbang meskipun tag identifikasi frekuensi radio (RFID) domba telah diganti. SRS ini menetapkan kebutuhan pekerjaan Hafiz pada aplikasi seluler, layanan dan basis data. Timbangan berbasis \textit{Internet of Things} (IoT) milik tim menyediakan data melalui kontrak integrasi.
+Peternak perlu dapat membuka satu profil domba untuk menemukan catatan pemeliharaan dan hasil timbang meskipun tag identifikasi frekuensi radio (RFID) domba telah diganti. SRS ini mencakup aplikasi seluler, sistem sisi server (\textit{backend}) dan basis data. Timbangan berbasis \textit{Internet of Things} (IoT) menyediakan data melalui kontrak integrasi.
 
-Dokumen ini ditujukan kepada Hafiz dan Lutfi untuk menyepakati antarmuka, kepada peternak mitra untuk meninjau alur penggunaan, serta kepada penguji untuk membandingkan hasil aktual dengan hasil yang diharapkan. Judul dokumen menjelaskan produk. Judul tugas akhir masih menunggu kesepakatan.
+Tim pengembang menggunakan dokumen ini untuk menyepakati antarmuka. Peternak mitra menggunakannya untuk meninjau alur penggunaan, dan penguji untuk membandingkan hasil aktual dengan hasil yang diharapkan. Judul dokumen menjelaskan produk. Judul tugas akhir masih menunggu kesepakatan.
 
 \textbf{Batas penerimaan.} Prototipe mencakup profil dan catatan pemeliharaan individu, integrasi timbangan, penugasan tag serta rekonsiliasi unggahan. Riwayat bobot mencakup persentase perubahan bobot dan pertambahan bobot badan harian (PBBH). Marketplace, transaksi, alur pembeli dan konfirmasi manual identitas sesi tertahan merupakan pengembangan lanjutan. Situs web tersendiri dan tampilan bobot langsung di ponsel masih berupa opsi.
 
@@ -70,7 +70,7 @@ Peternak memilih profil melalui ponsel dan membawa domba ke timbangan. Perangkat
  \node[box] (dev) at (0,0) {\textbf{Timbangan / ESP32}\\RFID, sensor, layar dan microSD};
  \node[box] (mobile) at (8.3,0) {\textbf{Aplikasi peternak}\\Expo / React Native};
  \node[box] (ingest) at (0,-2.5) {\textbf{Antarmuka perangkat}\\Supabase PostgREST};
- \node[box] (api) at (8.3,-2.5) {\textbf{Layanan aplikasi}\\Next.js / API};
+ \node[box] (api) at (8.3,-2.5) {\textbf{Sistem sisi server}\\Next.js / API};
  \node[box] (data) at (4.15,-4.6) {\textbf{Rekonsiliasi dan data}\\Supabase / PostgreSQL};
  \draw[line,<->] (dev)--node[lab]{HTTPS\\sesi, bukti simpan, pindai} (ingest);
  \draw[line,<->] (mobile)--node[lab]{profil, permintaan pindai,\\catatan dan riwayat} (api);
@@ -81,8 +81,17 @@ Peternak memilih profil melalui ponsel dan membawa domba ke timbangan. Perangkat
 \label{fig:arsitektur}
 \end{figure}
 
-\minor{Pembagian kerja}
-\textbf{Hafiz} merancang kontrak unggah dan permintaan pindai, mengembangkan aplikasi, basis data, layanan penerimaan dan rekonsiliasi, serta menguji perilaku perangkat lunak. \textbf{Lutfi} mengembangkan platform timbang, akuisisi ESP32, pembacaan RFID, deteksi keberadaan dan stabilitas, penyimpanan lokal serta umpan balik timbangan. Keduanya memeriksa pertukaran pesan, urutan kejadian saat jaringan putus dan hasil uji integrasi. Peternak mitra menunjukkan alur lapangan dan menilai apakah status pada layar dapat dipahami.
+\begin{table}[ht]\centering\small
+\caption{Pembagian tanggung jawab tim proyek kolaboratif}\label{tab:tanggung-jawab}
+\begin{tabularx}{\linewidth}{@{}L{5.5cm}Y@{}}\toprule
+Penanggung jawab & Tanggung jawab\\\midrule
+Pengembang Aplikasi dan Sistem Sisi Server & Merancang kontrak unggah dan permintaan pindai. Mengembangkan aplikasi seluler, basis data, layanan penerimaan dan rekonsiliasi. Menguji perangkat lunak.\\
+Pengembang Perangkat Penimbangan & Mengembangkan platform timbang, perangkat tegar ESP32 untuk akuisisi data, pembacaan RFID, deteksi keberadaan dan bobot stabil, penyimpanan lokal serta umpan balik timbangan.\\
+Kedua anggota tim & Menyepakati kontrak pertukaran data dan menguji integrasi timbangan dengan aplikasi, termasuk saat jaringan terputus.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Peternak mitra menunjukkan alur lapangan dan menilai apakah status pada layar dapat dipahami.
 
 \minor{Lingkungan operasi}
 Rancangan perangkat menggunakan platform Youta, sel beban berkapasitas nominal 300~kg dan HX711, pembaca WL-134 (134,2~kHz), sensor inframerah E3Z-T81, jam DS3231, microSD serta LCD $20\times4$. Kapasitas nominal sensor hanya menjelaskan rencana perangkat. Rentang ukur dan galat yang dapat diterima perlu dibuktikan terhadap timbangan acuan. API berarti antarmuka pemrograman aplikasi. HTTPS digunakan pada jalur perangkat ke layanan.
@@ -172,7 +181,7 @@ Peternak memilih D1 lalu membuka \textit{Riwayat pemeliharaan}. Aplikasi mengamb
 Setiap baris memuat tanggal, kategori dan ringkasan, misalnya \textit{12 November -- Reproduksi -- Lahir 2 anak}. Ketuk baris untuk melihat seluruh isian, pencatat dan waktu pencatatan. Sistem mengisi ID entri, ID domba, akun pencatat dan waktu pencatatan secara otomatis. Jika belum ada entri, tampilkan \textit{Belum ada catatan pemeliharaan} dan tombol \textit{Tambah catatan}. Cara membuka kembali kejadian dari riwayat induk juga didokumentasikan dalam \href{https://help.agriwebb.com/en/articles/3710454-birth-records-iam}{panduan kelahiran AgriWebb}.
 
 \minor{Riwayat bobot}
-Peternak menimbang D1, membuka profilnya, lalu memilih \textit{Riwayat bobot}. Pilih \textit{Daftar} untuk melihat tanggal, waktu ukur dan nilai dalam kg, atau \textit{Grafik} untuk melihat urutan pengukuran. Waktu dan nilai berasal dari sesi penimbangan. Layanan menetapkan profil melalui rekonsiliasi. Setiap bobot resmi muncul otomatis dan aplikasi menghitung perubahan serta PBBH sesuai \idref{PR-08}. Saat unggahan belum lengkap, status tertunda dapat ditampilkan sesuai \idref{UP-01}.
+Peternak menimbang D1, membuka profilnya, lalu memilih \textit{Riwayat bobot}. Pilih \textit{Daftar} untuk melihat tanggal, waktu ukur dan nilai dalam kg, atau \textit{Grafik} untuk melihat urutan pengukuran. Waktu dan nilai berasal dari sesi penimbangan. Layanan rekonsiliasi data menentukan profil yang sesuai. Setiap bobot resmi muncul otomatis dan aplikasi menghitung perubahan serta PBBH sesuai \idref{PR-08}. Saat unggahan belum lengkap, status tertunda dapat ditampilkan sesuai \idref{UP-01}.
 
 \textbf{Contoh membaca kedua riwayat.} D1 memiliki bobot resmi 30,0~kg pada 1 November dan 31,4~kg pada 15 November. Aplikasi menampilkan perubahan $+4{,}7\%$ dan PBBH $+100$~g/hari. Peternak dapat membuka riwayat pemeliharaan D1 untuk menemukan pemberian konsentrat pada 5 November. Tanggal tersebut memberi konteks. Satu catatan pakan saja belum menjelaskan penyebab perubahan bobot.
 
@@ -196,8 +205,8 @@ Jannah dkk.\ melaporkan perbedaan bobot lahir dan sapih pada domba Garut, Dorper
 
 \entry{U-18}{Uji penanda bobot menurut umur}{Gunakan acuan simulasi dengan satu batas bawah. Masukkan tanggal lahir pasti dan bobot resmi di bawah batas, lalu periksa label beserta umur dan rincian acuan. Masukkan hasil resmi yang lebih baru dengan bobot tepat di batas. Label hilang. Unggah hasil lebih lama dan periksa bahwa bobot pembanding tetap hasil terbaru. Ulangi dengan tanggal lahir perkiraan atau tanpa acuan yang cocok. Aplikasi menampilkan alasan penilaian belum tersedia.}
 
-\pagepart{Kontrak aplikasi dengan layanan}
-Peternak menggunakan aplikasi Expo / React Native. Layanan aplikasi mengikat operasi pada akun yang sedang masuk. Operasi berikut menjelaskan masukan, pemeriksaan dan keluaran untuk implementasi Hafiz. Nama rute dan bentuk respons dapat dipilih saat implementasi selama perilaku ini dapat diperiksa dari klien.
+\pagepart{Kontrak aplikasi dengan sistem sisi server}
+Peternak menggunakan aplikasi Expo / React Native. Sistem sisi server mengaitkan operasi aplikasi dengan akun yang sedang masuk. Operasi berikut merinci masukan, pemeriksaan dan keluaran sebagai acuan bagi Pengembang Aplikasi dan Sistem Sisi Server. Nama rute dan bentuk respons dapat dipilih saat implementasi selama perilaku ini dapat diperiksa dari klien.
 
 \begin{table}[ht]\centering\small
 \caption{Operasi aplikasi dan respons layanan yang dapat diuji}\label{tab:api}
@@ -226,7 +235,7 @@ Ambil riwayat bobot & ID profil dan akun berwenang. Ambil keputusan resmi untuk 
 Gunakan konvensi interval $[mulai, akhir)$ untuk menentukan hasil tepat pada waktu penggantian. Penugasan baru berlaku sejak waktu efektif, sedangkan penugasan lama berakhir tepat saat itu. Satu tag hanya boleh dimiliki satu domba pada suatu waktu, dan satu domba hanya memiliki satu tag RFID aktif untuk penimbangan. Jika bukti waktu tidak cukup untuk memilih interval, simpan sesi dengan alasan penahanan.
 
 \pagepart{Kontrak integrasi dengan timbangan}
-TB-01 hingga TB-06 menjelaskan perilaku perangkat yang diperlukan untuk menafsirkan data dan menguji integrasi. Lutfi menangani perangkat tegar dan gerbang otomatis. Gerbang tetap tertutup selama timbangan belum memperoleh bobot akhir. ESP32 terus mengambil sampel dan memeriksa jendela berikutnya pada sesi yang sama hingga memperoleh bobot akhir. Selama itu, layanan tidak boleh menafsirkan kehadiran domba, lewatnya waktu atau posisi gerbang sebagai bukti bahwa bobot telah diterima.
+TB-01 hingga TB-06 menjelaskan perilaku perangkat yang diperlukan untuk menafsirkan data dan menguji integrasi. Pengembang Perangkat Penimbangan menangani perangkat tegar dan gerbang otomatis. Gerbang tetap tertutup selama timbangan belum memperoleh bobot akhir. ESP32 terus mengambil sampel dan memeriksa jendela berikutnya pada sesi yang sama hingga memperoleh bobot akhir. Selama itu, layanan tidak boleh menafsirkan kehadiran domba, lewatnya waktu atau posisi gerbang sebagai bukti bahwa bobot telah diterima.
 \entry{TB-01}{Awal sesi penimbangan}{Satu sesi penimbangan adalah satu percobaan menimbang seekor domba. Saat domba memasuki platform, perangkat memeriksa keberadaan melalui inframerah dan ambang beban serta membaca tag. Jika tag belum terbaca atau pembacaan ambigu, perangkat mengulangi pembacaan. Perangkat membuat satu ID sesi setelah satu kode tag terkonfirmasi.}
 \entry{TB-02}{Akuisisi lokal}{Perangkat harus memberi nomor urut dan waktu pada sampel, menyimpan bacaan mentah ke microSD dengan identitas sesi dan menampilkan bobot berjalan pada LCD. Perekaman dan pemilihan bobot lokal tetap berjalan ketika jaringan terputus.}
 \entry{TB-03}{Evaluasi jendela}{ESP32 harus memeriksa jendela sampel berurutan dengan konfigurasi penyaringan dan aturan stabilitas yang dapat diidentifikasi. Rancangan awal menggunakan 10 sampel/s dan jendela geser 2~s (20 sampel), diperiksa setiap sampel baru. Rancangan gerbang mengondisikan domba agar seluruh kakinya berada di atas platform saat bobot akhir diterima. Uji integrasi memeriksa posisi domba pada saat penerimaan.}
@@ -238,7 +247,7 @@ TB-01 hingga TB-06 menjelaskan perilaku perangkat yang diperlukan untuk menafsir
 Peringatan periodik sendiri tidak menghasilkan sesi gagal. ESP32 hanya mengunggah sesi yang menghasilkan bobot akhir. Penguji mencatat percobaan tanpa bobot akhir melalui pengamatan atau catatan lokal. Keputusan gerak gerbang sesudah bobot akhir berada pada rancangan perangkat.
 
 \pagepart{Kontrak unggah dan pemulihan koneksi}
-Perangkat mengunggah setiap sesi berhasil ke Supabase PostgREST melalui HTTPS dalam satu permintaan yang memuat semua sampel. Kontrak berikut menyatakan makna data dan respons. Nama kolom, alamat layanan, format pesan serta pemicu rekonsiliasi akan disepakati Hafiz dan Lutfi.
+Perangkat mengunggah setiap sesi berhasil ke Supabase PostgREST melalui HTTPS dalam satu permintaan yang memuat semua sampel. Kontrak berikut menyatakan makna data dan respons. Kedua anggota tim akan menyepakati nama kolom, alamat layanan, format pesan serta pemicu rekonsiliasi.
 
 \begin{table}[ht]\centering\small
 \caption{Isi logis pertukaran data sesi}\label{tab:kontrak}
@@ -370,13 +379,13 @@ Untuk uji data, hitung bobot resmi per ID sesi, sampel unik per sesi, sesi terta
 
 \begin{table}[ht]\centering\small
 \caption{Keputusan yang dibutuhkan sebelum implementasi rinci atau uji lapangan}\label{tab:terbuka}
-\begin{tabularx}{\linewidth}{@{}L{2.5cm}Y L{3.0cm}@{}}\toprule
+\begin{tabularx}{\linewidth}{@{}L{2.3cm}Y L{4.1cm}@{}}\toprule
 Topik & Keputusan dan bukti yang diperlukan & Penanggung jawab tinjauan\\\midrule
-Deteksi lokal & Validasi filter dan pemilihan bobot. Uji posisi domba saat penerimaan pada alur dengan gerbang. Sepakati pesan perangkat jika domba tidak lagi terdeteksi sebelum bobot akhir diperoleh. & Lutfi dan Hafiz\\
-Umpan balik & Sepakati pola lampu dan bunyi, durasi LCD akhir, waktu kedaluwarsa pindai serta interval pemeriksaan permintaan. & Lutfi, Hafiz, peternak\\
-Kontrak & Sepakati format ID dan versi, sumber waktu dan toleransinya, bukti simpan, autentikasi, pemicu rekonsiliasi, pemetaan tabel serta kapasitas antrean. & Hafiz dan Lutfi\\
-Evaluasi & Tetapkan timbangan acuan, prosedur kalibrasi, jumlah domba dan ulangan, target galat, keberhasilan identifikasi, pengulangan dan latensi. & Tim, mitra, pembimbing\\
-Cakupan lanjutan & Konfirmasi fitur tambahan, judul akhir dan kriteria kebaruan sebelum mengubah lingkup penelitian. & Hafiz dan pembimbing\\\bottomrule
+Deteksi lokal & Validasi filter dan pemilihan bobot. Uji posisi domba saat penerimaan pada alur dengan gerbang. Sepakati pesan perangkat jika domba tidak lagi terdeteksi sebelum bobot akhir diperoleh. & Kedua anggota tim\\
+Umpan balik & Sepakati pola lampu dan bunyi, durasi LCD akhir, waktu kedaluwarsa pindai serta interval pemeriksaan permintaan. & Kedua anggota tim dan peternak mitra\\
+Kontrak & Sepakati format ID dan versi, sumber waktu dan toleransinya, bukti simpan, autentikasi, pemicu rekonsiliasi, pemetaan tabel serta kapasitas antrean. & Kedua anggota tim\\
+Evaluasi & Tetapkan timbangan acuan, prosedur kalibrasi, jumlah domba dan ulangan, target galat, keberhasilan identifikasi, pengulangan dan latensi. & Kedua anggota tim, peternak mitra dan pembimbing\\
+Cakupan lanjutan & Konfirmasi fitur tambahan, judul akhir dan kriteria kebaruan sebelum mengubah lingkup penelitian. & Pengembang Aplikasi dan Sistem Sisi Server serta pembimbing\\\bottomrule
 \end{tabularx}\end{table}
 
 \minor{Dasar penyusunan}
