@@ -1,6 +1,10 @@
+%!LW recipe=pdflatex-only (2 passes)
 %Dokumen kerja untuk pembaruan kerangka Bab 3 proposal.
 \documentclass[12pt,a4paper]{report}
 \usepackage[margin=3cm]{geometry}
+\usepackage[indonesian]{babel}
+\setlength{\emergencystretch}{2em}
+\usepackage{tabularx,booktabs,array}
 \renewcommand{\chaptername}{Bab}
 \setcounter{chapter}{2}
 \begin{document}
@@ -19,6 +23,22 @@ menjalankan pengujian integrasi.
 \section{Metodologi Penelitian}
 Awali bagian ini dengan bagan alir yang menunjukkan tahapan di bawah,
 penanggung jawab, serta kegiatan yang telah dan akan dilakukan.
+Cantumkan luaran dan indikator selesai pada tiap tahap bagan. Gunakan
+pasangan berikut sebagai dasar penyusunan bagan.
+\begin{enumerate}
+\item Kebutuhan sistem: keempat rumusan masalah memiliki kebutuhan dan
+kriteria penerimaan yang dapat dirujuk dalam spesifikasi kebutuhan sistem (SRS).
+\item Basis data: diagram relasi memungkinkan satu sesi uji ditelusuri
+hingga penugasan tag pada waktu ukur dan keputusan pencatatan bobot.
+\item Antarmuka: sketsa memperlihatkan tugas peternak pada profil, formulir
+pemeliharaan, penggantian tag, dan riwayat bobot.
+\item Integrasi timbangan: diagram urutan menjelaskan hasil unggahan lengkap,
+unggahan terputus, serta pengiriman ulang setelah bukti simpan gagal diterima.
+\item Pengembangan: satu sesi uji dapat ditelusuri dari ESP32 hingga
+bobot resmi pada profil domba yang dituju.
+\item Pengujian: setiap skenario terpilih memiliki bukti dan keputusan
+lulus atau gagal, serta setiap kegagalan dicatat untuk dianalisis.
+\end{enumerate}
 
 \subsection{Analisis Kebutuhan Sistem}
 Turunkan kebutuhan yang akan dirancang dan diuji dari empat masalah pada
@@ -33,9 +53,9 @@ bobot pada aplikasi.
 \item Peternak perlu mengganti tag RFID pada profil yang sama. Identitas tetap
 domba dan riwayat penugasan tag perlu menghubungkan bobot yang sudah tercatat
 sebelum penggantian dengan hasil penimbangan menggunakan tag baru.
-\item Sistem perlu menyimpan lintasan yang selesai diunggah setelah penugasan
+\item Sistem perlu menyimpan sesi yang selesai diunggah setelah penugasan
 tag lama berakhir, beserta tag asal dan waktu pengukurannya. Pengiriman ulang
-lintasan yang sama perlu dikenali agar riwayat bobot resmi bebas dari duplikasi.
+sesi yang sama perlu dikenali agar riwayat bobot resmi bebas dari duplikasi.
 \end{enumerate}
 
 \textbf{Cakupan minimum prototipe yang akan dikembangkan dan diuji}
@@ -43,20 +63,30 @@ mencakup pengelolaan profil dan catatan pemeliharaan, pencatatan hasil
 timbang IoT yang memenuhi syarat pada profil yang tepat, penggantian tag RFID
 dengan riwayat bobot yang tetap dapat ditelusuri pada profil yang sama, serta
 rekonsiliasi unggahan tertunda dan berulang. Setelah penggantian tag,
-lintasan tertunda dari tag lama tetap tersimpan untuk penelusuran di luar
+sesi tertunda dari tag lama tetap tersimpan untuk penelusuran di luar
 riwayat bobot resmi. Pengiriman ulang data yang sama tidak menambah catatan
 bobot resmi.
 
 \subsection{Perancangan Basis Data}
 Siapkan diagram relasi entitas yang
 menunjukkan hubungan antara identitas tetap domba, penugasan tag beserta masa
-berlakunya, catatan pemeliharaan, lintasan, dan catatan bobot resmi.
+berlakunya, catatan pemeliharaan, sesi, dan catatan bobot resmi.
 
 \subsection{Perancangan Antarmuka Pengguna}
 Turunkan alur penggunaan dan sketsa layar aplikasi dari kebutuhan pada
 Subbab~3.2.1. Rancang tampilan untuk mengelola profil domba, menyimpan dan
 menelusuri catatan pemeliharaan, mengganti tag RFID, serta melihat riwayat
 bobot pada profil yang sama.
+
+Untuk layar \textit{Riwayat Bobot}, siapkan sketsa daftar dan grafik bobot
+resmi dalam kilogram menurut waktu ukur pada identitas tetap domba
+(PR-06 hingga PR-08). Tampilkan tanggal dua pengukuran resmi terbaru,
+persentase perubahan bobot, dan pertambahan bobot badan harian (PBBH)
+dalam gram per hari. Sertakan keadaan kosong, pesan \textit{Data pembanding
+belum cukup} untuk satu pengukuran, dan tampilan persentase saja dengan
+keterangan jika kedua tanggal ukur sama. Untuk penanda bobot menurut umur
+(PR-09), cantumkan syarat tanggal lahir pasti dan acuan kelompok yang sudah
+ditinjau, serta keadaan \textit{Belum dapat dinilai}.
 
 Pada alur penggantian tag, tampilkan profil yang dipilih dan hasil
 pemindaian tag baru sebelum peternak menyimpan perubahan. Rancang juga
@@ -66,51 +96,111 @@ akan digunakan sebagai acuan implementasi serta pengujian fungsional dan
 pengujian menyeluruh dari timbangan hingga aplikasi.
 
 \subsection{Perancangan Integrasi Timbangan dan Rekonsiliasi}
-Rancang format data lintasan, penomoran sampel, pemeriksaan kelengkapan,
+Rancang format data sesi, penomoran sampel, pemeriksaan kelengkapan,
 serta konfirmasi penyimpanan kepada perangkat. Jelaskan syarat pencatatan
 bobot resmi berdasarkan keabsahan hasil ukur, kelengkapan data, waktu
 pengukuran yang tepercaya, dan satu penugasan tag yang cocok saat pengukuran
 serta masih aktif. Siapkan diagram urutan yang memperlihatkan waktu
 pengukuran, penggantian tag, penyelesaian unggahan, dan pengiriman ulang.
+Gunakan istilah sesi penimbangan untuk satu percobaan menimbang seekor domba
+sesuai SRS. Gambarkan satu rekaman sesi berisi seluruh sampel dan hasil lokal
+yang disimpan dalam satu transaksi. Perlihatkan kapan perangkat menerima
+bukti simpan dan kapan layanan menetapkan bobot resmi atau menahan sesi.
 
 \subsection{Pengembangan dan Integrasi Prototipe}
+Cantumkan lingkungan pengembangan dan penerapan aplikasi serta antarmuka
+pemrograman aplikasi (API) berdasarkan rancangan pada
+Tabel~\ref{tab:kerangka-spesifikasi-aplikasi}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Rencana spesifikasi teknis aplikasi dan API}
+\label{tab:kerangka-spesifikasi-aplikasi}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Komponen & Spesifikasi teknis & Keterangan \\
+\midrule
+Aplikasi seluler & Expo dan React Native. &
+Antarmuka peternak untuk profil, catatan pemeliharaan, dan riwayat bobot.
+Cantumkan platform ponsel setelah perangkat uji ditetapkan. \\
+Layanan sisi server & Next.js. &
+Menangani permintaan pindai dan rekonsiliasi data penimbangan.
+Cantumkan lingkungan eksekusi dan lokasi penerapan setelah ditetapkan. \\
+Basis data dan API unggahan & Supabase (PostgreSQL) dan Supabase PostgREST melalui HTTPS. &
+PostgreSQL menyimpan rekaman penimbangan. ESP32 mengirim rekaman sesi
+melalui PostgREST. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 Uraikan urutan pengembangan aplikasi dan layanan sisi server, penyambungan
 ESP32 ke layanan penerima unggahan, serta penyajian hasil pada profil domba.
 Keluaran tahap ini berupa prototipe terintegrasi yang dapat digunakan peternak
 untuk mencatat kegiatan pemeliharaan dan menelusuri hasil penimbangan.
 
+\begin{table}[htbp]
+\centering\small
+\caption{Rencana pertukaran data dan pembagian kerja saat integrasi}
+\label{tab:kerangka-integrasi}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Komponen & Masukan & Keluaran dan pemeriksaan integrasi \\
+\midrule
+ESP32 (Lutfi) & Tag, bacaan sensor, dan bukti simpan dari layanan. &
+ID sesi, waktu ukur, sampel bernomor, serta hasil lokal. Cocokkan isi
+antrean dengan rekaman yang diterima. \\
+Layanan (Hafiz) & Rekaman sesi lengkap dan riwayat penugasan tag. &
+Bukti simpan untuk ID sesi terkait dan keputusan rekonsiliasi.
+Periksa pengiriman ulang setelah respons hilang. \\
+Aplikasi (Hafiz) & Profil, riwayat resmi, dan status unggahan yang diketahui. &
+Daftar dan grafik pada profil terpilih. Cocokkan waktu ukur dan bobot
+dengan rekaman resmi di basis data. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Hafiz dan Lutfi akan menguji bersama pertukaran rekaman dan bukti simpan,
+lalu mengikuti satu ID sesi hingga hasil yang ditampilkan aplikasi.
+
 \subsection{Pengujian dan Analisis Data}
 Rencanakan pengujian menyeluruh dari perangkat IoT hingga aplikasi seluler.
-Untuk setiap skenario, tetapkan profil dan penugasan tag awal, tindakan uji,
-serta hasil yang diharapkan. Cocokkan identitas lintasan, tag, waktu ukur,
-dan bobot pada log perangkat dengan rekaman basis data dan riwayat yang
-benar-benar dilihat peternak pada aplikasi.
-\begin{enumerate}
-\item \textbf{Profil dan catatan pemeliharaan.} Simpan catatan kesehatan,
-pemberian pakan, dan reproduksi, lalu buka kembali profil untuk memeriksa
-isi dan identitas domba. Laporkan jumlah skenario yang lulus atas seluruh
-skenario yang dijalankan.
-\item \textbf{Penimbangan hingga aplikasi.} Ikuti satu lintasan sejak
-pemindaian RFID dan deteksi bobot stabil pada ESP32 hingga satu bobot resmi
-muncul pada profil yang tepat. Bandingkan hasil timbang dengan timbangan
-acuan. Hitung galat absolut dalam kilogram dan proporsi lintasan yang
-menghasilkan bobot diterima. Sertakan pembacaan tidak stabil dan pembacaan
-yang tampak stabil saat domba baru berada sebagian di atas platform.
-\item \textbf{Penggantian tag.} Mulai dengan satu bobot resmi dari tag A.
-Ganti tag A dengan tag B pada profil yang sama, lalu timbang kembali.
-Periksa masa penugasan kedua tag dan pastikan peternak dapat melihat bobot
-lama serta bobot valid dari tag B melalui profil yang sama.
-\item \textbf{Unggahan tertunda dan berulang.} Timbang domba dengan tag A
-saat koneksi terputus. Setelah koneksi pulih, simpan penggantian ke tag B
-sebelum unggahan lintasan A selesai. Timbang dengan tag B, selesaikan
-unggahan lintasan A, lalu kirim ulang lintasan tersebut. Periksa bahwa
-lintasan A tetap dapat ditelusuri dengan tag dan waktu ukur asal, bobot
-resmi hanya bertambah satu dari lintasan B, dan pengiriman ulang menghasilkan
-nol duplikasi. Saat aplikasi mengetahui bahwa unggahan belum selesai,
-periksa kesesuaian status yang ditampilkan kepada peternak dengan keadaan
-unggahan. Uji pula unggahan sebagian, konflik penugasan tag, serta waktu
-pengukuran yang meragukan.
-\end{enumerate}
+Periksa skenario pada Tabel~\ref{tab:kerangka-uji} menggunakan log perangkat,
+rekaman basis data, dan tampilan aplikasi sesuai kebutuhan setiap skenario.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Rencana pengujian untuk empat kebutuhan Bab 1}
+\label{tab:kerangka-uji}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Kebutuhan & Skenario utama & Kriteria lulus \\
+\midrule
+Profil dan catatan pemeliharaan &
+Simpan satu catatan kesehatan, pakan, dan reproduksi pada D1. Buka kembali D1 dan D2 (U-01). &
+Ketiga catatan sesuai masukan dan tampil pada D1. Jumlah catatan tersebut pada D2 adalah nol. \\
+Pencatatan bobot pada profil yang tepat &
+Timbang D1 hingga satu sesi valid selesai dan unggah hasilnya (U-05). &
+Tepat satu bobot resmi pada D1 sesuai hasil akhir ESP32. \\
+Kesinambungan riwayat setelah penggantian tag &
+Ganti tag A pada D1 dengan B. Timbang kembali dan buka daftar serta grafik D1 (U-14, U-16). &
+Kedua bobot resmi, masing-masing dari A dan B, tampil pada ID domba yang sama sesuai waktu ukur. \\
+Rekonsiliasi unggahan tertunda &
+Selesaikan unggahan sesi tertunda dari tag A setelah penggantian ke B, lalu kirim ulang (U-14). &
+Sesi lama dapat ditelusuri melalui ID, tag asal, dan alasan penahanan. Unggahan dan pengiriman ulang menghasilkan nol bobot resmi tambahan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Untuk evaluasi timbangan (U-06), rencanakan pengamatan posisi kaki domba,
+perbandingan dengan timbangan acuan, serta pelaporan galat absolut dalam kg
+dan proporsi sesi yang menghasilkan bobot diterima. Catat penerimaan dini
+saat domba baru berada sebagian di atas platform sebagai kegagalan integrasi.
+Rujuk U-08 hingga U-11 untuk unggahan tidak lengkap, konflik isi, dan
+kelayakan identitas atau waktu ukur. Gunakan U-17 untuk perhitungan tren
+serta U-18 untuk penanda bobot menurut umur dengan acuan simulasi.
+Rencanakan pengukuran laju dan jeda sampel, waktu pindai, durasi hingga
+bobot lokal diterima, serta durasi dari unggahan lengkap hingga hasil resmi
+dapat dibuka sesuai MT-06.
+
 Jumlah domba, jumlah pengulangan, prosedur kalibrasi, aturan deteksi bobot
 stabil, dan ambang galat masih perlu disepakati sebelum pengujian.
 \end{document}

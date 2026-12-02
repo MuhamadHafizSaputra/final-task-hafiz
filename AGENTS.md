@@ -142,6 +142,7 @@ Aturan berikut dirumuskan dari pola penulisan pada `examples/contoh_proposal.pdf
 - Gunakan transisi eksplisit, seperti `Selain itu`, `Meskipun demikian`, `Sementara itu`, `Dengan demikian`, dan `Berdasarkan hal tersebut`.
 - Hindari paragraf yang hanya berisi definisi, daftar teknologi, atau klaim tanpa hubungan dengan masalah penelitian.
 - Hubungkan setiap uraian teori atau penelitian terdahulu dengan kebutuhan produk yang diusulkan.
+- Dalam bab metode, jelaskan kebutuhan praktis atau hasil tahap sebelumnya yang mendasari pilihan metode. Misalnya, sebelum merinci struktur basis data, jelaskan apa yang terjadi pada pencatatan bobot jika tag berganti sebelum unggahan diterima. Tambahkan konteks secukupnya sampai pembaca dapat memahami alasan pilihan itu dan bagaimana hasilnya akan diperiksa.
 
 #### Struktur kalimat
 
