@@ -7,8 +7,9 @@ Riwayat seekor domba terbentuk dari dua jenis catatan. Peternak menyimpan catata
 tanggal kelahiran anak domba, sedangkan timbangan menghasilkan
 pengukuran pada waktu tertentu. Kedua catatan baru dapat dibaca bersama apabila
 aplikasi menghubungkannya dengan individu yang tepat. Penelitian mengenai aplikasi
-pencatatan, timbangan terhubung, dan identifikasi elektronik memberikan dasar untuk
-menelaah bagaimana hubungan itu dibentuk dan dipertahankan.
+pencatatan, timbangan terhubung, dan identifikasi elektronik
+menunjukkan bagaimana catatan pemeliharaan dan hasil timbang dapat
+dihubungkan ke profil domba yang sama dari waktu ke waktu.
 
 Aisuwarya dkk.~(\citeyear{aisuwarya2019rfid}) menunjukkan cara menyusun riwayat ternak
 berdasarkan individu melalui aplikasi Android untuk sapi. Peternak dapat membuka data
@@ -19,73 +20,70 @@ jenis catatan. Contoh tersebut relevan bagi profil domba karena catatan reproduk
 atau kesehatan tetap diperlukan meskipun pada hari itu peternak tidak melakukan
 penimbangan.
 
-Wardhana dkk.~(\citeyear{wardhana2026pemantauan}) menghubungkan timbangan berbasis
-\textit{Internet of Things} (IoT) dengan aplikasi seluler untuk memantau pertumbuhan
-kambing peranakan etawa. Aplikasi tersebut juga memuat riwayat pakan dan kesehatan.
-Pada pengujian yang dilaporkan, seluruh 20 catatan pemantauan berhasil dikirim dan
-penilaian pengguna dengan \textit{System Usability Scale} (SUS) menghasilkan skor
-rata-rata 83,5. Angka pertama menerangkan keberhasilan pengiriman dalam pengujian
-tersebut, sedangkan angka kedua menggambarkan penilaian pengguna terhadap aplikasi.
-Keduanya belum menjawab apa yang akan terlihat pada profil ternak apabila tag berubah
-ketika data masih mengantre.
+Kemudahan membuka profil melalui pemindaian menimbulkan pertanyaan tentang
+apa yang terjadi ketika tag telinga perlu diganti.
+Pada anak domba Akkaraman, Karakus dkk.~(\citeyear{karakus2015tag}) mencatat empat kehilangan tag elektronik di antara 380 anak domba dalam tujuh bulan pertama. Bagi domba yang kehilangan tag, catatan vaksinasi atau kelahiran tetap berguna.
+Agar catatan itu dapat ditemukan kembali, aplikasi perlu membedakan identitas
+domba dari kode tag yang sedang dipakai domba.
+Hubungan ini juga diperlukan saat alat ukur mengenali domba secara otomatis.
 
-Amrulloh dkk.~(\citeyear{amrulloh2024integrasi}) memperlihatkan bagaimana kode RFID
-dan bobot kambing dapat diteruskan melalui layanan web ke aplikasi web dan seluler.
-Pada sistem itu, perubahan angka yang tidak lagi drastis pada monitor menjadi indikasi
-bahwa bobot sudah stabil dan dapat dikirim. Kajian tersebut menjelaskan perjalanan
-data dari timbangan sampai ke aplikasi, tetapi pengujian fungsional yang dilaporkan
-tidak membandingkan hasil ukur dengan timbangan acuan. Bagi penelitian ini, pengujian
-perlu membedakan keabsahan bobot yang dihasilkan perangkat dari ketepatan profil
-tempat bobot itu dicatat.
+Pada penimbangan berulang, manfaat pengenal elektronik terlihat ketika peternak ingin mengikuti perubahan bobot seekor domba. Decandia dkk.~(\citeyear{decandia2026domba}) menggunakan antena untuk membaca pengenal di dalam rumen ketika induk domba Sarda melewati timbangan. Dengan mengaitkan serangkaian hasil ukur pada individu, peneliti dapat mengikuti perkembangan bobot selama perlakuan nutrisi. Satu angka timbang memberi gambaran pada satu kesempatan. Rangkaian angka bertanggal memperlihatkan seberapa besar bobot berubah selama suatu rentang waktu. Pada aplikasi peternak, kegunaan itu bergantung pada ketepatan hubungan antara hasil ukur, tanggal, dan profil.
 
-Pada domba, Decandia dkk.~(\citeyear{decandia2026domba}) menggunakan timbangan
-lintasan (\textit{walk-over weighing}) untuk mengikuti perubahan bobot induk domba
-Sarda. Antena mengenali individu melalui bolus elektronik yang ditempatkan di rumen.
-Dalam percobaan di kandang dan di padang penggembalaan, rangkaian pengukuran
-memperlihatkan perbedaan perubahan bobot antarperlakuan nutrisi. Temuan ini
-menjelaskan nilai pengukuran berulang pada individu yang sama. Jenis pengenal dan
-tujuan pengujiannya berbeda dari sistem bertag telinga, sehingga hasil tersebut belum
-menerangkan kesinambungan riwayat ketika peternak mengganti tag.
+Timbangan terhubung membawa hubungan tersebut dari kandang ke aplikasi. Amrulloh dkk.~(\citeyear{amrulloh2024integrasi}) menunjukkan alur pengiriman identitas dan bobot kambing, sedangkan Wardhana dkk.~(\citeyear{wardhana2026pemantauan}) menempatkan pemantauan bobot dalam aplikasi yang juga memuat riwayat pakan dan kesehatan. Kedua pendekatan ini menjelaskan bagaimana hasil dari perangkat dapat dibaca bersama informasi yang diisikan peternak. Sebagai contoh, peternak yang melihat perubahan bobot dapat mencari jenis pakan yang diberikan di antara kedua tanggal timbang. Kedekatan tanggal membantu pencarian catatan, sementara penjelasan tentang penyebab perubahan memerlukan bukti tersendiri.
 
-Catatan bobot bertanggal juga dapat memberi peternak dasar untuk menjelaskan kondisi
-seekor domba kepada calon pembeli, sebagaimana disampaikan peternak mitra pada
-pembahasan di Bab~I. Dalam survei terhadap 31 responden pada segmen domba potong
-harian di Kabupaten Garut, Firdausa dkk.~(\citeyear{firdausa2026preferensi}) menemukan
-preferensi terhadap domba dengan bobot 25--35~kg. Temuan ini memberi alasan praktis
-untuk menampilkan bobot bersama tanggal pengukurannya. Pengaruh catatan tersebut
-terhadap harga jual atau kepercayaan pembeli masih memerlukan pengujian tersendiri.
+Pada peternakan dengan koneksi yang terputus-putus, pengukuran di kandang dan pembaruan profil dapat berlangsung pada dua waktu berbeda. Savoia dkk.~(\citeyear{savoia2023dtreo}) memperlihatkan bahwa petugas dapat mencatat data individu saat luring dan meneruskannya ke pusat. Selama data menunggu pengiriman, kegiatan pemeliharaan tetap berjalan. Seekor domba dapat memperoleh tag pengganti sebelum hasil dari penimbangan sebelumnya sampai ke aplikasi.
+Dalam keadaan ini, hasil timbang masih membawa kode tag lama yang terbaca
+saat pengukuran, meskipun peternak kini membuka profil melalui tag pengganti.
 
-Keberlangsungan riwayat individu perlu memperhitungkan kemungkinan hilangnya penanda
-fisik. Pada anak domba Akkaraman di Turki, Karakus dkk.~(\citeyear{karakus2015tag})
-melaporkan bahwa empat dari 380 tag telinga elektronik hilang dalam tujuh bulan
-pertama setelah pemasangan. Angka tersebut berlaku untuk kelompok dan kondisi
-pemeliharaan yang mereka amati. Ketika tag hilang, peternak perlu mengenali domba
-dan memilih profilnya sebelum menautkan tag pengganti. Setelah itu, pemindaian tag
-baru semestinya membuka catatan kesehatan dan hasil timbang yang sudah ada.
+Persoalan berikutnya muncul jika perangkat mengirim hasil yang sama kembali karena belum memperoleh balasan. Menurut Lee dkk.~(\citeyear{lee2015rifl}), layanan memerlukan cara untuk mengenali permintaan yang sudah diproses. Bagi pencatatan ternak, akibatnya dapat dilihat langsung pada riwayat bobot. Dua kiriman dari satu penimbangan dapat tampak sebagai dua pengukuran, padahal peternak hanya sekali menimbang dombanya. Karena itu, tinjauan berikut membandingkan tiga hal yang menentukan isi riwayat, yaitu cara mengenali individu, cara memasukkan hasil pengukuran, dan cara mengenali data yang datang kembali.
 
 \section{Tinjauan Penelitian Terdahulu}
 
 Tabel~\ref{tab:penelitian-terdahulu} membandingkan penelitian berdasarkan jenis data
 yang dicatat, hasil yang diperlihatkan, serta persoalan yang masih perlu diuji pada
 aplikasi domba. Studi pada kambing dan sapi digunakan untuk menelaah alur perangkat
-lunak, sedangkan studi pada domba memberikan bukti yang sesuai dengan objek ternak
-penelitian. Satu penelitian sistem terdistribusi disertakan untuk menjelaskan perilaku
+lunak, sedangkan studi pada domba
+menunjukkan cara mengikuti perubahan bobot domba dan mendokumentasikan
+kehilangan tag telinganya.
+Satu penelitian sistem terdistribusi disertakan untuk menjelaskan perilaku
 penyimpanan ketika perangkat mengirim permintaan yang sama lebih dari sekali.
 
-Penggantian tag telah muncul dalam aplikasi pencatatan ternak. Gambar~7 pada Aisuwarya
-dkk.~(\citeyear{aisuwarya2019rfid}) memperlihatkan antarmuka untuk mengganti tag RFID
-sapi yang hilang. Sementara itu, Amrulloh dkk.~(\citeyear{amrulloh2024integrasi}) dan
-Wardhana dkk.~(\citeyear{wardhana2026pemantauan}) memperlihatkan pengiriman hasil
-timbang yang terkait dengan identitas ternak. Jika kedua alur ini digunakan bersama,
-mengganti kode pada profil saja menyisakan persoalan. Sebuah timbangan masih dapat
-membawa hasil pengukuran dengan kode lama ketika peternak sudah menggunakan kode baru.
+Pada aplikasi pencatatan sapi, Aisuwarya dkk.~(\citeyear{aisuwarya2019rfid}) menjadikan pemindaian tag sebagai jalan masuk ke data individu. Informasi kesehatan, inseminasi, kelahiran, dan pertumbuhan dapat ditemukan melalui identitas sapi. Gambar~7 pada penelitian tersebut juga memperlihatkan antarmuka penggantian tag yang hilang. Bagi aplikasi domba, bagian ini memberi contoh konkret bahwa penggantian dapat menjadi pekerjaan peternak melalui aplikasi. Gambar itu menjelaskan tindakan pengguna, tetapi untuk mengetahui nasib
+hasil timbang yang masih membawa kode tag lama
+diperlukan bukti tentang apa yang terjadi sesudah penggantian.
+
+Amrulloh dkk.~(\citeyear{amrulloh2024integrasi}) membahas sisi lain dari pencatatan individu melalui integrasi timbangan kambing dengan aplikasi web dan Android.
+Timbangan mengirim kode tag RFID dan hasil timbang kambing melalui layanan
+web agar data itu dapat diakses pada aplikasi. Perangkat mengirim hasil timbang
+ketika angka di layar sudah relatif stabil, yaitu saat perubahan angkanya
+kecil. Amrulloh dkk. menjelaskan alur pengiriman melalui contoh data dari
+timbangan, lalu melaporkan uji fungsi aplikasi web secara terpisah.
+Untuk menilai ketepatan profil setelah penggantian tag, perlu diketahui pula kapan domba ditimbang dan tag mana yang terpasang ketika itu.
+
+Wardhana dkk.~(\citeyear{wardhana2026pemantauan}) menempatkan timbangan terhubung dalam kegiatan pemantauan kambing peranakan etawa di peternakan komunal. Aplikasi menyediakan hasil pemantauan serta riwayat pakan dan kesehatan. Seluruh 20 catatan pada pengujian pengiriman berhasil diteruskan. Penilaian pengguna dengan \textit{System Usability Scale} menghasilkan skor rata-rata 83,5. Kedua hasil tersebut menjawab pertanyaan yang berbeda. Keberhasilan pengiriman memberi bukti bahwa catatan mencapai tujuan dalam kondisi uji, sedangkan skor pengguna menjelaskan penilaian mereka terhadap penggunaan aplikasi. Untuk penelitian domba, kondisi yang masih perlu diperiksa adalah
+ketika peternak mengganti tag telinga setelah penimbangan dan sebelum
+hasil timbang sampai ke aplikasi.
+
+Decandia dkk.~(\citeyear{decandia2026domba}) memperlihatkan mengapa hasil
+timbang perlu dikaitkan dengan domba yang sama dari waktu ke waktu. Dalam
+studi tersebut, peneliti membandingkan hasil timbang tiap induk untuk
+mengikuti perubahan bobot selama penelitian pakan. Karakus
+dkk.~(\citeyear{karakus2015tag}) menunjukkan situasi yang dapat mengganggu
+kesinambungan riwayat itu, yaitu ketika tag telinga hilang dan perlu diganti.
+Pada aplikasi yang diusulkan, hasil timbang sebelumnya tetap perlu ditemukan
+pada profil yang sama setelah peternak memasang tag pengganti.
+
+Penggunaan informasi bobot juga bergantung pada pertanyaan yang ingin dijawab. Firdausa dkk.~(\citeyear{firdausa2026preferensi}) melaporkan preferensi bobot 25--35~kg dalam survei terhadap 31 responden pada segmen domba potong harian di Garut. Penelitian itu memberikan konteks bagi kebutuhan menemukan bobot seekor domba saat calon pembeli bertanya. Penelitian Decandia dkk. memberikan dasar yang lebih dekat untuk penggunaan pengukuran berulang guna membaca perubahan bobot. Kedua tujuan tersebut menjelaskan mengapa aplikasi perlu menampilkan tanggal pengukuran bersama hasilnya.
 
 Selang antara pencatatan dan penerimaan data juga ditemui pada aplikasi peternakan.
 Savoia dkk.~(\citeyear{savoia2023dtreo}) menjelaskan bahwa Dtreo dapat mencatat data
-per individu ketika tersambung maupun luring. Dalam program pembibitan kambing di
-India, petugas mengumpulkan data melalui tablet atau telepon saat berada di desa.
-Mekanisme ini memperlihatkan bahwa waktu pencatatan di lapangan dapat berbeda dari
-waktu data tersedia di pusat. Pada timbangan, perbedaan kedua waktu itu menentukan
+per individu ketika tersambung maupun luring.
+Dalam program pembibitan kambing di India, petugas mengisi catatan pada
+aplikasi Dtreo melalui tablet atau ponsel di desa meski koneksi terbatas.
+Catatan yang dibuat saat luring kemudian dikirim ke basis data pusat ketika
+koneksi tersedia. Karena itu, waktu petugas mengisi catatan dapat berbeda
+dari waktu data tersedia di pusat.
+Pada timbangan, perbedaan kedua waktu itu menentukan
 riwayat penugasan tag mana yang perlu diperiksa ketika hasil ukur diterima.
 
 Koneksi yang terputus juga dapat membuat perangkat mengirim ulang data yang sebenarnya
@@ -112,15 +110,17 @@ tidak cukup untuk mengenali kiriman ulang.
 \bottomrule\endlastfoot
 Aisuwarya dkk.~(\citeyear{aisuwarya2019rfid})\newline \textit{Implementasi Teknologi RFID (Radio Frequency Identification) untuk Recording Data Ternak Sapi} & Riwayat individu sapi & Aplikasi Android dan pemindaian RFID & Identitas, kesehatan, reproduksi, pertumbuhan & Memuat penggantian tag hilang. Unggahan bobot otomatis sesudah penggantian belum diperlihatkan. \\
 Wardhana dkk.~(\citeyear{wardhana2026pemantauan})\newline \textit{Interactive Mobile IoT Application for Monitoring Etawa Crossbreed (PE) Goat Growth in Rural Communal Farms} & Pemantauan kambing peranakan etawa & Integrasi timbangan IoT dan aplikasi seluler & Bobot, pakan, kesehatan, kebergunaan & Seluruh 20 catatan uji terkirim. Uji tersebut belum mencakup kiriman ulang setelah penggantian tag. \\
-Amrulloh dkk.~(\citeyear{amrulloh2024integrasi})\newline \textit{Penerapan Web Service dalam Mengintegrasikan IoT dengan Platform Investasi Berbasis Website dan Mobile Android} & Pemantauan bobot kambing & Layanan web yang menghubungkan timbangan ke aplikasi & Kode RFID, bobot, pengiriman data & Uji fungsi menunjukkan alur pengiriman. Ketepatan profil saat unggahan tertunda masih perlu diuji. \\
+Amrulloh dkk.~(\citeyear{amrulloh2024integrasi})\newline \textit{Penerapan Web Service dalam Mengintegrasikan IoT dengan Platform Investasi Berbasis Website dan Mobile Android} & Pemantauan bobot kambing & Layanan web yang menghubungkan timbangan ke aplikasi & Kode tag RFID, bobot, pengiriman data & Uji fungsi menunjukkan alur pengiriman. Ketepatan profil saat unggahan tertunda masih perlu diuji. \\
 Decandia dkk.~(\citeyear{decandia2026domba})\newline \textit{Detection of Nutritionally Driven Live Weight Changes in Dairy Ewes Using a Walk-over-Weighing System} & Perubahan bobot induk domba Sarda & Timbangan lintasan dan bolus elektronik & Bobot berulang dan perlakuan nutrisi & Menunjukkan kegunaan riwayat bobot individu. Pengenalnya berupa bolus di rumen. \\
 Firdausa dkk.~(\citeyear{firdausa2026preferensi})\newline \textit{Analisis preferensi konsumen domba pada segmen potong harian di Kabupaten Garut} & Preferensi pembeli domba potong di Garut & Survei terhadap 31 responden & Bobot, umur, harga & Memberi konteks penggunaan informasi bobot pada segmen pasar yang diteliti. \\
 Karakus dkk.~(\citeyear{karakus2015tag})\newline \textit{Performance of electronic and visual ear tags in lambs under extensive conditions in Turkey} & Retensi tag pada anak domba & Pengamatan tag telinga elektronik dan visual & Kehilangan dan keterbacaan tag & Kehilangan tag di lapangan mendasari kebutuhan untuk menjaga riwayat individu. \\
 Savoia dkk.~(\citeyear{savoia2023dtreo})\newline \textit{Dtreo, a flexible cloud-based data-recording platform for data-driven decisions in sheep and goat industries} & Pencatatan ternak di lapangan & Aplikasi Dtreo untuk pencatatan daring dan luring & Data individu, konektivitas, validasi & Petugas dapat mencatat saat luring. Pergantian tag selama data mengantre belum dibahas. \\
 Lee dkk.~(\citeyear{lee2015rifl})\newline \textit{Implementing Linearizability at Large Scale and Low Latency} & Konsistensi operasi yang dikirim ulang & Pengenal permintaan dan penyimpanan hasil pada RAMCloud & Percobaan ulang dan efek operasi & Memberi dasar untuk mengenali lintasan yang sudah diproses. Pengujian asal menggunakan sistem penyimpanan terdistribusi. \\
-Penelitian yang diusulkan & Kesinam\-bungan riwayat domba & Aplikasi seluler, identitas tetap, dan rekonsiliasi unggahan & Masa penugasan tag, waktu ukur, kelengkapan, duplikasi & Akan menguji profil setelah tag diganti, keterlacakan unggahan tag lama, dan jumlah bobot resmi per lintasan. \\
+Penelitian ini & Riwayat individu domba & Profil tetap dan riwayat penugasan tag & Penggantian tag, unggahan tertunda dan berulang & Akan memeriksa profil tujuan, bukti hasil dari tag lama, dan jumlah catatan per penimbangan. \\
 \end{longtable}
 \endgroup
+
+Tabel~\ref{tab:penelitian-terdahulu} memperlihatkan bahwa bukti terdekat untuk penggantian tag berasal dari aplikasi pencatatan sapi, sedangkan bukti pengiriman bobot ke aplikasi berasal antara lain dari timbangan kambing. Pencatatan luring pada Dtreo menjelaskan bagaimana data dapat tersedia di pusat setelah kegiatan di lapangan selesai. Jika ketiga kemampuan itu digunakan bersama, satu pertanyaan masih terbuka pada studi ternak yang ditelaah. Ketika hasil lama tiba sesudah peternak mengganti tag, bagaimana riwayat domba dipertahankan dan asal pengukuran tetap dapat diperiksa?
 
 \section{Posisi dan Kebaruan Penelitian}
 
@@ -140,32 +140,11 @@ memindai tag pengganti melalui aplikasi, peternak dapat menjalankan penggantian 
 perlu memahami konfigurasi perangkat IoT. Catatan kesehatan, pemberian pakan,
 reproduksi, dan bobot yang sudah tercatat tetap merujuk pada identitas domba tersebut.
 
-Satu percobaan penimbangan, yang disebut lintasan, dapat menghasilkan sejumlah sampel
-dan satu hasil dari perangkat. ESP32 akan menentukan bobot stabil, sedangkan layanan
-penerimaan akan memeriksa kelengkapan data dan keabsahan hasil ukur. Untuk mencatat
-bobot resmi, layanan juga mensyaratkan waktu pengukuran yang tepercaya dan tepat satu
-penugasan tag yang cocok pada waktu itu serta masih aktif saat unggahan selesai.
-Jika unggahan tag lama baru
-selesai sesudah penggantian, layanan akan menyimpan sampel, tag lama, dan waktu
-pengukuran untuk penelusuran tanpa menambahkan bobot resmi. Aturan ini mencegah hasil
-lama muncul pada domba lain apabila tag tersebut kelak dipakai kembali.
+Sebagai contoh, seekor domba ditimbang ketika jaringan kandang terputus. Peternak kemudian mengganti tag yang rusak pada profil domba itu.
+Ketika hasil timbang lama sampai, kiriman tersebut masih membawa kode tag
+yang dibaca timbangan sebelum penggantian.
+Riwayat penugasan memberi keterangan tentang domba yang mengenakan tag itu pada waktu ukur. Karena penugasannya telah berakhir saat keputusan pencatatan dibuat, aplikasi yang diusulkan akan menyimpan data pengukuran lengkap beserta alasan penahanan untuk penelusuran. Angka itu tidak ditambahkan ke grafik pertumbuhan. Peternak tetap dapat membuka riwayat yang sudah tercatat melalui tag pengganti.
 
-Pembedaan antara lintasan dan kiriman memungkinkan aplikasi memeriksa apa yang masih
-kurang setelah sambungan pulih. Layanan akan mengenali setiap lintasan melalui
-pengenal yang tetap dan setiap sampel melalui nomornya dalam lintasan. Unggahan
-sebagian akan tetap menunggu kelengkapannya. Pengiriman ulang data yang sama akan
-merujuk pada catatan yang sudah tersimpan, sedangkan isi yang berbeda pada pengenal
-yang sama akan ditahan untuk pemeriksaan. Dengan aturan tersebut, satu lintasan yang
-memenuhi syarat hanya boleh menambah satu bobot resmi, berapa pun jumlah percobaan
-pengirimannya.
+Pengiriman kembali mempunyai akibat yang berbeda bergantung pada apakah data sebelumnya sudah tersimpan. Bila pengiriman pertama terputus sebelum lengkap, layanan belum menyimpan catatan dari pengiriman tersebut. Timbangan dapat mengirim kembali satu sesi secara utuh. Bila sesi sudah tersimpan dan hanya balasannya yang gagal diterima perangkat, kiriman identik berikutnya merujuk pada hasil pemeriksaan yang sama. Dengan demikian, satu kali menimbang menghasilkan paling banyak satu tambahan pada riwayat bobot, meskipun data dikirim beberapa kali. Jumlah catatan yang dibaca peternak tetap mencerminkan banyaknya pengukuran yang memenuhi syarat.
 
-Pengujian akan dimulai dari tugas peternak untuk membuat atau membuka profil, memasukkan
-catatan pemeliharaan, dan membuka riwayat pemeliharaan pada profil yang sama.
-Pengujian integrasi selanjutnya akan mengikuti satu domba sebelum dan sesudah
-penggantian tag serta mencakup unggahan sebagian, kiriman ulang, konflik penugasan,
-dan waktu pengukuran yang meragukan. Hasil akan diperiksa melalui profil tujuan,
-keberadaan bukti asli, dan jumlah bobot resmi per lintasan. Untuk memeriksa masukan
-perangkat, uji penimbangan akan menggunakan timbangan acuan dan mencakup keadaan
-ketika angka tampak stabil meskipun domba belum sepenuhnya berada di atas platform.
-Dengan demikian, kesalahan pengukuran dapat dibedakan dari kesalahan penentuan profil
-atau penyimpanan hasil.
+Kontribusi perangkat lunak dalam proyek ini terletak pada hubungan antara pekerjaan peternak ketika mengganti tag dan cara aplikasi menerima hasil dari timbangan. Hubungan tersebut dapat ditelaah dari dua sisi. Pada profil, peternak perlu menemukan catatan terdahulu dan hasil timbang berikutnya untuk domba yang sama. Pada data yang diterima, penguji perlu dapat menelusuri asal hasil lama dan menjelaskan mengapa hasil itu muncul atau tertahan dari riwayat. Kedua sisi tersebut memberi dasar untuk menilai kesinambungan riwayat sepanjang pergantian tag dalam kondisi yang belum dilaporkan bersama oleh studi pembanding.
