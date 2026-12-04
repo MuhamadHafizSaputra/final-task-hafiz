@@ -5,171 +5,171 @@
          blabel/.style={fill=white,align=center,font=\scriptsize,inner sep=1.5pt}}
 \section{Deskripsi Umum Penelitian}
 
-Penelitian ini berfokus pada pengembangan aplikasi pencatatan domba yang terintegrasi dengan timbangan berbasis \textit{Internet of Things} (IoT). Saat seekor domba ditimbang, peternak memerlukan hasil yang dapat dibac. Pada penimbangan berikutnya, peternak perlu menemukan hasil sebelumnya untuk melihat perubahan bobot dan menelusuri catatan kesehatan, pemberian pakan, atau reproduksi pada periode yang sama. Aplikasi akan menghimpun hasil timbang dan catatan pemeliharaan pada satu profil yang tetap digunakan sepanjang pemeliharaan domba.
+Penelitian ini berfokus pada pengembangan aplikasi pencatatan domba yang terintegrasi dengan timbangan berbasis \textit{Internet of Things} (IoT). Saat seekor domba ditimbang, peternak memerlukan hasil yang dapat dibaca. Pada penimbangan berikutnya, peternak perlu menemukan hasil sebelumnya untuk melihat perubahan bobot dan menelusuri catatan kesehatan, pemberian pakan, atau reproduksi pada periode yang sama. Aplikasi akan menghimpun hasil timbang dan catatan pemeliharaan pada satu profil yang tetap digunakan sepanjang pemeliharaan domba.
 
-Hubungan antara hasil timbang dan profil perlu dipertahankan ketika peternak mengganti tag identifikasi frekuensi radio (\textit{radio frequency identification}, RFID). Sebagai ilustrasi, seekor domba ditimbang dengan tag lama saat koneksi terputus. Sebelum timbangan sempat mengirimkan rekaman itu, peternak memasang tag baru dan menyimpan penggantiannya pada aplikasi. Ketika rekaman tiba, kode yang dibaca di kandang sudah berbeda dari kode aktif pada profil. Untuk menentukan apakah hasil tersebut dapat masuk ke riwayat bobot, layanan memerlukan waktu ukur serta riwayat penugasan tag. Kode lama juga perlu dipertahankan agar asal pengukuran tetap dapat diperiksa.
+Hubungan antara hasil timbang dan profil perlu dipertahankan ketika peternak mengganti tag identifikasi frekuensi radio (\textit{radio frequency identification}, RFID). Sebagai ilustrasi, seekor domba ditimbang dengan tag lama saat koneksi terputus. Sebelum timbangan sempat mengirimkan data itu, peternak melepas tag lama dan mencatat pelepasannya pada aplikasi. Ketika data tiba, kode tag yang dibaca di kandang sudah tidak aktif. Untuk menentukan apakah hasil tersebut dapat masuk ke riwayat bobot, server memerlukan waktu ukur serta riwayat penugasan tag. Kode tag lama juga perlu dipertahankan agar asal pengukuran tetap dapat diperiksa.
 
-Satu sesi penimbangan dalam penelitian ini merupakan satu percobaan menimbang seekor domba. Setelah membaca tag, perangkat akan mengukur bobot domba. Ketika hasil pengukuran sudah cukup stabil, perangkat akan menetapkan bobot akhir dan menyimpan rekaman sesi. Ketika jaringan terputus, perangkat tetap dapat menampilkan hasil lokal dan menunda unggahan. Layanan akan memeriksa data yang diterima beserta riwayat penugasan tag sebelum mencatat bobot resmi pada profil. Gambar~\ref{fig:b3-arsitektur} memperlihatkan jalur data perangkat dan jalur interaksi peternak.%
+Satu sesi penimbangan dalam penelitian ini merupakan satu percobaan menimbang seekor domba. Setelah membaca tag, perangkat akan mengukur bobot domba. Ketika hasil pengukuran sudah cukup stabil, perangkat akan menetapkan bobot akhir dan menyimpan data sesi. Ketika jaringan terputus, perangkat tetap dapat menampilkan hasil lokal dan menunda unggahan. Server yang dibangun dengan Next.js menyediakan antarmuka pemrograman aplikasi (API) untuk menerima data timbangan. Server ini memeriksa unggahan dan riwayat penugasan tag sebelum menentukan apakah bobot dapat dicatat pada profil. \hyperlink{b3-arsitektur-gambar}{Gambar~\getrefnumber{fig:b3-arsitektur}} menunjukkan hubungan timbangan dan aplikasi peternak dengan Next.js serta basis data.
 
-\begin{figure}[htbp]
-{
+\begin{figure}[H]
 \centering
-\begin{tikzpicture}[every node/.style={align=center}]
+\begin{tikzpicture}
 \node[bnode,text width=4.3cm] (a) at (0,0) {Timbangan ESP32\\RFID, sensor, LCD, microSD};
 \node[bnode,text width=4.3cm] (b) at (6,0) {Aplikasi peternak\\Profil dan riwayat domba};
-\node[bnode] (c) at (0,-2) {API perangkat\\Supabase PostgREST};
-\node[bnode] (d) at (6,-2) {API aplikasi\\Next.js};
-\node[bnode] (e) at (3,-3.8) {Rekonsiliasi dan penyimpanan\\Supabase / PostgreSQL};
-\draw[<->] (a)--node[blabel]{sesi, bukti simpan, pindai} (c);
-\draw[<->] (b)--node[blabel]{profil, permintaan pindai, riwayat} (d);
-\draw[<->] (c.south)--(e.west);
-\draw[<->] (d.south)--(e.east);
+\node[bnode,text width=5.3cm] (api) at (3,-3.1) {Server Next.js\\API perangkat dan aplikasi\\Penerimaan dan rekonsiliasi};
+\node[bnode,text width=5.3cm] (db) at (3,-5.1) {Supabase / PostgreSQL\\Penyimpanan sesi, penugasan, dan keputusan};
+\draw[<->] (a.south) -- node[blabel]{sesi, bukti simpan, pindai} (api.north west);
+\draw[<->] (b.south) -- node[blabel]{profil, pindai, riwayat} (api.north east);
+\draw[<->] (api) -- node[blabel,right]{baca dan simpan data} (db);
+\node[anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-arsitektur-gambar}{}};
 \end{tikzpicture}
-}
-\caption{Hubungan timbangan, layanan penerima, basis data, dan aplikasi peternak}\label{fig:b3-arsitektur}
+\caption{Hubungan timbangan, server Next.js, basis data, dan aplikasi peternak}
+\label{fig:b3-arsitektur}
 \end{figure}
 
-Pada Gambar~\ref{fig:b3-arsitektur}, kedua jalur bertemu ketika layanan menentukan hubungan antara rekaman timbang dan profil. Dari sisi perangkat, satu pengukuran membawa kode tag dan hasil yang dipilih di kandang. Dari sisi aplikasi, penggantian tag membawa informasi mengenai perubahan penugasan pada profil. Urutan penyimpanan kedua informasi itu menentukan pemeriksaan yang perlu dilakukan bersama oleh pengembang perangkat dan aplikasi. %change "membawa" term with general indonesia term
+\hyperlink{b3-arsitektur-gambar}{Gambar~\getrefnumber{fig:b3-arsitektur}} memperlihatkan dua jenis permintaan yang masuk ke server Next.js. Timbangan mengunggah data sesi yang memuat kode tag dan hasil timbang. Aplikasi peternak mengirim permintaan untuk memindai tag, menyimpan penggantian tag, atau membuka riwayat bobot. Saat menerima unggahan, Next.js memeriksa riwayat penugasan di PostgreSQL dan menentukan apakah hasil timbang dapat dicatat pada profil.
 
-Hafiz akan mengembangkan aplikasi seluler, basis data, dan layanan penerima serta merancang aturan rekonsiliasi dan pengujian perangkat lunak. Lutfi akan mengembangkan platform timbang, perangkat tegar ESP32, pembacaan RFID, deteksi keberadaan domba, pemilihan bobot stabil, dan penyimpanan lokal. Keduanya akan menyepakati pertukaran pesan serta menguji sistem dari pembacaan tag hingga penelusuran hasil pada aplikasi.
+Penulis akan mengembangkan aplikasi seluler, basis data, dan server penerima data serta merancang aturan rekonsiliasi dan pengujian perangkat lunak. Rekan satu tim akan mengembangkan platform timbang, program yang berjalan pada ESP32, pembacaan RFID, deteksi keberadaan domba, pemilihan bobot stabil, dan penyimpanan lokal. Keduanya akan menyepakati pertukaran pesan serta menguji sistem dari pembacaan tag hingga penelusuran hasil pada aplikasi.
 
 Pengujian bersama akan mengikuti urutan kejadian yang dihadapi peternak. Tim akan membandingkan keadaan ketika hasil timbang sudah tercatat sebelum tag diganti dengan keadaan ketika unggahan dari tag lama baru selesai sesudah penggantian. Perbandingan ini menjadi dasar untuk menilai apakah riwayat bobot pada profil tetap tepat dan apakah setiap hasil yang tertunda masih dapat ditelusuri ke sesi asalnya.
 
 \section{Metodologi Penelitian}
 
-Penelitian ini akan menggunakan pengembangan prototipe dan pengujian berbasis skenario. Rancangan alur kerja dan model awal basis data telah tersedia. Berdasarkan keduanya, tim akan menentukan data yang perlu disimpan sejak domba ditimbang agar hasil pada aplikasi dapat diperiksa kembali. Kebutuhan tersebut akan menjadi dasar perancangan basis data, antarmuka peternak, dan pertukaran data dengan timbangan. Setelah prototipe terintegrasi, tim akan membandingkan isi riwayat pada aplikasi dengan hasil yang diharapkan untuk setiap urutan penimbangan, penggantian tag, dan unggahan. Gambar~\ref{fig:b3-metode} menunjukkan penanggung jawab dan luaran yang menandai selesainya setiap tahap.
+Penelitian ini akan menggunakan pengembangan prototipe dan pengujian berbasis skenario. Rancangan alur kerja dan model awal basis data telah tersedia. Berdasarkan keduanya, tim akan menentukan data yang perlu disimpan sejak domba ditimbang agar hasil pada aplikasi dapat diperiksa kembali. Kebutuhan tersebut akan menjadi dasar perancangan basis data, antarmuka peternak, dan pertukaran data dengan timbangan. Setelah prototipe terintegrasi, tim akan membandingkan isi riwayat pada aplikasi dengan hasil yang diharapkan untuk setiap urutan penimbangan, penggantian tag, dan unggahan. \hyperlink{b3-metode-gambar}{Gambar~\getrefnumber{fig:b3-metode}} menunjukkan penanggung jawab dan luaran yang menandai selesainya setiap tahap.
 
 \begin{figure}[htbp]
-{
 \centering
 \begin{tikzpicture}[every node/.style={bnode,text width=10.6cm,font=\small}]
-\node (a) at (0,0) {Sudah tersedia: rancangan alur kerja dan model awal basis data};
-\node (b) at (0,-1.4) {Analisis kebutuhan (Hafiz): empat masalah terpetakan ke kriteria uji};
-\node (c) at (0,-2.8) {Rancangan data (Hafiz): hubungan profil, penugasan, sesi, dan keputusan dapat ditelusuri};
-\node (d) at (0,-4.2) {Rancangan antarmuka (Hafiz): tersedia sketsa untuk pencatatan, penggantian tag, dan penelusuran bobot};
-\node (e) at (0,-5.6) {Rancangan integrasi (Hafiz dan Lutfi): pesan dan tanggapan untuk unggahan lengkap, terputus, dan berulang disepakati};
-\node (f) at (0,-7) {Pengembangan dan integrasi (keduanya): satu sesi uji dapat diikuti dari perangkat hingga profil tujuan};
-\node (g) at (0,-8.4) {Pengujian dan analisis (keduanya): tiap skenario memiliki bukti, hasil aktual, dan keputusan lulus atau gagal};
-\foreach \i/\j in {a/b,b/c,c/d,d/e,e/f,f/g}{\draw[->] (\i)--(\j);}
+\node (b) at (0,-0.00) {\textbf{Analisis kebutuhan (penulis)}\\Memetakan kebutuhan peternak ke kriteria uji};
+\node (c) at (0,-1.65) {\textbf{Perancangan basis data (penulis)}\\Menghubungkan profil, penugasan tag, dan hasil timbang};
+\node (d) at (0,-3.30) {\textbf{Perancangan antarmuka (penulis)}\\Menyusun sketsa formulir dan halaman riwayat};
+\node (e) at (0,-4.95) {\textbf{Perancangan integrasi (kedua anggota tim)}\\Menyepakati isi pesan dan tanggapan server};
+\node (f) at (0,-6.60) {\textbf{Pengembangan dan integrasi (kedua anggota tim)}\\Menelusuri satu sesi dari timbangan hingga aplikasi};
+\node (g) at (0,-8.25) {\textbf{Pengujian dan analisis (penulis)}\\Mencocokkan data sesi dan isi riwayat dengan hasil yang diharapkan};
+\foreach \i/\j in {b/c,c/d,d/e,e/f,f/g}{\draw[->] (\i)--(\j);}
+\node[draw=none,fill=none,text width=0pt,anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-metode-gambar}{}};
 \end{tikzpicture}
-}
-\caption{Tahap penelitian, penanggung jawab, dan indikator capaian}\label{fig:b3-metode}
+\caption{Tahapan penelitian dan pembagian tugas}\label{fig:b3-metode}
 \end{figure}
 
-Alur pada Gambar~\ref{fig:b3-metode} dapat diikuti melalui kebutuhan agar riwayat domba tetap tersambung setelah penggantian tag. Pada tahap perencanaan, kebutuhan tersebut menentukan hubungan yang perlu disimpan antara profil dan penugasan tag. Hubungan ini selanjutnya menentukan data yang harus dikirim perangkat dan bobot yang boleh ditampilkan pada layar riwayat. Pada tahap pengujian, tim akan membuka kembali profil tujuan dan mencocokkan isinya dengan sesi yang seharusnya tercatat. Dengan urutan ini, kriteria untuk memeriksa prototipe dapat dirumuskan sejak rancangan data disusun.
+Alur pada \hyperlink{b3-metode-gambar}{Gambar~\getrefnumber{fig:b3-metode}} dapat diikuti melalui kebutuhan agar riwayat domba tetap tersambung setelah penggantian tag. Pada tahap perencanaan, kebutuhan tersebut menentukan hubungan yang perlu disimpan antara profil dan penugasan tag. Hubungan ini selanjutnya menentukan data yang harus dikirim perangkat dan bobot yang boleh ditampilkan pada layar riwayat. Pada tahap pengujian, tim akan membuka kembali profil tujuan dan mencocokkan isinya dengan sesi yang seharusnya tercatat. Dengan urutan ini, kriteria untuk memeriksa prototipe dapat dirumuskan sejak rancangan data disusun.
 
 \subsection{Analisis Kebutuhan Sistem}
 
-Analisis kebutuhan sistem akan menerjemahkan empat rumusan masalah pada Bab~1 menjadi fungsi yang diperlukan peternak dan kriteria untuk memeriksa fungsi tersebut. Pada pencatatan pemeliharaan, peternak menentukan profil tujuan ketika membuka formulir. Pada penimbangan, sistem perlu menentukan profil dari tag yang dibaca perangkat, meskipun tag itu sudah diganti ketika hasil diterima. Dari kedua alur tersebut, tim akan merumuskan kebutuhan berikut sebagai dasar skenario penerimaan.
+Analisis kebutuhan sistem akan merumuskan fungsi yang diperlukan peternak serta kriteria untuk memeriksanya berdasarkan tiga rumusan masalah pada Bab~1. Pada pencatatan pemeliharaan, peternak menentukan profil tujuan ketika membuka formulir. Pada penimbangan, sistem perlu menentukan profil dari tag yang dibaca perangkat, meskipun tag itu sudah diganti ketika hasil diterima. Dari kedua alur tersebut, tim akan merumuskan kebutuhan berikut sebagai dasar skenario penerimaan.
 \begin{enumerate}
 \item Peternak perlu membuat, mencari, dan memperbarui profil, termasuk ketika domba belum memiliki tag. Setiap catatan pemeliharaan harus dapat ditemukan kembali melalui profil, tanggal kejadian, dan isi yang disimpan.
-\item Bobot akhir yang memenuhi syarat perlu tercatat pada profil domba yang ditimbang. Peternak harus dapat menelusuri waktu ukur dan nilai bobot resmi melalui daftar maupun grafik.
+\item
+Bobot akhir yang memenuhi syarat perlu tercatat pada profil domba yang ditimbang. Peternak harus dapat menelusuri waktu ukur dan nilai hasil timbang yang tercatat melalui daftar maupun grafik.
 \item Penggantian tag perlu mempertahankan identitas tetap domba. Sistem harus menyimpan masa berlaku setiap penugasan agar pergantian atau penggunaan kembali kode tag tidak memindahkan riwayat.
-\item Layanan perlu menyimpan sesi lengkap yang terlambat diunggah beserta tag dan waktu ukur asal. Pengiriman ulang sesi yang sama harus mempertahankan bukti dan jumlah bobot resmi.
+\item
+Server perlu menyimpan sesi lengkap yang terlambat diunggah beserta tag dan waktu ukur asal. Pengiriman ulang sesi yang sama harus mempertahankan bukti dan jumlah entri dalam riwayat bobot.
 \end{enumerate}
 
-Keempat kebutuhan itu memberikan ukuran keberhasilan yang berbeda. Untuk pencatatan pemeliharaan, penguji dapat membuka kembali profil yang dipilih dan membandingkan isi entri dengan masukan peternak. Untuk penimbangan otomatis, keberadaan angka pada layar belum cukup untuk menentukan ketepatan pencatatan. Penguji juga perlu memeriksa domba yang memperoleh bobot, sesi asalnya, dan jumlah catatan yang terbentuk apabila sesi itu dikirim kembali. Pemeriksaan inilah yang menentukan fungsi yang perlu tersedia pada prototipe pertama.
-Cakupan minimum prototipe meliputi profil dan catatan pemeliharaan, pencatatan hasil timbangan pada profil yang tepat, kesinambungan riwayat saat tag diganti, serta rekonsiliasi unggahan tertunda dan berulang. Sesi dari penugasan tag yang sudah berakhir akan tetap dapat ditelusuri di luar riwayat bobot resmi. Satu sesi yang layak hanya dapat menghasilkan satu catatan bobot resmi.
+Penguji akan membuka kembali profil yang dipilih untuk memastikan bahwa isi catatan pemeliharaan sesuai dengan masukan peternak. Untuk hasil penimbangan, penguji akan mencocokkan angka pada LCD timbangan dengan bobot pada halaman riwayat domba yang ditimbang. ID sesi digunakan untuk menelusuri kedua nilai ke penimbangan yang sama. Setelah data sesi dikirim ulang, penguji akan menghitung kembali jumlah entri pada riwayat tersebut.
+Cakupan minimum prototipe meliputi profil dan catatan pemeliharaan, pencatatan hasil timbangan pada profil yang tepat, kesinambungan riwayat saat tag diganti, serta rekonsiliasi unggahan tertunda dan berulang. Sesi dari penugasan tag yang sudah berakhir akan tetap dapat ditelusuri di luar riwayat bobot. Satu sesi yang layak hanya dapat menghasilkan satu entri dalam riwayat bobot.
 
 \subsection{Perancangan Basis Data}
 
-Perancangan basis data akan menentukan data yang perlu disimpan dan hubungan antarrekaman agar setiap hasil timbang dapat ditelusuri ke domba asalnya. Seekor domba dapat berganti tag, dan tag yang dilepas dapat dipasang pada domba lain. Jika basis data hanya menyimpan penugasan yang sedang aktif, hasil yang terlambat diunggah berisiko dikaitkan dengan pemakai tag yang baru. Karena itu, rancangan akan menghubungkan profil tetap domba dengan masa berlaku setiap penugasan dan menyimpan kode tag asli pada rekaman penimbangan.
+Perancangan basis data akan menentukan data yang perlu disimpan dan hubungan antardata agar setiap hasil timbang dapat ditelusuri ke domba asalnya. Seekor domba dapat berganti tag, dan tag yang dilepas dapat dipasang pada domba lain. Jika basis data hanya menyimpan penugasan yang sedang aktif, hasil yang terlambat diunggah berisiko dikaitkan dengan pemakai tag yang baru. Karena itu, rancangan akan menghubungkan profil tetap domba dengan masa berlaku setiap penugasan dan menyimpan kode tag asli pada data penimbangan.
 
-Basis data akan menggunakan identitas tetap sebagai kunci profil domba. Catatan kesehatan, pemberian pakan, dan reproduksi mengacu pada identitas tersebut serta memuat tanggal kejadian dan identitas pencatat. Setiap penugasan RFID menyimpan kode tag, profil, waktu mulai, waktu akhir, dan peternak yang mencatat perubahan. Pada saat mengganti tag, layanan akan mengakhiri penugasan lama dan memulai penugasan baru dalam satu transaksi dengan waktu efektif yang sama. Batas awal termasuk dalam masa berlaku, sedangkan batas akhir menjadi awal berlakunya perubahan.
+Basis data akan menggunakan identitas tetap sebagai kunci profil domba. Catatan kesehatan, pemberian pakan, dan reproduksi mengacu pada identitas tersebut serta memuat tanggal kejadian dan identitas pencatat. Setiap penugasan RFID menyimpan kode tag, profil, waktu mulai, waktu akhir, dan peternak yang mencatat perubahan. Pada saat mengganti tag, server akan mengakhiri penugasan lama dan memulai penugasan baru dalam satu transaksi dengan waktu efektif yang sama. Batas awal termasuk dalam masa berlaku, sedangkan batas akhir menjadi awal berlakunya perubahan.
 
-Setiap sesi memiliki ID tersendiri setelah satu tag terbaca dengan pasti. Rekaman sesi memuat perangkat, tag asal, waktu ukur, status jam, bacaan mentah bernomor, jendela sampel terpilih, dan hasil lokal. Nomor sampel harus unik di dalam sesi. Keputusan rekonsiliasi menyimpan status dan, jika sesi ditahan, alasannya. Untuk sesi yang layak, keputusan mengacu pada penugasan yang membuktikan hubungan ke domba. Riwayat resmi dibentuk dari keputusan tersebut sehingga pemakaian kembali suatu kode tag tidak mengubah pemilik hasil terdahulu. Gambar~\ref{fig:b3-model} merangkum hubungan logis ini.
+Setiap sesi memiliki ID tersendiri serta memuat identitas perangkat, kode tag, waktu ukur, status jam, sampel bernomor, dan bobot akhir dari timbangan. Nomor sampel menunjukkan urutan bacaan dan batas kelompok sampel yang digunakan untuk menghitung bobot akhir. Jika bobot masuk ke riwayat, basis data menyimpan rujukan ke penugasan tag yang digunakan untuk menentukan profil tujuan. Jika bobot ditahan, basis data menyimpan alasan keputusan bersama data sesi. \hyperlink{b3-model-gambar}{Gambar~\getrefnumber{fig:b3-model}} menunjukkan hubungan antardata tersebut.
 
 \begin{figure}[htbp]
-{
 \centering
 \begin{tikzpicture}
-\node[bnode] (p) at (0,0) {Profil domba};
-\node[bnode] (r) at (6,0) {Catatan pemeliharaan};
-\node[bnode] (t) at (0,-1.7) {Penugasan tag};
-\node[bnode] (k) at (6,-1.7) {Keputusan sesi};
-\node[bnode] (s) at (6,-3.4) {Sesi penimbangan};
-\node[bnode] (x) at (0,-3.4) {Sampel bernomor};
-\draw[->] (p)--node[blabel]{memiliki 0 atau lebih} (r);
-\draw[->] (p)--node[blabel]{0 atau lebih} (t);
-\draw[->] (k)--node[blabel]{merujuk 1 jika resmi} (t);
+\node[bnode,text width=3.3cm] (p) at (0,0) {Profil domba};
+\node[bnode,text width=3.3cm] (r) at (7,0) {Catatan pemeliharaan};
+\node[bnode,text width=3.3cm] (t) at (0,-2.2) {Penugasan tag};
+\node[bnode,text width=3.3cm] (k) at (7,-2.2) {Keputusan sesi};
+\node[bnode,text width=3.3cm] (s) at (7,-4.4) {Sesi penimbangan};
+\node[bnode,text width=3.3cm] (x) at (0,-4.4) {Sampel bernomor};
+\draw[->] (p)--node[blabel,above]{memiliki 0 atau lebih} (r);
+\draw[->] (p)--node[blabel]{0 atau lebih penugasan} (t);
+\draw[->] (k)--node[blabel,above,font=\tiny]{merujuk satu penugasan\\jika bobot masuk riwayat} (t);
 \draw[->] (s)--node[blabel]{paling banyak 1} (k);
-\draw[->] (s)--node[blabel]{memuat sampel} (x);
+\draw[->] (s)--node[blabel,above]{memuat sampel} (x);
+\node[draw=none,fill=none,text width=0pt,anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-model-gambar}{}};
 \end{tikzpicture}
-}
 \caption{Hubungan logis identitas domba, sesi penimbangan, dan keputusan rekonsiliasi}\label{fig:b3-model}
 \end{figure}
 
-Sebagai contoh pembacaan Gambar~\ref{fig:b3-model}, misalkan profil D1 semula menggunakan tag A dan kemudian beralih ke tag B. Penelusuran satu rekaman dimulai dari sesi yang memuat kode A dan waktu ukur asli. Melalui riwayat penugasan, penguji dapat mengetahui bahwa A digunakan oleh D1 pada waktu tersebut. Jika penugasan A masih aktif ketika layanan memutuskan pencatatan dan seluruh syarat lain terpenuhi, keputusan sesi akan merujuk pada penugasan itu. Bobot yang sudah resmi tetap dapat dibaca pada D1 setelah tag B dipasang.
+Sebagai contoh pembacaan \hyperlink{b3-model-gambar}{Gambar~\getrefnumber{fig:b3-model}}, misalkan profil D1 semula menggunakan tag A dan kemudian beralih ke tag B. Penelusuran satu hasil timbang dimulai dari sesi yang memuat kode tag A dan waktu ukur asli. Melalui riwayat penugasan, penguji dapat mengetahui bahwa A digunakan oleh D1 pada waktu tersebut. Jika penugasan A masih aktif ketika server memutuskan pencatatan dan seluruh syarat lain terpenuhi, keputusan sesi akan merujuk pada penugasan itu. Bobot yang sudah tercatat tetap dapat dibaca pada D1 setelah tag B dipasang.
 
-Apabila penugasan A sudah ditutup sebelum keputusan dibuat, layanan akan menyimpan sampel, hasil lokal, dan alasan penahanan pada sesi asal. Penyimpanan tersebut memungkinkan penguji menerangkan mengapa timbangan menghasilkan suatu nilai meskipun riwayat resmi D1 tidak bertambah. Perbedaan antara rekaman sesi dan bobot resmi ini juga menentukan data yang akan disajikan kepada peternak pada halaman profil.
+Apabila penugasan A sudah ditutup sebelum keputusan dibuat, server akan menyimpan sampel, hasil lokal, dan alasan penahanan pada sesi asal. Penyimpanan tersebut memungkinkan penguji menerangkan mengapa timbangan menghasilkan suatu nilai meskipun riwayat bobot D1 tidak bertambah. Perbedaan antara data sesi dan hasil timbang yang tercatat ini juga menentukan data yang akan disajikan kepada peternak pada halaman profil.
 
 \subsection{Perancangan Antarmuka Pengguna}
 
 Perancangan antarmuka pengguna akan menerjemahkan kegiatan peternak menjadi urutan tindakan dan informasi yang perlu ditampilkan pada setiap layar. Saat mencatat pemberian pakan, peternak perlu mengenali domba tujuan sebelum mengisi formulir. Saat menelusuri perubahan bobot setelah penggantian tag, peternak perlu menemukan hasil lama dan baru melalui profil domba yang sama. Kedua kebutuhan ini akan menjadi dasar sketsa halaman profil, formulir catatan pemeliharaan, dan riwayat bobot.
 
-Peternak akan memilih domba sebelum menambah catatan. Formulir kesehatan memuat tanggal dan tindakan atau pengamatan, misalnya jenis vaksin dan tanggal pemberian. Pada formulir pakan, peternak dapat menyimpan jenis pakan ketika jumlah per ekor belum diketahui. Jika jumlah diisi, aplikasi akan memeriksa nilai positif dan satuannya. Formulir reproduksi memuat tanggal dan jenis peristiwa pada induk, serta memeriksa konsistensi rincian kelahiran. Riwayat pemeliharaan akan menampilkan entri menurut tanggal kejadian. Rancangan formulir akan ditinjau bersama peternak dengan contoh pencatatan yang biasa digunakan di kandang.
+Peternak akan memilih domba sebelum menambah catatan. Formulir kesehatan memuat tanggal dan tindakan atau pengamatan, misalnya jenis vaksin dan tanggal pemberian. Pada formulir pakan, peternak mencatat tanggal pemberian dan jenis pakan. Pada formulir reproduksi, peternak memilih profil induk, lalu mencatat tanggal dan jenis kegiatan reproduksi. Untuk kelahiran, pilihan induk digunakan untuk menghubungkan profil anak dengan profil induknya. Riwayat pemeliharaan menampilkan catatan menurut tanggal. Rancangan formulir akan ditinjau bersama peternak menggunakan contoh dari kandang.
 
-Untuk memasang atau mengganti tag, peternak akan memilih timbangan dan meminta pemindaian dari profil. Aplikasi baru akan meminta peternak mendekatkan tag setelah timbangan menjawab siap. Jika perangkat sedang menimbang, aplikasi akan menampilkan status sibuk. Jika batas waktu terlampaui, peternak dapat mencoba kembali. Hasil pindai harus cocok dengan permintaan dan perangkat tujuan. Peternak memeriksa kode sebelum menyimpan. Pembatalan atau respons yang terlambat tidak akan mengubah penugasan. Pemindaian atas permintaan aplikasi memerlukan koneksi dan tidak memulai sesi penimbangan.
+Untuk memasang atau mengganti tag, peternak membuka profil domba dan meminta pemindaian melalui aplikasi. Permintaan ini memerlukan koneksi ke timbangan yang digunakan di peternakan. Setelah timbangan menyatakan siap, aplikasi meminta peternak mendekatkan tag. Jika timbangan sedang menimbang atau permintaan kedaluwarsa, aplikasi memberi tahu peternak agar mencoba kembali. Pemindaian hanya membaca kode tag. Peternak memeriksa kode yang tampil lalu menekan tombol Simpan untuk mengubah penugasan. Jika peternak membatalkan permintaan atau hasil pindai tiba setelah batas waktu, penugasan sebelumnya tetap berlaku.
 
 \begin{figure}[htbp]
-{
 \centering
 \begin{tikzpicture}
-\node[bnode,text width=5cm,align=left] at (0,0) {\textbf{Domba D1}\\Ganti tag RFID\\\rule{\linewidth}{0.3pt}\\Tag aktif: A\\Timbangan: siap\\Hasil pindai: B\\[3pt]\fbox{Simpan}\quad\fbox{Batal}};
-\node[bnode,text width=5cm,align=left] at (5.7,0) {\textbf{Domba D1}\\Riwayat bobot\\\rule{\linewidth}{0.3pt}\\\fbox{Daftar}\quad\fbox{Grafik}\\1 Nov: 30,0 kg\\15 Nov: 31,4 kg\\Perubahan: $+4{,}7\%$\\PBBH: $+100$ g/hari};
+\node[bnode,text width=5cm,align=center] at (0,0) {\textbf{Domba D1}\\Ganti tag RFID\\\rule{\linewidth}{0.3pt}\\Tag aktif: A\\Timbangan: siap\\Hasil pindai: B\\[3pt]\fbox{Simpan}\quad\fbox{Batal}};
+\node[bnode,text width=5cm,align=center] at (5.7,0) {\textbf{Domba D1}\\Riwayat bobot\\\rule{\linewidth}{0.3pt}\\\fbox{Daftar}\quad\fbox{Grafik}\\1 Nov: 30,0 kg\\15 Nov: 31,4 kg\\Perubahan: $+4{,}7\%$\\PBBH: $+100$ g/hari};
+\node[draw=none,fill=none,text width=0pt,anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-layar-gambar}{}};
 \end{tikzpicture}
-}
 \caption{Sketsa layar penggantian tag dan riwayat bobot pada satu profil}\label{fig:b3-layar}
 \end{figure}
 
-Sketsa kiri pada Gambar~\ref{fig:b3-layar} memperlihatkan saat peternak akan mengaitkan hasil pindai dengan profil yang dipilih. Jawaban siap dari timbangan menjadi petunjuk kapan tag dapat didekatkan. Jika perangkat sedang menimbang, keterangan sibuk menjelaskan mengapa pemindaian perlu ditunda. Dengan menampilkan kode aktif dan hasil pindai dalam konteks profil yang sama, aplikasi memberi kesempatan kepada peternak untuk memeriksa tag pengganti sebelum menyimpan perubahan.
+Sketsa kiri pada \hyperlink{b3-layar-gambar}{Gambar~\getrefnumber{fig:b3-layar}} memperlihatkan saat peternak akan mengaitkan hasil pindai dengan profil yang dipilih. Jawaban siap dari timbangan menjadi petunjuk kapan tag dapat didekatkan. Jika perangkat sedang menimbang, keterangan sibuk menjelaskan mengapa pemindaian perlu ditunda. Dengan menampilkan kode tag aktif dan hasil pindai dalam konteks profil yang sama, aplikasi memberi kesempatan kepada peternak untuk memeriksa tag pengganti sebelum menyimpan perubahan.
 
-Sketsa kanan memperlihatkan apa yang dapat dibaca setelah hasil penimbangan masuk ke profil. Dengan satu bobot resmi, peternak baru dapat membaca nilai dan tanggal penimbangannya. Pada contoh ilustratif tersebut, hasil 30,0~kg pada 1 November memperoleh pembanding ketika hasil 31,4~kg pada 15 November tersedia. Peternak kemudian dapat membaca besarnya kenaikan relatif terhadap bobot awal dan rata-rata pertambahan per hari. Karena unggahan terdahulu dapat tiba belakangan, daftar, grafik, dan perhitungan perubahan akan menggunakan urutan waktu ukur.
+Sketsa kanan memperlihatkan apa yang dapat dibaca setelah hasil penimbangan masuk ke profil. Dengan satu hasil timbang yang tercatat, peternak baru dapat membaca nilai dan tanggal penimbangannya. Pada contoh ilustratif tersebut, hasil 30,0~kg pada 1 November memperoleh pembanding ketika hasil 31,4~kg pada 15 November tersedia. Peternak kemudian dapat membaca besarnya kenaikan relatif terhadap bobot awal dan rata-rata pertambahan per hari. Karena unggahan terdahulu dapat tiba belakangan, daftar, grafik, dan perhitungan perubahan akan menggunakan urutan waktu ukur.
 
-Untuk dua bobot resmi terbaru pada domba yang sama, $w_1$ adalah bobot terdahulu, $w_2$ bobot berikutnya, dan $d$ selisih tanggal ukur dalam hari menurut zona waktu peternakan. Persentase perubahan dihitung sebagai $100(w_2-w_1)/w_1$ untuk $w_1>0$. Pertambahan bobot badan harian (PBBH) dihitung sebagai $1\,000(w_2-w_1)/d$ dalam gram per hari untuk $d>0$. Aplikasi akan menampilkan kedua tanggal, membulatkan persentase ke satu desimal dan PBBH ke gram terdekat, serta mempertahankan tanda perubahan.
+Untuk dua hasil timbang terakhir yang tercatat pada domba yang sama, $w_1$ adalah bobot terdahulu, $w_2$ bobot berikutnya, dan $d$ selisih tanggal ukur dalam hari menurut zona waktu peternakan. Persentase perubahan dihitung sebagai $100(w_2-w_1)/w_1$ untuk $w_1>0$. Pertambahan bobot badan harian (PBBH) dihitung sebagai $1\,000(w_2-w_1)/d$ dalam gram per hari untuk $d>0$. Aplikasi akan menampilkan kedua tanggal, membulatkan persentase ke satu desimal dan PBBH ke gram terdekat, serta mempertahankan tanda perubahan.
 
-Profil tanpa bobot resmi akan menampilkan riwayat kosong. Setelah satu hasil tersedia, peternak dapat membaca bobot tersebut dengan keterangan \textit{Data pembanding belum cukup}. Dua pengukuran pada tanggal yang sama tetap dapat menghasilkan persentase perubahan, sementara PBBH memerlukan tanggal berbeda. Penanda bobot menurut umur merupakan pengembangan lanjutan yang memerlukan acuan yang layak untuk kelompok domba.
+Profil tanpa hasil timbang yang tercatat akan menampilkan riwayat kosong. Setelah satu hasil tersedia, peternak dapat membaca bobot tersebut dengan keterangan \textit{Data pembanding belum cukup}. Dua pengukuran pada tanggal yang sama tetap dapat menghasilkan persentase perubahan, sementara PBBH memerlukan tanggal berbeda.
 
 \subsection{Perancangan Integrasi Timbangan dan Rekonsiliasi}
 
-Perancangan integrasi timbangan akan menentukan data yang dikirim perangkat serta tanggapan yang diperlukan untuk memastikan rekaman telah tersimpan. Rekonsiliasi data penimbangan akan mencocokkan rekaman sesi dengan riwayat penugasan tag untuk menentukan kelayakan pencatatan bobot pada profil. Ketika koneksi terputus, peternak dapat membaca hasil lokal sebelum sistem sisi server menerima rekaman. Jika penugasan tag berubah selama jeda tersebut, layanan rekonsiliasi data perlu memeriksa waktu ukur dan masa penugasan sebelum mencatat bobot resmi.
+Perancangan integrasi timbangan akan menentukan data yang dikirim perangkat serta tanggapan yang diperlukan untuk memastikan data telah tersimpan. Rekonsiliasi data penimbangan akan mencocokkan data sesi dengan riwayat penugasan tag untuk menentukan kelayakan pencatatan bobot pada profil. Ketika koneksi terputus, peternak dapat membaca hasil lokal sebelum server menerima data. Jika penugasan tag berubah selama jeda tersebut, server perlu memeriksa waktu ukur dan masa penugasan sebelum menambahkan hasil ke riwayat domba.
 
-Pada rancangan perangkat, ESP32 akan membaca sel beban melalui HX711, memeriksa keberadaan domba melalui sensor inframerah dan ambang beban, serta memperoleh kode tag melalui pembaca RFID. Pembacaan yang masih ambigu akan diulang sebelum perangkat membuat ID sesi. Rancangan awal menggunakan sepuluh sampel per detik dan jendela geser 20 sampel selama dua detik. Pada setiap sampel baru, perangkat akan memeriksa kembali kestabilan bobot. Jika bobot belum stabil selama interval awal sepuluh detik, perangkat akan memberi peringatan dan melanjutkan pengukuran dengan ID sesi yang sama. Angka tersebut merupakan parameter awal yang akan diperiksa pada timbangan bersama Lutfi.
+Pada rancangan perangkat, ESP32 akan membaca sel beban melalui HX711, memeriksa keberadaan domba melalui sensor inframerah dan ambang beban, serta memperoleh kode tag melalui pembaca RFID. Pembacaan yang masih ambigu akan diulang sebelum perangkat membuat ID sesi. Rancangan awal menggunakan sepuluh sampel per detik dan jendela geser 20 sampel selama dua detik. Pada setiap sampel baru, perangkat akan memeriksa kembali kestabilan bobot. Jika bobot belum stabil selama interval awal sepuluh detik, perangkat akan memberi peringatan dan melanjutkan pengukuran dengan ID sesi yang sama. Angka tersebut merupakan parameter awal yang akan diperiksa pada timbangan bersama rekan satu tim.
 
-Ketika satu jendela memenuhi aturan, perangkat akan menampilkan bobot akhir pada LCD dan mengantrekan sesi pada microSD. Perangkat akan mengirim seluruh sampel beserta hasil lokal dalam satu permintaan melalui HTTPS. Layanan akan memeriksa identitas perangkat, ID sesi, kelengkapan urutan sampel, serta kesesuaian batas jendela dengan sampel yang tersedia. Rekaman lengkap akan disimpan dalam satu transaksi. Permintaan yang terputus sebelum lengkap tidak menghasilkan rekaman parsial atau bukti simpan. Bukti simpan yang cocok dengan ID sesi memungkinkan perangkat menghapus salinan antrean meskipun bobot sesi tersebut ditahan dari riwayat resmi.
+Ketika satu jendela memenuhi aturan, perangkat akan menampilkan bobot akhir pada LCD dan mengantrekan sesi pada microSD. ESP32 mengirim sesi ke API Next.js melalui HTTPS sesuai urutan masuk ke antrean, dari sesi terlama. Setiap permintaan memuat semua sampel dan hasil lokal satu sesi. ESP32 baru melanjutkan ke sesi berikutnya setelah menerima bukti simpan untuk sesi di depan antrean. API tersebut akan memeriksa identitas perangkat, ID sesi, kelengkapan urutan sampel, serta kesesuaian batas jendela dengan sampel yang tersedia. Next.js akan menjalankan rekonsiliasi dan menyimpan data lengkap serta keputusannya dalam satu transaksi PostgreSQL. API mengirimkan bukti simpan setelah transaksi berhasil. Permintaan yang terputus sebelum lengkap tidak menghasilkan data parsial atau bukti simpan. Bukti simpan yang cocok dengan ID sesi memungkinkan perangkat menghapus salinan antrean meskipun bobot sesi tersebut ditahan dari riwayat bobot.
 
-Untuk menerbitkan bobot, layanan akan memeriksa validitas hasil lokal dan keandalan waktu ukur. Tepat satu penugasan harus cocok pada waktu ukur, dan penugasan yang sama harus masih aktif ketika layanan memutuskan pencatatan. Pemeriksaan dan pencatatan harus konsisten dengan transaksi penggantian tag yang mungkin berlangsung bersamaan. Jika syarat identitas gagal, layanan tetap menyimpan sesi lengkap, hasil lokal, serta alasan penahanan. Jika bukti simpan hilang dalam perjalanan, perangkat akan mengirim ulang sesi. Isi identik menggunakan rekaman semula. Jika ID sama membawa isi berbeda, layanan akan mempertahankan bukti awal dan mencatat konflik, sedangkan perangkat mempertahankan salinannya.
+Sebelum menambahkan bobot ke riwayat domba, Next.js akan memeriksa validitas hasil lokal dan keandalan waktu ukur. Tepat satu penugasan harus cocok pada waktu ukur, dan penugasan yang sama harus masih aktif ketika Next.js memutuskan pencatatan. Pemeriksaan dan pencatatan harus konsisten dengan transaksi penggantian tag yang mungkin berlangsung bersamaan. Jika syarat identitas gagal, server tetap menyimpan sesi lengkap, hasil lokal, serta alasan penahanan. Jika bukti simpan hilang dalam perjalanan, perangkat akan mengirim ulang sesi. Isi identik menggunakan data semula. Jika ID sama membawa isi berbeda, server akan mempertahankan bukti awal dan mencatat konflik, sedangkan perangkat mempertahankan salinannya.
 
 \begin{figure}[htbp]\centering
-{
-\centering
 \begin{tikzpicture}[font=\small]
-\node (p) at (0,0) {ESP32};
-\node (q) at (5,0) {Layanan dan basis data};
-\node (r) at (10,0) {Aplikasi};
-\foreach \x in {0,5,10}{\draw[dashed] (\x,-0.3)--(\x,-6.1);}
-\node[blabel] at (0,-0.8) {Sesi P1 (tag A)\\di microSD};
-\draw[<-] (5,-1.5)--node[above,blabel]{Simpan penggantian A ke B} (10,-1.5);
-\draw[->] (0,-2.3)--node[above,blabel]{Unggah P2 (tag B)} (5,-2.3);
-\draw[->] (5,-3.0)--node[above,blabel]{Riwayat memuat P2} (10,-3.0);
-\draw[->] (0,-3.8)--node[above,blabel]{Unggah P1 (tag A)} (5,-3.8);
-\node[blabel,anchor=west] at (5,-4.2) {Simpan P1, tahan bobot};
-\draw[<-] (0,-4.8)--node[above,blabel]{Bukti simpan P1} (5,-4.8);
-\draw[->] (0,-5.6)--node[above,blabel]{Uji kirim ulang P1} (5,-5.6);
-\node[blabel,anchor=west] at (5,-5.9) {Gunakan rekaman P1 yang sama};
+\node at (0,0) {ESP32};
+\node at (5,0) {Server Next.js};
+\node at (10,0) {Aplikasi peternak};
+\foreach \x in {0,5,10}{\draw[densely dashed,gray] (\x,-0.3)--(\x,-9.15);}
+\node[blabel] at (0,-0.8) {Timbang D1 dengan A\\Antrekan P1 pada microSD};
+\draw[->] (10,-1.55)--node[above,blabel]{Catat pelepasan A dari D1} (5,-1.55);
+\draw[->] (0,-2.25)--node[above,blabel]{Unggah P1 dengan tag A} (5,-2.25);
+\node[blabel,anchor=west] at (5.1,-2.8) {D1 belum memiliki tag aktif\\Simpan P1 beserta alasan penahanan bobot};
+\draw[dashed] (5,-3.55)--node[above,blabel]{Bukti simpan P1 tidak sampai} (0.4,-3.55);
+\draw (0.32,-3.47)--(0.48,-3.63) (0.32,-3.63)--(0.48,-3.47);
+\draw[->] (0,-4.3)--node[above,blabel]{Kirim ulang P1 dengan ID dan isi yang sama} (5,-4.3);
+\node[blabel,anchor=west] at (5.1,-4.7) {Gunakan data P1 yang sudah tersimpan};
+\draw[->] (5,-5.4)--node[above,blabel]{Kirim kembali bukti simpan P1} (0,-5.4);
+\node[blabel] at (0,-5.93) {Keluarkan P1 dari antrean};
+\draw[->] (10,-6.55)--node[above,blabel]{Catat pemasangan B pada profil D1} (5,-6.55);
+\node[blabel] at (0,-7.05) {Timbang D1 dengan B\\Antrekan P2 pada microSD};
+\draw[->] (0,-7.88)--node[above,blabel]{Unggah P2 dengan tag B} (5,-7.88);
+\node[blabel,anchor=west] at (5.1,-8.24) {Catat bobot P2 jika memenuhi syarat};
+\draw[->] (5,-8.95)--node[above,blabel]{Riwayat D1 menampilkan bobot P2} (10,-8.95);
+\node[draw=none,fill=none,text width=0pt,anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-urutan-gambar}{}};
 \end{tikzpicture}
-}
 \caption{Urutan penggantian tag dan penyelesaian unggahan tertunda}\label{fig:b3-urutan}
 \end{figure}
-Gambar~\ref{fig:b3-urutan} menggunakan dua sesi berbeda pada domba yang sama. P1 diukur ketika A masih terpasang, tetapi unggahannya selesai setelah penugasan A ditutup. P2 diukur menggunakan B dan memenuhi syarat pencatatan. Karena itu, data asli P1 dapat ditelusuri oleh penguji yang berwenang, sedangkan peternak akan menemukan P2 dalam riwayat resmi. Aplikasi hanya akan menunjukkan unggahan tertunda jika status itu telah diketahui layanan atau aplikasi.
+Pada \hyperlink{b3-urutan-gambar}{Gambar~\getrefnumber{fig:b3-urutan}}, timbangan menyimpan P1 pada microSD setelah D1 ditimbang dengan tag A. Sebelum unggahan selesai, peternak melepas A dan mencatat pelepasannya melalui aplikasi. Saat server menerima P1, D1 belum memiliki tag pengganti. Riwayat penugasan menunjukkan bahwa A masih terpasang saat pengukuran, tetapi penugasannya telah berakhir ketika server memeriksa P1. Server menyimpan sesi, sampel, bobot akhir, dan alasan penahanan. Dengan demikian, penguji dapat menelusuri P1 meskipun hasilnya tidak masuk ke riwayat bobot D1.
 
-Panah pengiriman ulang pada bagian bawah diagram menunjukkan keadaan ketika perangkat masih membawa salinan P1. Sebagai contoh, koneksi dapat terputus setelah layanan menyimpan P1 tetapi sebelum perangkat menerima bukti simpan. Setelah koneksi pulih, layanan akan mencocokkan kiriman dengan rekaman yang sudah tersimpan. Untuk isi yang identik, perangkat dapat memperoleh kembali bukti simpan bagi P1 dan menghapus salinan sesi itu dari antrean. Alasan penahanan tetap dapat ditelusuri dan pengiriman kedua menghasilkan nol catatan bobot resmi tambahan.
+Jika bukti simpan P1 tidak sampai ke ESP32, P1 tetap berada di depan antrean microSD. ESP32 mengirim ulang sesi dengan ID dan isi yang sama. Server mengembalikan bukti simpan untuk sesi yang sudah ada sehingga P1 tetap tersimpan satu kali. Setelah perangkat menerima bukti tersebut, P1 dikeluarkan dari antrean. Dalam contoh ini, peternak kemudian memasang tag B pada profil D1 dan menimbang D1 kembali. Hasil sesi baru, P2, masuk ke riwayat D1 jika syarat pencatatan terpenuhi.
 
 \subsection{Pengembangan dan Integrasi Prototipe}
 
-Pada tahap pengembangan dan integrasi prototipe, Hafiz dan Lutfi akan menerapkan rancangan pada komponen masing-masing, lalu menghubungkan timbangan, sistem sisi server, dan aplikasi. Agar hasil yang terlihat pada layar timbangan dapat ditelusuri hingga profil domba, keduanya akan menyepakati identitas sesi dan penomoran sampel. Dengan kedua penanda tersebut, tim dapat mencocokkan hasil lokal dengan rekaman yang diterima sebelum memeriksa profil tujuan pada aplikasi.
+Pada tahap pengembangan dan integrasi prototipe, penulis dan rekan satu tim akan menerapkan rancangan pada komponen masing-masing, lalu menghubungkan timbangan, sistem sisi server, dan aplikasi. Agar hasil yang terlihat pada layar timbangan dapat ditelusuri hingga profil domba, keduanya akan menyepakati identitas sesi dan penomoran sampel. Dengan kedua penanda tersebut, tim dapat mencocokkan hasil lokal dengan data yang diterima sebelum memeriksa profil tujuan pada aplikasi.
 
-Pengembangan akan dimulai dari penyimpanan profil dan penugasan tag, dilanjutkan dengan penerimaan rekaman sesi dan aturan pencatatan bobot. Hafiz akan menghubungkan layanan tersebut dengan formulir pencatatan dan riwayat profil. Setelah bentuk pesan disepakati, Hafiz dan Lutfi akan menghubungkan ESP32 dengan layanan dan menelusuri satu sesi hingga hasilnya tampil pada aplikasi. Tabel~\ref{tab:b3-stack} memuat teknologi yang direncanakan, sedangkan Tabel~\ref{tab:b3-kerja} menunjukkan bukti yang akan diperiksa pada batas antarkomponen.
+Pengembangan akan dimulai dari penyimpanan profil dan penugasan tag, dilanjutkan dengan penerimaan data sesi dan aturan pencatatan bobot. Penulis akan menghubungkan server tersebut dengan formulir pencatatan dan riwayat profil. Setelah bentuk pesan disepakati, penulis dan rekan satu tim akan menghubungkan ESP32 dengan server dan menelusuri satu sesi hingga hasilnya tampil pada aplikasi. Tabel~\ref{tab:b3-stack} memuat teknologi yang direncanakan, sedangkan Tabel~\ref{tab:b3-kerja} menunjukkan bukti yang akan diperiksa pada batas antarkomponen.
 \begin{table}[htbp]\centering
 \caption{Rencana spesifikasi teknis aplikasi dan API}\label{tab:b3-stack}
 {
@@ -178,15 +178,15 @@ Pengembangan akan dimulai dari penyimpanan profil dan penugasan tag, dilanjutkan
 \toprule
 Komponen & Spesifikasi teknis & Keterangan \\\midrule
 Aplikasi seluler & Expo dan React Native & Menyajikan profil, formulir, dan riwayat. Platform serta versi perangkat uji akan dicatat saat pengujian. \\
-Layanan aplikasi & Next.js untuk antarmuka pemrograman aplikasi (API) & Menangani permintaan pindai dan alur rekonsiliasi. Lingkungan eksekusi dan lokasi penerapan akan ditetapkan saat persiapan integrasi. \\
-Penyimpanan dan unggahan & PostgreSQL pada Supabase dan PostgREST melalui HTTPS & Menerima rekaman perangkat serta menyimpan data sesi, penugasan, dan keputusan. \\
+Penerimaan dan rekonsiliasi & Next.js untuk antarmuka pemrograman aplikasi (API) & Menerima unggahan, menjalankan rekonsiliasi, mengirim bukti simpan, dan melayani permintaan aplikasi. Lingkungan eksekusi dan lokasi penerapan akan ditetapkan saat persiapan integrasi. \\
+Penyimpanan & PostgreSQL pada Supabase & Menyimpan sesi, penugasan, dan keputusan dalam transaksi yang dijalankan oleh server. \\
 
 \bottomrule
 \end{tabularx}
 }
 \end{table}
 
-Tabel~\ref{tab:b3-stack} menunjukkan dua jalur yang akan dihubungkan pada saat pengembangan. Ketika peternak meminta pemindaian dari aplikasi seluler, layanan aplikasi perlu mengaitkan permintaan dengan timbangan tujuan dan mengembalikan status yang sesuai ke layar. Ketika timbangan selesai menimbang, perangkat mengirimkan rekaman melalui PostgREST. Pada jalur kedua ini, data sesi dan riwayat penugasan di PostgreSQL menjadi dasar keputusan mengenai bobot yang dapat dibaca kembali melalui aplikasi.
+Ketika peternak meminta pemindaian, Next.js mengaitkan permintaan dengan timbangan di peternakan dan meneruskan statusnya ke aplikasi. Ketika timbangan selesai menimbang, ESP32 mengunggah data ke API Next.js. Server Next.js memakai data sesi dan riwayat penugasan di PostgreSQL untuk menentukan apakah hasil timbang dapat ditambahkan ke riwayat bobot.
 \begin{table}[htbp]\centering
 \caption{Masukan dan keluaran yang akan diperiksa saat integrasi}\label{tab:b3-kerja}
 {
@@ -194,22 +194,22 @@ Tabel~\ref{tab:b3-stack} menunjukkan dua jalur yang akan dihubungkan pada saat p
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}*{2}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
 Komponen & Masukan & Keluaran yang diperiksa bersama \\\midrule
-ESP32 (Lutfi) & Kode tag, sampel sensor, bukti simpan & ID sesi, tag asli, waktu ukur, urutan sampel dan hasil lokal cocok dengan salinan antrean. \\
-Layanan (Hafiz) & Rekaman lengkap, riwayat penugasan & Bukti simpan mengacu pada sesi yang tepat. Keputusan resmi atau tertahan dapat ditelusuri. \\
-Aplikasi (Hafiz) & Profil dan hasil resmi & Tanggal dan nilai pada daftar dan grafik cocok dengan rekaman resmi milik profil. \\
+ESP32 (rekan satu tim) & Kode tag, sampel sensor, bukti simpan & ID sesi, tag asli, waktu ukur, urutan sampel dan hasil lokal cocok dengan salinan antrean. \\
+Server (penulis) & Data lengkap, riwayat penugasan & Bukti simpan mengacu pada sesi yang tepat. Keputusan pencatatan atau alasan penahanan dapat ditelusuri. \\
+Aplikasi (penulis) & Profil dan hasil yang tercatat & Tanggal dan nilai pada daftar dan grafik cocok dengan data sesi yang tercatat pada profil. \\
 
 \bottomrule
 \end{tabularx}
 }
 \end{table}
 
-Sebagai contoh penerapan Tabel~\ref{tab:b3-kerja}, Lutfi akan menunjukkan rekaman satu sesi yang memenuhi syarat pada perangkat, termasuk kode tag, nomor sampel terpilih, dan bobot akhir. Hafiz akan menggunakan ID sesi itu untuk menemukan rekaman di layanan, memeriksa penugasan yang mendasari keputusan, lalu membuka riwayat domba tujuan. Jika angka pada aplikasi berbeda dari hasil lokal, keduanya dapat memeriksa dahulu apakah nilai yang tersimpan sudah sesuai dengan keluaran perangkat. Pemeriksaan bersama ini menghasilkan satu contoh penimbangan yang dapat ditelusuri dari awal hingga akhir sebelum tim menguji gangguan koneksi dan perubahan penugasan.
+Sebagai contoh penerapan Tabel~\ref{tab:b3-kerja}, rekan satu tim akan menunjukkan data satu sesi yang memenuhi syarat pada perangkat, termasuk kode tag, nomor sampel terpilih, dan bobot akhir. Penulis akan menggunakan ID sesi itu untuk menemukan data di server, memeriksa penugasan yang mendasari keputusan, lalu membuka riwayat domba tujuan. Jika angka pada aplikasi berbeda dari hasil lokal, keduanya dapat memeriksa dahulu apakah nilai yang tersimpan sudah sesuai dengan keluaran perangkat. Pemeriksaan bersama ini menghasilkan satu contoh penimbangan yang dapat ditelusuri dari awal hingga akhir sebelum tim menguji gangguan koneksi dan perubahan penugasan.
 
 \subsection{Pengujian dan Analisis Data}
 
-Pengujian berbasis skenario akan membandingkan hasil prototipe dengan hasil yang diharapkan pada urutan kejadian yang telah ditetapkan. Untuk menilai ketepatan pengukuran, tim akan menghitung selisih antara bobot dari prototipe dan bacaan timbangan acuan pada domba yang sama. Untuk menilai ketepatan pencatatan, tim akan mencocokkan profil tujuan dan jumlah bobot resmi dengan tag serta urutan penggantian dan unggahan pada setiap skenario. Kedua pemeriksaan itu memungkinkan tim membedakan galat pengukuran dari kesalahan pengaitan profil atau duplikasi catatan.
+Pengujian perangkat lunak akan memeriksa apakah hasil dari timbangan tersimpan sekali dan dapat ditelusuri ke sesi asal. Pada setiap skenario, penguji akan membandingkan profil tujuan, isi riwayat, dan jumlah sesi tersimpan dengan urutan pengukuran, perubahan tag, serta penerimaan unggahan.
 
-Pengujian akan mencakup fungsi aplikasi, pemulihan setelah gangguan, dan alur menyeluruh dari timbangan hingga profil. Setiap kasus akan mencatat kondisi awal, versi aplikasi dan perangkat tegar, konfigurasi timbangan, tindakan penguji, hasil aktual, serta keputusan lulus atau gagal. Penguji akan mencocokkan log perangkat, isi basis data, dan tampilan aplikasi jika relevan. Tabel~\ref{tab:b3-uji} memetakan empat kebutuhan Bab~1 ke skenario utama. D1 dan D2 merupakan dua identitas domba uji, sedangkan A dan B merupakan dua kode tag.
+Pengujian akan mencakup fungsi aplikasi, pemulihan setelah gangguan, dan alur menyeluruh dari timbangan hingga profil. Setiap kasus akan mencatat kondisi awal, versi aplikasi, versi program ESP32, konfigurasi timbangan, tindakan penguji, hasil aktual, serta keputusan lulus atau gagal. Penguji akan mencocokkan log perangkat, isi basis data, dan tampilan aplikasi jika relevan. Tabel~\ref{tab:b3-uji} memuat empat skenario utama untuk menjawab tiga rumusan masalah. Dua skenario pertama memeriksa rumusan pertama melalui pengujian pencatatan pemeliharaan dan integrasi hasil timbang secara terpisah. D1 dan D2 merupakan dua identitas domba uji, sedangkan A dan B merupakan dua kode tag.
 \begin{table}[htbp]\centering
 \caption{Skenario utama dan kriteria penerimaan untuk empat kebutuhan penelitian}\label{tab:b3-uji}
 {
@@ -218,26 +218,21 @@ Pengujian akan mencakup fungsi aplikasi, pemulihan setelah gangguan, dan alur me
 \toprule
 Kebutuhan & Skenario utama & Kriteria lulus \\\midrule
 Profil dan catatan & Simpan satu catatan kesehatan, pakan, dan reproduksi pada D1, lalu buka D1 dan D2. & Tiga catatan pada D1 cocok dengan isi dan tanggal masukan. Nol catatan tersebut muncul pada D2. \\
-Bobot pada profil & Timbang D1 dengan tag aktif hingga hasil valid diterima dan diunggah. & Tepat satu bobot resmi pada D1 cocok dengan hasil akhir ESP32 untuk sesi tersebut. \\
-Kesinambungan identitas & Simpan bobot resmi dengan A, ganti ke B pada D1, lalu timbang kembali. & Dua bobot resmi dapat dibuka pada daftar dan grafik D1 menurut waktu ukur. \\
-Unggahan tertunda & Selesaikan unggahan sesi lama setelah penggantian A ke B, lalu kirim ulang. & Satu sesi lama tersimpan dengan bukti dan alasan penahanan. Nol bobot resmi tambahan pada semua profil. \\
+Bobot pada profil & Timbang D1 dengan tag aktif hingga hasil valid diterima dan diunggah. & Tepat satu hasil timbang yang tercatat pada D1 cocok dengan hasil akhir ESP32 untuk sesi tersebut. \\
+Kesinambungan identitas & Catat hasil timbang D1 saat menggunakan A, ganti ke B pada D1, lalu timbang kembali. & Dua hasil timbang yang tercatat dapat dibuka pada daftar dan grafik D1 menurut waktu ukur. \\
+Unggahan tertunda & Selesaikan unggahan sesi lama setelah pelepasan A dan sebelum pemasangan B, lalu kirim ulang. & Satu sesi lama tersimpan dengan bukti dan alasan penahanan. Jumlah entri riwayat bobot tetap sama pada semua profil. \\
 
 \bottomrule
 \end{tabularx}
 }
 \end{table}
 
-Untuk membaca hasil pada Tabel~\ref{tab:b3-uji}, penguji akan memulai dari profil dan urutan kejadian yang ditetapkan dalam skenario. Pada skenario unggahan tertunda, misalnya, log perangkat menunjukkan apakah pengiriman kedua menggunakan ID sesi dan sampel yang sama. Rekaman basis data menunjukkan apakah layanan mempertahankan satu sesi beserta alasan penahanan, sedangkan tampilan aplikasi menunjukkan apakah isi riwayat resmi pada profil tujuan tetap sesuai. Pemeriksaan ketiga sumber ini diperlukan karena riwayat yang tampak tetap dapat terjadi dalam dua keadaan berbeda, yaitu sesi berhasil disimpan dan ditahan, atau sesi sama sekali belum diterima.
-Pada uji utama, penguji akan menyiapkan satu bobot resmi P0 pada D1 sebelum menjalankan urutan pada Gambar~\ref{fig:b3-urutan}. Setelah P2, P1, dan kiriman ulang P1 selesai diproses, riwayat D1 harus memuat tepat P0 dan P2. Tag, waktu asli, sampel, dan alasan penahanan P1 harus dapat ditemukan dengan ID sesi. Sebagai pembanding, penguji akan mengulangi skenario dengan P1 resmi lebih dahulu sebelum penggantian tag disimpan. Pada urutan kedua, riwayat D1 harus mempertahankan P0, P1, dan P2. Kedua urutan ini akan membedakan pengaruh waktu unggah dari waktu pengukuran dan urutan keputusan pencatatan.
+Untuk membaca hasil pada Tabel~\ref{tab:b3-uji}, penguji akan memulai dari profil dan urutan kejadian yang ditetapkan dalam skenario. Pada skenario unggahan tertunda, misalnya, log perangkat menunjukkan apakah pengiriman kedua menggunakan ID sesi dan sampel yang sama. Data basis data menunjukkan apakah server mempertahankan satu sesi beserta alasan penahanan, sedangkan tampilan aplikasi menunjukkan apakah isi riwayat bobot pada profil tujuan tetap sesuai. Pemeriksaan ketiga sumber ini diperlukan karena riwayat yang tampak tetap dapat terjadi dalam dua keadaan berbeda, yaitu sesi berhasil disimpan dan ditahan, atau sesi sama sekali belum diterima.
+Pada awal uji pada \hyperlink{b3-urutan-gambar}{Gambar~\getrefnumber{fig:b3-urutan}}, riwayat D1 sudah memuat P0. Setelah pelepasan A, server menerima P1 dan menahan bobotnya. Penguji akan memastikan bahwa kiriman ulang P1 menghasilkan satu sesi tersimpan dengan sampel dan alasan penahanan yang sama. Setelah pemasangan B dan penimbangan berikutnya, riwayat D1 harus memuat tepat P0 dan P2. Sebagai pembanding, jika server selesai mencatat P1 sebelum pelepasan A, riwayat D1 harus tetap memuat P0, P1, dan P2.
 
-Kasus tambahan akan mencakup pindai saat perangkat sibuk, pembatalan, permintaan kedaluwarsa, pemakaian kembali tag pada domba lain, serta dua permintaan serentak untuk tag yang sama. Penguji akan memutus koneksi sebelum penerimaan lengkap dan sesudah penyimpanan berhasil tetapi sebelum bukti simpan diterima. Penguji juga akan mengirim ulang isi yang bertentangan, menguji jam perangkat yang meragukan, memulai ulang perangkat dengan antrean tersimpan, serta memeriksa respons terhadap kegagalan microSD. Untuk setiap kasus, penguji akan mencatat jumlah sesi dan sampel unik, jumlah bobot resmi per ID sesi, profil yang memperoleh bobot, dan alasan penahanan. Pada pengujian akses, akun dan perangkat uji akan dibatasi pada profil serta permintaan yang menjadi kewenangannya.
+Kasus tambahan akan mencakup pindai saat perangkat sibuk, pembatalan, permintaan kedaluwarsa, pemakaian kembali tag pada domba lain, serta dua permintaan serentak untuk tag yang sama. Penguji akan memutus koneksi sebelum penerimaan lengkap dan sesudah penyimpanan berhasil tetapi sebelum bukti simpan diterima. Penguji juga akan mengirim ulang isi yang bertentangan, menguji jam perangkat yang meragukan, memulai ulang perangkat dengan antrean tersimpan, serta memeriksa respons terhadap kegagalan microSD. Untuk setiap kasus, penguji akan mencatat jumlah sesi dan sampel unik, jumlah entri dalam riwayat bobot per ID sesi, profil yang memperoleh bobot, dan alasan penahanan. Pada pengujian akses, akun dan perangkat uji akan dibatasi pada profil serta permintaan yang menjadi kewenangannya.
 
-Pengujian tren akan menggunakan dua hasil resmi pada D1 dengan waktu ukur berbeda dan urutan unggah terbalik. Sebagai contoh data uji, penurunan dari 30,0~kg menjadi 28,8~kg selama 14 hari seharusnya menghasilkan perubahan $-4{,}0\%$ dan PBBH $-86$~g/hari setelah pembulatan. Penguji akan memeriksa satu hasil, dua hasil pada tanggal sama, serta penambahan sesi tertahan atau hasil resmi milik D2.
-Pada uji penimbangan, satu penguji akan mencatat identitas domba, waktu ukur, posisi kaki saat bobot diterima, peringatan timbang ulang, dan bacaan timbangan acuan untuk domba yang sama. Penerimaan saat sebagian kaki masih di luar platform dihitung sebagai kegagalan integrasi meskipun bacaan tampak stabil. Percobaan yang berakhir tanpa hasil akan dicatat melalui pengamatan atau catatan lokal karena perangkat hanya mengantrekan sesi yang menghasilkan bobot akhir. Untuk $n$ pasangan valid, penguji akan menghitung galat absolut $e_i=|w_i-r_i|$ dan rerata galat absolut $\sum_{i=1}^{n} e_i/n$ dalam kilogram, dengan $r_i$ bobot acuan. Laporan akan menyertakan jumlah pasangan valid, proporsi percobaan yang menghasilkan bobot diterima, dan proporsi percobaan yang memunculkan peringatan. Jika penyebut nol, penguji akan melaporkan jumlah percobaan yang tersedia.
+Pengujian tren akan menggunakan dua hasil yang tercatat pada D1 dengan waktu ukur berbeda. Untuk memeriksa bahwa aplikasi mengurutkan hasil menurut waktu ukur, penguji memasukkan data uji dalam urutan terbalik langsung ke server. Sebagai contoh data uji, penurunan dari 30,0~kg menjadi 28,8~kg selama 14 hari seharusnya menghasilkan perubahan $-4{,}0\%$ dan PBBH $-86$~g/hari setelah pembulatan. Penguji akan memeriksa satu hasil, dua hasil pada tanggal sama, serta penambahan sesi tertahan atau hasil yang tercatat milik D2.
 
-Rerata galat tersebut akan menjawab seberapa dekat hasil yang diterima perangkat dengan bacaan acuan pada percobaan yang dapat dipasangkan. Untuk menafsirkan angka itu, penguji juga perlu memperhatikan berapa banyak percobaan yang menghasilkan pasangan valid. Sebagai contoh, rerata galat yang kecil pada sedikit pasangan belum menjelaskan kinerja perangkat pada percobaan lain yang berakhir tanpa hasil. Karena itu, laporan akan menyajikan galat bersama jumlah percobaan, jumlah hasil yang diterima, dan kejadian yang mengharuskan penimbangan dilanjutkan.
-
-Penguji akan merekam laju dan jeda sampel, durasi hingga penerimaan lokal, waktu pemindaian, serta jeda dari unggahan lengkap hingga bobot resmi dapat dibuka. Kalibrasi, urutan sampel, aturan stabilitas, dan pembulatan akan dibuat sama ketika membandingkan rekaman utuh dengan rekaman yang dikirim ulang. Pada perbandingan dengan cara kerja mitra, peternak akan menjalankan tugas identifikasi dan penelusuran hasil yang setara. Penguji akan membandingkan waktu penyelesaian, jumlah penyalinan manual, serta jumlah profil yang tepat, keliru, dan belum dapat dipastikan. Hasil akan dirangkum per kondisi jaringan dan jenis skenario agar percobaan yang gagal tetap terlihat dalam evaluasi.
-
-Sebelum pengambilan data lapangan, tim bersama mitra dan pembimbing akan menetapkan jumlah domba dan ulangan, model timbangan acuan, prosedur kalibrasi, serta batas penerimaan galat, pengulangan timbang, ketepatan identitas, dan waktu respons. Hafiz dan Lutfi juga akan menetapkan aturan stabilitas dan toleransi waktu perangkat sebelum pengujian pembanding. Nilai yang disepakati serta versi konfigurasi akan dicatat agar hasil uji dapat ditafsirkan terhadap kondisi yang sama.
+Sebelum pengambilan data lapangan, tim bersama mitra dan pembimbing akan menetapkan jumlah domba dan ulangan. Penulis akan mendokumentasikan konfigurasi perangkat, kondisi jaringan, serta hasil yang diharapkan untuk setiap skenario. Jika isi riwayat berbeda dari hasil yang diharapkan, ID sesi digunakan untuk menelusuri perbedaan tersebut dari data yang dikirim timbangan hingga tampilan aplikasi.
 \endgroup

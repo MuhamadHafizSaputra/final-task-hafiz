@@ -2,42 +2,48 @@
 
 \section{Jadwal Penelitian}
 
-% TODO: Sesuaikan jadwal dengan tahapan penelitian Anda.
-% Gantt Chart berbasis bulan.
+Jadwal penelitian disusun untuk menggambarkan pelaksanaan setiap tahap dari November 2026 hingga Februari 2027. Studi literatur dan kajian penelitian terdahulu dimulai pada minggu ketiga November untuk memperoleh dasar perancangan sistem. Hasil kajian digunakan untuk menganalisis kebutuhan peternak dan merancang sistem, diikuti persiapan lingkungan pengembangan. Pengembangan mencakup basis data dan API, antarmuka aplikasi, serta rekonsiliasi unggahan. Setelah aplikasi dan server terhubung dengan timbangan, pengujian memeriksa fungsi aplikasi dan skenario penggantian tag, unggahan tertunda, serta pengiriman ulang. Hasil pengujian dianalisis untuk menyelesaikan laporan yang disusun selama penelitian. Rincian waktu setiap kegiatan disajikan pada Tabel~\ref{tab:b4-jadwal}.
 
-Penelitian ini direncanakan berlangsung selama beberapa bulan dengan tahapan yang telah dijelaskan pada Bab III. Jadwal pelaksanaan disusun menggunakan Gantt Chart berbasis bulan sebagai berikut:
-
-\begin{table}[H]
-\centering
-\caption{Jadwal Penelitian (Gantt Chart)}
-\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\begingroup
+\small
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\mingguaktif}{\ensuremath{\bullet}}
+\newcommand{\kepalajadwal}{%
 \hline
-\multirow{2}{*}{\textbf{Kegiatan}} & \multicolumn{8}{c|}{\textbf{Bulan}} \\
-\cline{2-9}
- & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} \\
+\multirow{2}{*}{\textbf{No.}} & \multirow{2}{*}{\textbf{Kegiatan}} &
+\multicolumn{4}{c|}{\textbf{November}} & \multicolumn{4}{c|}{\textbf{Desember}} &
+\multicolumn{4}{c|}{\textbf{Januari}} & \multicolumn{2}{c|}{\textbf{Februari}} \\
+\cline{3-16}
+ & & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 & 1 & 2 \\
+\hline}
+\begin{longtable}{|>{\centering\arraybackslash}p{.065\linewidth}|>{\raggedright\arraybackslash\hspace{0pt}}p{.31\linewidth}|*{12}{>{\centering\arraybackslash}p{.0415\linewidth}|}*{2}{>{\centering\arraybackslash}p{.0465\linewidth}|}}
+\caption{Jadwal Penelitian}\label{tab:b4-jadwal}\\
+\kepalajadwal
+\endfirsthead
+\kepalajadwal
+\endhead
+1 & Studi literatur dan kajian penelitian terdahulu &  &  & \mingguaktif & \mingguaktif &  &  &  &  &  &  &  &  &  &  \\
 \hline
-Studi Literatur & $\bullet$ & $\bullet$ & & & & & & \\
+2 & Analisis kebutuhan dan perancangan sistem &  &  &  & \mingguaktif & \mingguaktif &  &  &  &  &  &  &  &  &  \\
 \hline
-Analisis Kebutuhan & & $\bullet$ & $\bullet$ & & & & & \\
+3 & Persiapan lingkungan pengembangan &  &  &  &  & \mingguaktif & \mingguaktif &  &  &  &  &  &  &  &  \\
 \hline
-Perancangan Sistem & & & $\bullet$ & $\bullet$ & & & & \\
+4 & Implementasi basis data dan API &  &  &  &  &  & \mingguaktif & \mingguaktif &  &  &  &  &  &  &  \\
 \hline
-Implementasi & & & & $\bullet$ & $\bullet$ & $\bullet$ & & \\
+5 & Implementasi antarmuka aplikasi &  &  &  &  &  &  & \mingguaktif & \mingguaktif &  &  &  &  &  &  \\
 \hline
-Pengujian & & & & & & $\bullet$ & $\bullet$ & \\
+6 & Implementasi rekonsiliasi unggahan &  &  &  &  &  &  & \mingguaktif & \mingguaktif & \mingguaktif &  &  &  &  &  \\
 \hline
-Evaluasi & & & & & & & $\bullet$ & $\bullet$ \\
+7 & Integrasi aplikasi, server, dan timbangan &  &  &  &  &  &  &  &  & \mingguaktif & \mingguaktif &  &  &  &  \\
 \hline
-Penulisan Laporan & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+8 & Pengujian fungsi aplikasi &  &  &  &  &  &  &  &  &  & \mingguaktif & \mingguaktif &  &  &  \\
 \hline
-\end{tabular}
-\end{table}
-
-Keterangan:
-\begin{itemize}
-    \item $\bullet$ = Kegiatan dilaksanakan pada bulan tersebut
-    \item Penelitian ini diperkirakan berlangsung selama 8 bulan
-    \item Penulisan laporan dilakukan secara paralel sepanjang penelitian
-\end{itemize}
-
-% TODO: Sesuaikan jumlah bulan dan kegiatan dengan rencana penelitian Anda.
+9 & Pengujian penggantian tag dan rekonsiliasi unggahan &  &  &  &  &  &  &  &  &  &  & \mingguaktif & \mingguaktif &  &  \\
+\hline
+10 & Analisis hasil pengujian &  &  &  &  &  &  &  &  &  &  &  & \mingguaktif & \mingguaktif &  \\
+\hline
+11 & Penulisan dan revisi laporan penelitian &  &  &  & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif & \mingguaktif \\
+\hline
+\end{longtable}
+\endgroup
