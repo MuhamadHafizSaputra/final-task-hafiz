@@ -32,7 +32,6 @@
 \ProcessOptions
 \LoadClass[a4paper,12pt]{report}
 \RequirePackage{natbib}
-\bibliographystyle{plainnat}
 \RequirePackage{nomencl}%
 \renewcommand{\nomname}{\nomenclaturename}%
 \makeglossary%
@@ -219,12 +218,11 @@
 %------------------------------------------------------------
 \def\cover{%
   \thispagestyle{empty}%
-  \pagenumbering{roman}
-  \setcounter{page}{1}
     \begin{center}
       \begin{singlespace}
       \if@msproposal%
         \MakeUppercase{\normalfont\bfseries Proposal Tugas Akhir}\\
+        \MakeUppercase{\normalfont\bfseries Proyek Kolaboratif (\textit{Capstone Project})}\\
       \else
         \MakeUppercase{\normalfont\bfseries Skripsi}\\
       \fi
@@ -233,7 +231,7 @@
       \vspace{1.0cm}
       \MakeUppercase{\normalfont\slshape\bfseries\@titleeng}\par\nobreak
        \vfill
-       \includegraphics{logougm}
+       \includegraphics[height=4.3cm]{logougm}
        \vfill
        {\normalfont
         \MakeUppercase{\@fullname}\\
@@ -256,12 +254,11 @@
 %------------------------------------------------------------
 \def\titlepageind{%
   \thispagestyle{empty}%
-  \pagenumbering{roman}
-  \setcounter{page}{1}
     \begin{center}
       \begin{singlespace}
       \if@msproposal%
         \MakeUppercase{\normalfont\bfseries Proposal Tugas Akhir}\\
+        \MakeUppercase{\normalfont\bfseries Proyek Kolaboratif (\textit{Capstone Project})}\\
       \else
         \MakeUppercase{\normalfont\bfseries Skripsi}\\
       \fi
@@ -270,14 +267,10 @@
       \vspace{1.0cm}
       \MakeUppercase{\normalfont\slshape\bfseries\@titleeng}\par\nobreak
       \vspace{1.5cm}
-       \if@msthesis%
-        {\normalfont Diajukan untuk memenuhi salah satu syarat memperoleh derajat\\
-         \@gelar{}}\\
-       \else
-        {\normalfont Usulan Penelitian}\\
-       \fi
+       {\normalfont Diajukan untuk memenuhi salah satu syarat memperoleh derajat\\
+        \@gelar{}}\\
        \vfill
-       \includegraphics{logougm}
+       \includegraphics[height=4.3cm]{logougm}
        \vfill
        {\normalfont
         \MakeUppercase{\@fullname}\\
@@ -293,14 +286,13 @@
          {\normalfont\bfseries\@yearsubmit}}\\
       \end{singlespace}
       \end{center}
-\addcontentsline{toc}{chapter}{Halaman Judul}
 }  
 
 %------------------------------------------------------------
 %Acceptance Page
 %------------------------------------------------------------
 \def\approvalpage{%
-  \newpage\thispagestyle{empty}%
+  \newpage\thispagestyle{chapterheading}%
   \begin{center}
   \begin{singlespace}
   \phantomsection
