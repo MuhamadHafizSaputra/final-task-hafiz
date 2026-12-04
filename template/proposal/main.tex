@@ -9,13 +9,14 @@
 % Metadata Proposal
 %------------------------------------------------------------
 % TODO: Ganti metadata di bawah ini dengan data Anda sendiri
-\titleind{JUDUL BAHASA INDONESIA}
-\titleeng{JUDUL BAHASA INGGRIS}
-\fullname{NAMA LENGKAP}
-\idnum{NIM}
+\titleind{Pengembangan Sistem Pencatatan Domba dengan Penggantian Tag RFID dan Rekonsiliasi Unggahan Tertunda dari Timbangan IoT}
+\titleeng{Development of a Sheep Record-Keeping System with RFID Tag Replacement and Reconciliation of Delayed Uploads from an IoT Scale}
+\fullname{Muhamad Hafiz Saputra}
+\idnum{23/518511/PA/22252}
 \degree{JENJANG}
-\gelar{GELAR}
-\yearsubmit{TAHUN}
+\gelar{Sarjana Ilmu Komputer}
+\yearsubmit{2026}
+\examdate{...}
 \program{PROGRAM STUDI}
 \dept{DEPARTEMEN}
 \firstsupervisor{NAMA DOSEN PEMBIMBING}
@@ -51,7 +52,7 @@
   toptitle=3pt,bottomtitle=1pt}}
 \newtcolorbox{sebelumrevisi}{blokrevisi,colback=revisilama,colframe=revisilama}
 \newtcolorbox{sesudahrevisi}{blokrevisi,colback=revisibaru,colframe=revisibaru}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{enumitem}
 
@@ -95,24 +96,31 @@
 \begin{document}
 
 % Preliminary Pages (Proposal: minimal)
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
 \cover
+\clearpage
 \titlepageind
+\thispagestyle{empty}
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
 \approvalpage
 
 \tableofcontents
 
 \abstractind
-% TODO: Tulis intisari dalam Bahasa Indonesia di sini (150-250 kata).
-% Jelaskan latar belakang, tujuan, metode, dan hasil penelitian.
+Catatan pemeliharaan dan hasil penimbangan membantu peternak menelusuri perubahan bobot setiap domba. Namun, hasil penimbangan yang terlambat diunggah perlu diperiksa jika tag identifikasi frekuensi radio (\textit{radio frequency identification}, RFID) yang digunakan saat penimbangan sudah dilepas. Penelitian ini mengusulkan sistem pencatatan domba yang menghubungkan aplikasi seluler dengan timbangan berbasis \textit{Internet of Things} (IoT). Aplikasi menghimpun catatan kesehatan, pemberian pakan, reproduksi, dan riwayat bobot dalam satu profil yang tetap digunakan saat tag diganti. Server menggunakan waktu ukur dan riwayat penugasan tag untuk menentukan apakah bobot dapat dicatat. Jika penugasan tag sudah berakhir saat keputusan dibuat, server menyimpan data sesi dan alasan penahanan di luar riwayat bobot. Kiriman ulang dengan identitas sesi dan isi yang sama menggunakan data yang sudah tersimpan. Pengujian berbasis skenario akan memeriksa ketepatan profil tujuan, kesinambungan riwayat bobot, keterlacakan data yang ditahan, dan jumlah catatan setelah pengiriman ulang.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+\medskip
+\noindent\textbf{Kata kunci:} pencatatan domba, timbangan IoT, penggantian tag RFID, rekonsiliasi data, unggahan tertunda.
 \endabstractind
 
 \abstracteng
-% TODO: Write abstract in English here (150-250 words).
-% Explain background, objectives, methods, and results.
+Husbandry records and weighing results help farmers track changes in each sheep's body weight. Delayed uploads require review if the radio frequency identification (RFID) tag used during weighing has already been removed. This study proposes a sheep record-keeping system that connects a mobile application to an Internet of Things (IoT) scale. The application brings together health, feeding, reproduction, and weight records in a profile that persists when the tag is replaced. The server uses the measurement time and tag assignment history to decide whether to add the weight to the profile. If the assignment has ended by the time of that decision, the server retains the session data and the reason for withholding the weight outside the weight history. A retry with the same session identifier and payload uses the stored record. Scenario-based testing will check profile assignment, continuity of weight history, traceability of withheld data, and the number of records after retries.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+\medskip
+\noindent\textbf{Keywords:} sheep record keeping, IoT scale, RFID tag replacement, data reconciliation, delayed uploads.
 \endabstracteng
 
 %------------------------------------------------------------
@@ -122,6 +130,11 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 % Normal 12 pt text has a 14.5 TeX pt baseline. Match the examples'
 % measured PDF baseline of 20.7 bp (20.777625 TeX pt).
 \setstretch{1.43294}
+% Keep words and hyphenated compounds together at line endings in the chapters.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=9999
+\setlength{\emergencystretch}{2em}
 \include{chapters/bab1-pendahuluan}
 \include{chapters/bab2-penelitian-terkait}
 \include{chapters/bab3-metodologi}
@@ -131,6 +144,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 %------------------------------------------------------------
 % Bibliography
 %------------------------------------------------------------
+\bibliographystyle{ugm-proposal}
+\begingroup
+\urlstyle{same}
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{0pt}
 \bibliography{references}
+\endgroup
 
 \end{document}
