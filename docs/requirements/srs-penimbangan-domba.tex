@@ -241,7 +241,7 @@ TB-01 hingga TB-06 menjelaskan perilaku perangkat yang diperlukan untuk menafsir
 \entry{TB-03}{Evaluasi jendela}{ESP32 harus memeriksa jendela sampel berurutan dengan konfigurasi penyaringan dan aturan stabilitas yang dapat diidentifikasi. Rancangan awal menggunakan 10 sampel/s dan jendela geser 2~s (20 sampel), diperiksa setiap sampel baru. Rancangan gerbang mengondisikan domba agar seluruh kakinya berada di atas platform saat bobot akhir diterima. Uji integrasi memeriksa posisi domba pada saat penerimaan.}
 \entry{TB-04}{Penimbangan belum stabil}{Selama domba masih ditimbang, jika belum ada jendela yang memenuhi syarat dalam interval peringatan, perangkat memberi isyarat timbang ulang dan memulai lagi penghitung peringatan. Pengambilan sampel berlanjut dengan ID sesi yang sama. Nilai awal interval adalah 10~s.}
 \entry{TB-05}{Penerimaan lokal}{Ketika satu jendela memenuhi aturan yang digunakan, perangkat menutup sesi dengan status berhasil, menampilkan bobot akhir pada LCD, memberi isyarat penerimaan dan memasukkan data lengkap ke antrean. Peternak tetap memperoleh umpan balik lokal saat luring. Sistem menyimpan nomor sampel jendela terpilih, bobot dan versi aturan yang digunakan.}
-\entry{TB-06}{Ketahanan antrean}{Gangguan koneksi atau mulai ulang perangkat harus mempertahankan sesi yang sudah masuk antrean beserta tag asli, waktu, sampel dan hasil lokalnya. Kegagalan menulis ke microSD harus dapat diketahui peternak. Perangkat hanya boleh melepaskan salinan lokal setelah menerima bukti simpan yang cocok sesuai \idref{UP-04}.}
+\entry{TB-06}{Ketahanan antrean}{Gangguan koneksi atau mulai ulang perangkat harus mempertahankan sesi yang sudah masuk antrean beserta tag asli, waktu, sampel dan hasil lokalnya. Kegagalan menulis ke microSD harus dapat diketahui peternak. Perangkat mengunggah sesi dari yang paling awal masuk antrean dan menunggu bukti simpan sesi itu sebelum mengirim sesi berikutnya. Perangkat hanya boleh melepaskan salinan lokal setelah menerima bukti simpan yang cocok sesuai \idref{UP-04}.}
 
 \minor{Batas validasi perangkat}
 Peringatan periodik sendiri tidak menghasilkan sesi gagal. ESP32 hanya mengunggah sesi yang menghasilkan bobot akhir. Penguji mencatat percobaan tanpa bobot akhir melalui pengamatan atau catatan lokal. Keputusan gerak gerbang sesudah bobot akhir berada pada rancangan perangkat.
@@ -343,7 +343,7 @@ Siapkan dua profil D1 dan D2, dua tag A dan B, satu perangkat uji, akun peternak
 Untuk setiap kasus, simpan versi aplikasi dan perangkat tegar, konfigurasi alat, profil awal, ID sesi penimbangan, urutan tindakan, log, salinan sampel, kueri pemeriksaan dan tampilan aplikasi yang dilihat peternak. Catat hasil aktual, waktu pengamatan, selisih dari hasil harapan dan keputusan lulus atau gagal per kasus. Gunakan identitas uji pada berkas evaluasi.
 
 \pagepart{Uji utama dan ketertelusuran kebutuhan}
-\entry{U-14}{Penggantian tag saat antrean belum selesai}{Mulai dengan satu bobot resmi P0 pada D1 yang memakai tag A. Simpan satu sesi P1 berisi bobot lokal sah saat luring. Pulihkan koneksi, lalu selesaikan penggantian A menjadi B pada D1 ketika unggahan P1 masih tertunda. Timbang dengan B sebagai P2, selesaikan unggahan P2, lalu unggah P1 dan kirim ulang P1.}
+\entry{U-14}{Penggantian tag saat antrean belum selesai}{Mulai dengan satu bobot resmi P0 pada D1 yang memakai tag A. Simpan satu sesi P1 berisi bobot lokal sah saat luring. Pulihkan koneksi, lalu selesaikan penggantian A menjadi B pada D1 ketika unggahan P1 masih tertunda. Timbang dengan B sebagai P2 dan antrekan di belakang P1. Unggah P1, gagalkan penyampaian bukti simpan, lalu kirim ulang P1. Setelah perangkat menerima bukti simpan P1, unggah P2.}
 
 \begin{table}[ht]\centering\small
 \caption{Keadaan yang diharapkan pada uji sesi tertunda}\label{tab:ujiutama}
@@ -351,13 +351,13 @@ Untuk setiap kasus, simpan versi aplikasi dan perangkat tegar, konfigurasi alat,
 Titik pemeriksaan & Bukti sumber dan penugasan & Riwayat pada aplikasi\\\midrule
 Sebelum penggantian & P0 sudah resmi. P1 membawa tag A, waktu asli dan sampel di antrean. & D1 memuat P0.\\
 Setelah simpan B & Penugasan A berakhir dan B aktif pada ID D1 yang sama. & P0 tetap dapat dibuka.\\
-P2 selesai diunggah & P2 valid, lengkap dan cocok dengan penugasan B. & D1 memuat P0 dan P2.\\
-P1 selesai, lalu diulang & Satu P1 tersimpan, sampel cocok, tag A dan waktu asli tetap. Alasan penahanan mengacu pada akhir penugasan. & Tetap dua bobot pada D1. Tidak ada bobot P1 pada profil mana pun.\\\bottomrule
+P1 selesai, lalu diulang & Satu P1 tersimpan, sampel cocok, tag A dan waktu asli tetap. Alasan penahanan mengacu pada akhir penugasan. & D1 masih memuat P0. P1 berada di luar riwayat bobot.\\
+P2 selesai diunggah & P2 valid, lengkap dan cocok dengan penugasan B. & D1 memuat P0 dan P2.\\\bottomrule
 \end{tabularx}\end{table}
 
 \textbf{Kontrol urutan.} Jalankan kembali dengan P1 selesai dan resmi sebelum penggantian disimpan. Dalam urutan ini D1 harus mempertahankan P0, P1 dan P2 sesudah penggantian. Ulangi pada batas waktu efektif dan periksa konvensi interval pada bagian RFID. Gunakan urutan komit untuk membedakan kedua hasil saat operasi berdekatan.
 
-\entry{U-17}{Perhitungan perubahan bobot}{Rekam 30,0~kg dan 28,8~kg untuk D1 dengan selang 14 hari. Unggah hasil yang lebih baru dahulu. Periksa keadaan tanpa pembanding setelah satu hasil resmi tersedia, lalu pastikan hasil resmi yang lebih lama menghasilkan persentase $-4{,}0\%$ dan PBBH $-86$~g/hari. Ulangi dengan kedua pengukuran pada tanggal yang sama. Persentase tetap tampil dan PBBH tidak tersedia. Tambahkan bobot resmi pada profil lain serta sesi tertahan pada D1, lalu periksa bahwa keduanya tidak mengubah hasil D1.}
+\entry{U-17}{Perhitungan perubahan bobot}{Rekam 30,0~kg dan 28,8~kg untuk D1 dengan selang 14 hari. Kirim data uji langsung ke layanan dengan hasil yang lebih baru dahulu untuk menguji urutan tampilan. Periksa keadaan tanpa pembanding setelah satu hasil resmi tersedia, lalu pastikan hasil resmi yang lebih lama menghasilkan persentase $-4{,}0\%$ dan PBBH $-86$~g/hari. Ulangi dengan kedua pengukuran pada tanggal yang sama. Persentase tetap tampil dan PBBH tidak tersedia. Tambahkan bobot resmi pada profil lain serta sesi tertahan pada D1, lalu periksa bahwa keduanya tidak mengubah hasil D1.}
 
 \begin{table}[ht]\centering\small
 \caption{Matriks tujuan, kebutuhan dan bukti penerimaan}\label{tab:matriks}
