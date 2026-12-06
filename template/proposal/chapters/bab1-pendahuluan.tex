@@ -1,4 +1,4 @@
-% !TeX root = ../main.tex
+% !TeX root =../main.tex
 \chapter{PENDAHULUAN}
 
 \begingroup
@@ -16,7 +16,7 @@ Agar catatan itu membentuk riwayat yang utuh, hasil timbang dan catatan vaksinas
 
 Kebutuhan tersebut terlihat ketika peternak ingin menjelaskan kondisi seekor domba
 kepada orang lain.
-Mitra penelitian adalah peternak di Kabupaten Bantul, Daerah Istimewa Yogyakarta, yang memelihara 80 ekor domba Garut. Dalam diskusi tatap muka pada 2 November, mitra menjelaskan bahwa pencatatan dilakukan secara manual di atas kertas. Informasi mengenai kesehatan, pemberian pakan, dan silsilah domba belum dicatat secara rutin.
+Mitra penelitian adalah peternak di Kabupaten Bantul, Daerah Istimewa Yogyakarta, yang memelihara 80 ekor domba Garut. Dalam diskusi tatap muka pada 2 November 2026, mitra menjelaskan bahwa pencatatan dilakukan secara manual di atas kertas. Informasi mengenai kesehatan, pemberian pakan, dan silsilah domba belum dicatat secara rutin.
 Menurut mitra, ketersediaan riwayat per
 individu akan membantunya menjawab pertanyaan calon pembeli. Jika bobot ditanyakan,
 peternak dapat merujuk pada hasil timbang beserta tanggal pengukurannya. Jika pertanyaan
@@ -74,7 +74,7 @@ Karakus dkk.~(\citeyear{karakus2015tag}) mendokumentasikan
 kehilangan tag telinga elektronik pada anak domba selama pengamatan di Turki. Aisuwarya
 dkk.~(\citeyear{aisuwarya2019rfid}) juga memperlihatkan antarmuka penggantian tag yang
 hilang pada aplikasi pencatatan sapi.
-Saat memindai tag pengganti, peternak perlu tetap dapat melihat bobot terakhir dan tanggal vaksinasi domba itu. Riwayat juga perlu dijaga ketika peternak melepas tag menjelang penjualan domba dan kemudian memasangnya pada domba lain.
+Saat memindai tag pengganti, peternak perlu tetap dapat melihat bobot terakhir dan tanggal vaksinasi domba itu. Riwayat juga perlu dijaga ketika peternak melepas tag menjelang penjualan domba dan kemudian memasangnya pada domba lain. Pada peternakan domba, penjualan ternak berlangsung secara rutin, terutama menjelang hari raya seperti Iduladha, sehingga pelepasan dan pemakaian kembali tag dapat terjadi jauh lebih sering dibandingkan kasus kehilangan atau kerusakan tag. Jika tag yang sama kemudian dipasang pada domba baru, unggahan bobot yang tertunda dari domba sebelumnya berisiko masuk ke profil yang salah apabila server hanya memeriksa pemilik tag saat ini. Dengan mencocokkan waktu pengukuran terhadap interval penugasan tag, data tertunda tetap diarahkan ke profil domba yang mengenakan tag tersebut saat penimbangan dilakukan.
 Oleh
 sebab itu, aplikasi akan menggunakan identitas domba yang tetap pada profil dan
 menyimpan masa penugasan setiap tag. Saat mengganti tag, peternak akan memilih profil
@@ -125,15 +125,15 @@ yang baru selesai diunggah setelah penugasannya berakhir. Berdasarkan kebutuhan
 tersebut, penelitian ini merumuskan tiga pertanyaan berikut.
 
 \begin{enumerate}
-  \setlength{\emergencystretch}{1.5em}
-  \item Bagaimana mengembangkan aplikasi seluler yang terintegrasi dengan timbangan
-        berbasis IoT agar peternak dapat mencatat dan menelusuri riwayat kesehatan,
-        pemberian pakan, reproduksi, dan bobot pada profil domba yang sesuai?
-  \item Bagaimana mengelola penggantian tag RFID agar peternak tetap dapat
-        menelusuri riwayat bobot melalui profil domba yang sama?
-  \item Bagaimana merekonsiliasi data penimbangan yang selesai diunggah setelah
-        penugasan tag RFID berakhir agar data tersebut tetap dapat ditelusuri dan
-        pengiriman ulang sesi yang sama tidak menghasilkan catatan bobot ganda?
+\setlength{\emergencystretch}{1.5em}
+\item Bagaimana mengembangkan aplikasi seluler yang terintegrasi dengan timbangan
+berbasis IoT agar peternak dapat mencatat dan menelusuri riwayat kesehatan,
+pemberian pakan, reproduksi, dan bobot pada profil domba yang sesuai?
+\item Bagaimana mengelola penggantian tag RFID agar peternak tetap dapat
+menelusuri riwayat bobot melalui profil domba yang sama?
+\item Bagaimana merekonsiliasi data penimbangan yang selesai diunggah setelah
+penugasan tag RFID berakhir agar data tersebut tetap dapat ditelusuri dan
+pengiriman ulang sesi yang sama tidak menghasilkan catatan bobot ganda?
 \end{enumerate}
 
 \section{Batasan Masalah}
@@ -168,9 +168,7 @@ menghasilkan rekaman parsial di layanan. Perangkat mempertahankan salinan lokal 
 memperoleh bukti penyimpanan lengkap.
 \item
 Layanan mencatat hasil timbang satu kali dalam riwayat bobot jika sesi lengkap,
-konsisten, dan valid. Waktu ukur harus tepercaya dan cocok dengan tepat satu
-penugasan tag yang masih aktif saat keputusan dibuat. Jika penugasan telah berakhir,
-identitas ambigu, atau waktu ukur meragukan, layanan menyimpan bukti sesi lengkap
+konsisten, dan valid. Waktu ukur harus tepercaya dan berada dalam interval tepat satu penugasan tag, sehingga sesi dari tag yang kemudian diganti atau dilepas tetap dicatat pada domba pemilik penugasan itu. Jika waktu ukur berada di luar interval penugasan mana pun, identitas ambigu, atau waktu ukur meragukan, layanan menyimpan bukti sesi lengkap
 beserta alasannya di luar riwayat bobot.
 Kiriman identik mempertahankan keputusan terdahulu, sedangkan isi yang
 bertentangan pada identitas sesi yang sama ditahan untuk pemeriksaan. Konfirmasi manual
@@ -196,17 +194,16 @@ Penelitian ini bertujuan mengembangkan sistem pencatatan yang memungkinkan peter
 mengikuti riwayat seekor domba melalui satu profil, dari pencatatan pemeliharaan hingga
 penelusuran hasil penimbangan. Tujuan khusus penelitian ini meliputi:
 \begin{enumerate}
-  \item Mengembangkan aplikasi seluler yang terintegrasi dengan timbangan IoT melalui
-        server. Aplikasi memungkinkan peternak mengelola profil, mencatat dan menelusuri
-        informasi kesehatan, pemberian pakan, dan reproduksi berdasarkan tanggal, serta
-        melihat hasil timbang yang memenuhi syarat dan pengukuran yang mendasari
-        perubahan bobot individu.
-  \item Merancang penyimpanan identitas tetap domba dan riwayat penugasan tag RFID,
-        termasuk pemeriksaan ketersediaan tag pengganti, agar riwayat bobot tetap
-        terhubung dengan profil yang sama.
-  \item Mengembangkan rekonsiliasi berdasarkan riwayat penugasan tag untuk menyimpan
-        bukti unggahan tertunda setelah penugasan tag berakhir dan mengenali pengiriman
-        ulang sesi yang sama agar tidak terbentuk catatan bobot ganda.
+\item Mengembangkan aplikasi seluler yang terintegrasi dengan timbangan IoT melalui
+server. Aplikasi memungkinkan peternak mengelola profil, mencatat dan menelusuri
+informasi kesehatan, pemberian pakan, dan reproduksi berdasarkan tanggal, serta
+melihat hasil timbang yang memenuhi syarat dan pengukuran yang mendasari
+perubahan bobot individu.
+\item Merancang penyimpanan identitas tetap domba dan riwayat penugasan tag RFID,
+termasuk pemeriksaan ketersediaan tag pengganti, agar riwayat bobot tetap
+terhubung dengan profil yang sama.
+\item Mengembangkan rekonsiliasi berdasarkan riwayat penugasan tag untuk mencatat bobot unggahan tertunda pada profil yang tepat menurut interval penugasan saat pengukuran, menyimpan bukti sesi yang tidak memenuhi syarat, dan mengenali pengiriman
+ulang sesi yang sama agar tidak terbentuk catatan bobot ganda.
 \end{enumerate}
 
 Pencapaian tujuan akan diperiksa melalui tugas pencatatan peternak dan
@@ -218,20 +215,20 @@ profil tujuan, bukti yang tersimpan, dan jumlah hasil timbang yang tercatat di r
 \section{Manfaat Penelitian}
 
 \begin{enumerate}
-  \item \textbf{Manfaat praktis.} Aplikasi diharapkan membantu peternak menemukan
-        catatan bertanggal pada profil domba untuk menjawab pertanyaan tentang kondisi
-        ternak. Saat membaca perubahan bobot, peternak dapat melihat dua pengukuran
-        pembanding dan menelusuri catatan pemeliharaan pada rentang waktu yang sama.
-        Setelah tag diganti, akses ke profil yang sama diharapkan memudahkan peternak
-        menemukan kembali riwayat terdahulu. Hasil timbang bertanggal dan catatan
-        pemeliharaan juga dapat membantu peternak menjelaskan kondisi domba berdasarkan
-        informasi yang tercatat.
-  \item \textbf{Manfaat akademik.} Rancangan identitas tetap dan riwayat penugasan tag
-        diharapkan menjadi rujukan bagi pengembangan aplikasi ternak yang perlu
-        mempertahankan hubungan antara individu dan pengukuran dari waktu ke waktu.
-        Skenario yang membedakan waktu ukur, waktu pergantian tag, dan waktu penerimaan
-        data memberi contoh pengujian pencatatan dari perangkat dengan koneksi yang
-        dapat terputus. Perbandingan bukti asli dan isi profil memungkinkan peneliti
-        memeriksa keterlacakan data dan kemungkinan catatan ganda secara terpisah.
+\item \textbf{Manfaat praktis.} Aplikasi diharapkan membantu peternak menemukan
+catatan bertanggal pada profil domba untuk menjawab pertanyaan tentang kondisi
+ternak. Saat membaca perubahan bobot, peternak dapat melihat dua pengukuran
+pembanding dan menelusuri catatan pemeliharaan pada rentang waktu yang sama.
+Setelah tag diganti, akses ke profil yang sama diharapkan memudahkan peternak
+menemukan kembali riwayat terdahulu. Hasil timbang bertanggal dan catatan
+pemeliharaan juga dapat membantu peternak menjelaskan kondisi domba berdasarkan
+informasi yang tercatat.
+\item \textbf{Manfaat akademik.} Rancangan identitas tetap dan riwayat penugasan tag
+diharapkan menjadi rujukan bagi pengembangan aplikasi ternak yang perlu
+mempertahankan hubungan antara individu dan pengukuran dari waktu ke waktu.
+Skenario yang membedakan waktu ukur, waktu pergantian tag, dan waktu penerimaan
+data memberi contoh pengujian pencatatan dari perangkat dengan koneksi yang
+dapat terputus. Perbandingan bukti asli dan isi profil memungkinkan peneliti
+memeriksa keterlacakan data dan kemungkinan catatan ganda secara terpisah.
 \end{enumerate}
 \endgroup
