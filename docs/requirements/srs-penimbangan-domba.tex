@@ -2,6 +2,13 @@
 % Dokumen mandiri. Jalankan pdflatex dua kali untuk mengisi daftar isi dan rujukan.
 \documentclass[12pt,a4paper]{article}
 \usepackage[T1]{fontenc}
+\usepackage{soul}
+\usepackage{xcolor}
+\definecolor{revisilama}{RGB}{255,200,215}
+\definecolor{revisibaru}{RGB}{255,245,157}
+\newcommand{\lama}[1]{{\sethlcolor{revisilama}\hl{#1}}}
+\newcommand{\baru}[1]{{\sethlcolor{revisibaru}\hl{#1}}}
+
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage[a4paper,left=24mm,right=24mm,top=21mm,bottom=22mm]{geometry}
@@ -65,17 +72,17 @@ Peternak memilih profil melalui ponsel dan membawa domba ke timbangan. Perangkat
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw=ink,rounded corners=2pt,
- fill=panel,text=bodytext,text width=4.2cm,align=center,inner sep=6pt,font=\small},
- lab/.style={font=\scriptsize,fill=panel,text=bodytext,align=center,inner sep=2pt},line/.style={thick,draw=ink}]
- \node[box] (dev) at (0,0) {\textbf{Timbangan / ESP32}\\RFID, sensor, layar dan microSD};
- \node[box] (mobile) at (8.3,0) {\textbf{Aplikasi peternak}\\Expo / React Native};
- \node[box] (ingest) at (0,-2.5) {\textbf{Antarmuka perangkat}\\Supabase PostgREST};
- \node[box] (api) at (8.3,-2.5) {\textbf{Sistem sisi server}\\Next.js / API};
- \node[box] (data) at (4.15,-4.6) {\textbf{Rekonsiliasi dan data}\\Supabase / PostgreSQL};
- \draw[line,<->] (dev)--node[lab]{HTTPS\\sesi, bukti simpan, pindai} (ingest);
- \draw[line,<->] (mobile)--node[lab]{profil, permintaan pindai,\\catatan dan riwayat} (api);
- \draw[line,<->] (ingest.south)--(data.west);
- \draw[line,<->] (api.south)--(data.east);
+fill=panel,text=bodytext,text width=4.2cm,align=center,inner sep=6pt,font=\small},
+lab/.style={font=\scriptsize,fill=panel,text=bodytext,align=center,inner sep=2pt},line/.style={thick,draw=ink}]
+\node[box] (dev) at (0,0) {\textbf{Timbangan / ESP32}\\RFID, sensor, layar dan microSD};
+\node[box] (mobile) at (8.3,0) {\textbf{Aplikasi peternak}\\Expo / React Native};
+\node[box] (ingest) at (0,-2.5) {\textbf{Antarmuka perangkat}\\Supabase PostgREST};
+\node[box] (api) at (8.3,-2.5) {\textbf{Sistem sisi server}\\Next.js / API};
+\node[box] (data) at (4.15,-4.6) {\textbf{Rekonsiliasi dan data}\\Supabase / PostgreSQL};
+\draw[line,<->] (dev)--node[lab]{HTTPS\\sesi, bukti simpan, pindai} (ingest);
+\draw[line,<->] (mobile)--node[lab]{profil, permintaan pindai,\\catatan dan riwayat} (api);
+\draw[line,<->] (ingest.south)--(data.west);
+\draw[line,<->] (api.south)--(data.east);
 \end{tikzpicture}
 \caption{Jalur pertukaran data pada rancangan prototipe. Panah dua arah mencakup permintaan dan tanggapan.}
 \label{fig:arsitektur}
@@ -102,7 +109,7 @@ Rancangan perangkat menggunakan platform Youta, sel beban berkapasitas nominal 3
 \entry{PR-03}{Pemberian pakan}{Peternak harus dapat menyimpan tanggal pemberian dan jenis pakan untuk domba terpilih. Bila jumlah dicatat, aplikasi harus memasangkannya dengan satuan dan memeriksa bahwa nilainya positif.}
 \entry{PR-04}{Reproduksi}{Peternak harus dapat mencatat jenis dan tanggal peristiwa reproduksi pada profil yang sesuai, misalnya perkawinan, pemeriksaan kebuntingan atau kelahiran. Keterangan peristiwa harus dapat dibuka kembali bersama tanggalnya.}
 \entry{PR-05}{Riwayat pemeliharaan}{Pada profil terpilih, aplikasi harus menyajikan kembali jenis, tanggal dan isi catatan yang disimpan. Peternak harus dapat menelusuri urutannya menurut tanggal kejadian. Catatan mengikuti identitas tetap setelah penggantian tag.}
-\entry{PR-06}{Riwayat bobot}{Peternak harus dapat melihat hasil resmi dalam kg pada profil domba, dengan urutan berdasarkan waktu pengukuran. Ketika data sebelumnya telah tersimpan, penggantian atau pelepasan tag mempertahankan seluruh bobot resmi tersebut.}
+\entry{PR-06}{Riwayat bobot}{Peternak harus dapat melihat hasil resmi dalam kg pada profil domba, dengan urutan berdasarkan waktu pengukuran. Ketika data sebelumnya telah tersimpan, penggantian atau pelepasan tag mempertahankan seluruh bobot resmi tersebut. Jika bobot resmi masuk terlambat, urutan, persentase perubahan dan PBBH dihitung ulang berdasarkan waktu pengukuran.}
 \entry{PR-07}{Grafik bobot individual}{Pada profil domba, peternak dapat beralih antara daftar dan grafik bobot resmi. Grafik menampilkan waktu ukur dan bobot dalam kilogram. Seluruh titik mengikuti identitas tetap domba, termasuk hasil resmi sebelum dan sesudah penggantian tag. Jika belum ada bobot resmi, aplikasi menampilkan keadaan kosong.}
 \entry{PR-08}{Perubahan bobot dan PBBH}{Gunakan dua bobot resmi terbaru dari identitas tetap domba yang sama, diurutkan menurut waktu ukur. Hitung ulang saat hasil resmi yang baru tersedia mengubah pasangan tersebut. Gunakan $w_1$ dan $w_2$ untuk bobot lama dan baru dalam kg, serta $d$ untuk selisih tanggal ukur dalam hari menurut zona waktu peternakan.}
 \[
@@ -232,7 +239,7 @@ Ambil riwayat bobot & ID profil dan akun berwenang. Ambil keputusan resmi untuk 
 \entry{TG-06}{Pelepasan dan penggunaan kembali}{Peternak berakses dapat memilih \textit{Lepas tag RFID} pada profil asal. Sistem mencatat waktu akhir dan pelaku serta menyimpan penugasan historis. Setelah pelepasan berhasil, tag tersedia untuk domba lain. Penugasan baru mendapat identitas riwayat tersendiri, termasuk saat kode fisik yang sama kembali ke domba semula.}
 
 \minor{Batas waktu penugasan}
-Gunakan konvensi interval $[mulai, akhir)$ untuk menentukan hasil tepat pada waktu penggantian. Penugasan baru berlaku sejak waktu efektif, sedangkan penugasan lama berakhir tepat saat itu. Satu tag hanya boleh dimiliki satu domba pada suatu waktu, dan satu domba hanya memiliki satu tag RFID aktif untuk penimbangan. Jika bukti waktu tidak cukup untuk memilih interval, simpan sesi dengan alasan penahanan.
+Gunakan konvensi interval $[mulai, akhir)$ untuk menentukan hasil tepat pada waktu penggantian. Penugasan baru berlaku sejak waktu efektif, sedangkan penugasan lama berakhir tepat saat itu. Satu tag hanya boleh dimiliki satu domba pada suatu waktu, dan satu domba hanya memiliki satu tag RFID aktif untuk penimbangan. Jika bukti waktu tidak cukup untuk memilih interval, simpan sesi dengan alasan penahanan. Interval dibandingkan dengan waktu ukur sesi, bukan dengan waktu keputusan.
 
 \pagepart{Kontrak integrasi dengan timbangan}
 TB-01 hingga TB-06 menjelaskan perilaku perangkat yang diperlukan untuk menafsirkan data dan menguji integrasi. Pengembang Perangkat Penimbangan menangani perangkat tegar dan gerbang otomatis. Gerbang tetap tertutup selama timbangan belum memperoleh bobot akhir. ESP32 terus mengambil sampel dan memeriksa jendela berikutnya pada sesi yang sama hingga memperoleh bobot akhir. Selama itu, layanan tidak boleh menafsirkan kehadiran domba, lewatnya waktu atau posisi gerbang sebagai bukti bahwa bobot telah diterima.
@@ -266,9 +273,9 @@ Tanggapan & Identitas sesi, status penerimaan dan bukti simpan setelah penyimpan
 \entry{UP-04}{Bukti simpan tahan gangguan}{Layanan hanya boleh mengonfirmasi penyimpanan lengkap setelah bukti sesi tersimpan secara persisten dan konsisten. Bukti harus terikat pada sesi yang dikirim. Perangkat dapat menghapus antrean untuk sesi itu meskipun keputusan identitas menahan bobot di luar riwayat resmi.}
 
 \pagepart{Aturan rekonsiliasi dan riwayat resmi}
-\entry{RK-01}{Kelayakan}{Layanan hanya boleh mencatat satu bobot resmi jika sesi lengkap, konsisten dan valid, waktu pengukurannya tepercaya serta tepat satu penugasan tag cocok pada waktu ukur. Penugasan yang cocok itu sendiri harus masih aktif saat keputusan pencatatan dibuat.}
-\entry{RK-02}{Serialisasi keputusan}{Pemeriksaan kelayakan, pengaitan dengan profil dan pencatatan bobot harus konsisten terhadap penggantian tag yang berjalan bersamaan. Jika bobot resmi sudah tersimpan sebelum penggantian, bobot tetap di profil asal. Jika penggantian tersimpan lebih dahulu, sesi lama ditahan.}
-\entry{RK-03}{Bukti dan alasan}{Untuk sesi lengkap yang ditahan, simpan data asli, hasil lokal dan alasan, misalnya penugasan berakhir, identitas ambigu, atau jam meragukan. Petugas uji berwenang dapat menelusuri bukti melalui ID sesi. Pada prototipe, sesi itu berada di luar riwayat resmi.}
+\entry{RK-01}{Kelayakan}{Layanan hanya boleh mencatat satu bobot resmi jika sesi lengkap, konsisten dan valid, waktu pengukurannya tepercaya serta tepat satu penugasan tag cocok pada waktu ukur. Kecocokan ditentukan oleh interval penugasan yang memuat waktu ukur, bukan oleh status penugasan saat keputusan dibuat. Sesi dari tag yang kemudian dilepas atau diganti tetap layak jika syarat lain terpenuhi.}
+\entry{RK-02}{Serialisasi keputusan}{Pemeriksaan kelayakan, pengaitan dengan profil dan pencatatan bobot harus konsisten terhadap penggantian tag yang berjalan bersamaan. Urutan antara penyimpanan penggantian dan keputusan pencatatan tidak mengubah hasil: sesi yang waktu ukurnya berada dalam interval penugasan lama dicatat pada profil pemilik penugasan itu, baik sebelum maupun sesudah penggantian. Pemeriksaan serentak hanya menjamin satu sesi tidak menghasilkan lebih dari satu bobot resmi.}
+\entry{RK-03}{Bukti dan alasan}{Untuk sesi lengkap yang ditahan, simpan data asli, hasil lokal dan alasan, misalnya waktu ukur di luar interval penugasan mana pun, identitas ambigu, atau jam meragukan. Petugas uji berwenang dapat menelusuri bukti melalui ID sesi. Pada prototipe, sesi itu berada di luar riwayat resmi.}
 \entry{RK-04}{Pencatatan sekali}{Pengiriman ulang identik mempertahankan bukti, keputusan yang sudah tersimpan dan jumlah bobot resmi. Dua pemroses yang menyelesaikan sesi layak yang sama secara bersamaan menghasilkan tepat satu bobot resmi.}
 
 \begin{table}[ht]\centering\small
@@ -278,10 +285,14 @@ Kondisi & Tindakan terhadap bukti & Dampak pada riwayat resmi\\\midrule
 Permintaan terputus atau isi unggahan tidak valid & Tidak ada rekaman parsial & Belum ada bobot baru\\
 Isi bertentangan untuk kunci yang sama & Tandai konflik, jaga bukti asal & Tidak menambah atau menimpa bobot\\
 Lengkap, waktu pengukuran meragukan & Simpan beserta alasan & Tidak ada bobot baru\\
-Tag tanpa penugasan, ambigu, atau penugasan saat ukur telah berakhir & Simpan tag dan waktu ukur asal & Tidak ada bobot baru, termasuk jika tag dipakai lagi\\
+Tag tanpa penugasan, ambigu, atau waktu ukur di luar semua interval penugasan tag itu & Simpan tag dan waktu ukur asal & Tidak ada bobot baru, termasuk jika tag dipakai lagi\\
 Seluruh syarat \idref{RK-01} terpenuhi & Simpan sesi dan keputusan & Satu bobot pada profil pemilik penugasan\\
+Waktu ukur tepercaya dalam interval penugasan yang sudah berakhir saat keputusan & Simpan sesi dan keputusan & Satu bobot pada profil pemilik penugasan lama\\
 Pengiriman ulang identik setelah keputusan & Gunakan rekaman sebelumnya & Jumlah dan pemilik bobot tetap\\\bottomrule
 \end{tabularx}\end{table}
+
+\textbf{Risiko yang diterima.} Penerimaan berdasarkan interval mempercayai bahwa catatan penugasan sesuai dengan keadaan fisik. Jika tag dipindahkan ke domba lain sebelum penggantian dicatat, bobot dapat masuk ke profil yang keliru. Jam perangkat yang salah dapat menggeser sesi ke interval lain. Prototipe mengurangi risiko ini dengan status jam tepercaya, pencatatan pelepasan tag secara eksplisit, dan penahanan sesi yang bukti waktunya meragukan.
+
 
 \textbf{Tiga status yang perlu dibedakan.} LCD dapat menunjukkan bahwa ESP32 menerima bobot ketika sesi masih di microSD. Bukti simpan menunjukkan bahwa layanan telah menyimpan data lengkap. Kemunculan bobot pada aplikasi bergantung pada keputusan rekonsiliasi. Aplikasi yang belum menerima informasi dari perangkat luring tidak dapat memastikan isi antreannya.
 
@@ -351,11 +362,11 @@ Untuk setiap kasus, simpan versi aplikasi dan perangkat tegar, konfigurasi alat,
 Titik pemeriksaan & Bukti sumber dan penugasan & Riwayat pada aplikasi\\\midrule
 Sebelum penggantian & P0 sudah resmi. P1 membawa tag A, waktu asli dan sampel di antrean. & D1 memuat P0.\\
 Setelah simpan B & Penugasan A berakhir dan B aktif pada ID D1 yang sama. & P0 tetap dapat dibuka.\\
-P1 selesai, lalu diulang & Satu P1 tersimpan, sampel cocok, tag A dan waktu asli tetap. Alasan penahanan mengacu pada akhir penugasan. & D1 masih memuat P0. P1 berada di luar riwayat bobot.\\
-P2 selesai diunggah & P2 valid, lengkap dan cocok dengan penugasan B. & D1 memuat P0 dan P2.\\\bottomrule
+P1 selesai, lalu diulang & Satu P1 tersimpan, sampel cocok, tag A dan waktu asli tetap. Keputusan mengacu pada penugasan A yang memuat waktu ukur P1. & D1 memuat P0 dan P1 menurut waktu ukur.\\
+P2 selesai diunggah & P2 valid, lengkap dan cocok dengan penugasan B. & D1 memuat P0, P1 dan P2.\\\bottomrule
 \end{tabularx}\end{table}
 
-\textbf{Kontrol urutan.} Jalankan kembali dengan P1 selesai dan resmi sebelum penggantian disimpan. Dalam urutan ini D1 harus mempertahankan P0, P1 dan P2 sesudah penggantian. Ulangi pada batas waktu efektif dan periksa konvensi interval pada bagian RFID. Gunakan urutan komit untuk membedakan kedua hasil saat operasi berdekatan.
+\textbf{Kontrol urutan.} Jalankan kembali dengan P1 selesai dan resmi sebelum penggantian disimpan. Dalam urutan ini D1 harus mempertahankan P0, P1 dan P2 sesudah penggantian. Ulangi pada batas waktu efektif dan periksa konvensi interval pada bagian RFID. Gunakan urutan komit untuk membedakan kedua hasil saat operasi berdekatan. Hasil akhir kedua urutan harus identik. Uji juga waktu ukur tepat pada akhir interval, yang tidak termasuk interval A, serta jam meragukan, yang tetap ditahan.
 
 \entry{U-17}{Perhitungan perubahan bobot}{Rekam 30,0~kg dan 28,8~kg untuk D1 dengan selang 14 hari. Kirim data uji langsung ke layanan dengan hasil yang lebih baru dahulu untuk menguji urutan tampilan. Periksa keadaan tanpa pembanding setelah satu hasil resmi tersedia, lalu pastikan hasil resmi yang lebih lama menghasilkan persentase $-4{,}0\%$ dan PBBH $-86$~g/hari. Ulangi dengan kedua pengukuran pada tanggal yang sama. Persentase tetap tampil dan PBBH tidak tersedia. Tambahkan bobot resmi pada profil lain serta sesi tertahan pada D1, lalu periksa bahwa keduanya tidak mengubah hasil D1.}
 
