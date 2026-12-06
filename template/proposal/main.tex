@@ -17,8 +17,8 @@
 \gelar{Sarjana Ilmu Komputer}
 \yearsubmit{2026}
 \examdate{...}
-\program{PROGRAM STUDI}
-\dept{DEPARTEMEN}
+\program{Ilmu Komputer}
+\dept{Ilmu Komputer dan Elektronika}
 \firstsupervisor{NAMA DOSEN PEMBIMBING}
 \firstexaminer{NAMA DOSEN PENGUJI 1}
 \secondexaminer{NAMA DOSEN PENGUJI 2}
@@ -42,6 +42,11 @@
 \usepackage{xcolor}
 \usepackage{colortbl}
 \usepackage{tcolorbox}
+\usepackage{soul}
+\definecolor{revisilama}{RGB}{255,200,215}
+\definecolor{revisibaru}{RGB}{255,245,157}
+\newcommand{\lama}[1]{{\sethlcolor{revisilama}\hl{#1}}}
+\newcommand{\baru}[1]{{\sethlcolor{revisibaru}\hl{#1}}}
 \tcbuselibrary{breakable}
 % Sorotan naskah untuk pembandingan versi selama penelaahan proposal.
 \definecolor{revisilama}{RGB}{255,232,237}
@@ -109,19 +114,25 @@
 
 \tableofcontents
 
+\begingroup
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=9999
+\setlength{\emergencystretch}{2em}
 \abstractind
-Catatan pemeliharaan dan hasil penimbangan membantu peternak menelusuri perubahan bobot setiap domba. Namun, hasil penimbangan yang terlambat diunggah perlu diperiksa jika tag identifikasi frekuensi radio (\textit{radio frequency identification}, RFID) yang digunakan saat penimbangan sudah dilepas. Penelitian ini mengusulkan sistem pencatatan domba yang menghubungkan aplikasi seluler dengan timbangan berbasis \textit{Internet of Things} (IoT). Aplikasi menghimpun catatan kesehatan, pemberian pakan, reproduksi, dan riwayat bobot dalam satu profil yang tetap digunakan saat tag diganti. Server menggunakan waktu ukur dan riwayat penugasan tag untuk menentukan apakah bobot dapat dicatat. Jika penugasan tag sudah berakhir saat keputusan dibuat, server menyimpan data sesi dan alasan penahanan di luar riwayat bobot. Kiriman ulang dengan identitas sesi dan isi yang sama menggunakan data yang sudah tersimpan. Pengujian berbasis skenario akan memeriksa ketepatan profil tujuan, kesinambungan riwayat bobot, keterlacakan data yang ditahan, dan jumlah catatan setelah pengiriman ulang.
+Catatan pemeliharaan dan hasil penimbangan membantu peternak menelusuri perubahan bobot setiap domba. Namun, hasil penimbangan yang terlambat diunggah perlu diperiksa jika tag identifikasi frekuensi radio (\textit{radio frequency identification}, RFID) yang digunakan saat penimbangan sudah dilepas. Penelitian ini mengusulkan sistem pencatatan domba yang menghubungkan aplikasi seluler dengan timbangan berbasis\ \textit{Internet of Things}\ (IoT). Aplikasi menghimpun catatan kesehatan, pemberian pakan, reproduksi, dan riwayat bobot dalam satu profil yang tetap digunakan saat tag diganti. Server menggunakan waktu ukur dan riwayat penugasan tag untuk menentukan apakah bobot dapat dicatat. Jika waktu ukur berada dalam interval penugasan tag, server mencatat bobot pada domba pemilik penugasan itu meskipun tag sudah dilepas saat unggahan diterima; sesi ditahan hanya jika waktu ukur di luar interval, identitas ambigu, atau jam meragukan. Kiriman ulang dengan identitas sesi dan isi yang sama menggunakan data yang sudah tersimpan. Pengujian berbasis skenario akan memeriksa ketepatan profil tujuan, kesinambungan riwayat bobot, keterlacakan data yang ditahan, dan jumlah catatan setelah pengiriman ulang.
 
 \medskip
 \noindent\textbf{Kata kunci:} pencatatan domba, timbangan IoT, penggantian tag RFID, rekonsiliasi data, unggahan tertunda.
 \endabstractind
 
 \abstracteng
-Husbandry records and weighing results help farmers track changes in each sheep's body weight. Delayed uploads require review if the radio frequency identification (RFID) tag used during weighing has already been removed. This study proposes a sheep record-keeping system that connects a mobile application to an Internet of Things (IoT) scale. The application brings together health, feeding, reproduction, and weight records in a profile that persists when the tag is replaced. The server uses the measurement time and tag assignment history to decide whether to add the weight to the profile. If the assignment has ended by the time of that decision, the server retains the session data and the reason for withholding the weight outside the weight history. A retry with the same session identifier and payload uses the stored record. Scenario-based testing will check profile assignment, continuity of weight history, traceability of withheld data, and the number of records after retries.
+Husbandry records and weighing results help farmers track changes in each sheep's body weight. Delayed uploads require review if the radio frequency identification (RFID) tag used during weighing has already been removed. This study proposes a sheep record-keeping system that connects a mobile application to an Internet of Things (IoT) scale. The application brings together health, feeding, reproduction, and weight records in a profile that persists when the tag is replaced. The server uses the measurement time and tag assignment history to decide whether to add the weight to the profile. If the measurement time falls within a tag assignment interval, the server records the weight on the sheep that held that assignment even if the tag has already been removed when the upload arrives; a session is withheld only if the measurement time falls outside any interval, the identity is ambiguous, or the clock is unreliable. A retry with the same session identifier and payload uses the stored record. Scenario-based testing will check profile assignment, continuity of weight history, traceability of withheld data, and the number of records after retries.
 
 \medskip
 \noindent\textbf{Keywords:} sheep record keeping, IoT scale, RFID tag replacement, data reconciliation, delayed uploads.
 \endabstracteng
+\endgroup
 
 %------------------------------------------------------------
 % Chapters
@@ -149,6 +160,9 @@ Husbandry records and weighing results help farmers track changes in each sheep'
 \urlstyle{same}
 \setlength{\bibhang}{1.27cm}
 \setlength{\bibsep}{0pt}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
 \bibliography{references}
 \endgroup
 
