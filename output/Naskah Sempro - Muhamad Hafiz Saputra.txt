@@ -1,0 +1,144 @@
+1. Pembukaan
+Assalamu’alaikum warahmatullahi wabarakatuh. Selamat pagi, Bapak dan Ibu dosen pembimbing serta penguji. Terima kasih atas waktu dan kesempatan yang diberikan.
+
+Perkenalkan, saya Muhamad Hafiz Saputra dari Program Studi Ilmu Komputer. Hari ini saya akan memaparkan proposal tugas akhir saya yang berjudul “Pengembangan Sistem Pencatatan Domba dengan Penggantian Tag RFID dan Rekonsiliasi Unggahan Tertunda dari Timbangan IoT”.
+
+Tugas akhir ini berbentuk proyek kolaboratif, atau capstone project. Bersama rekan satu tim, saya merancang sistem yang menghubungkan timbangan IoT dengan aplikasi pencatatan domba. Fokus saya adalah menjaga riwayat setiap domba tetap tersambung saat tag diganti dan hasil timbang baru terkirim belakangan.
+
+Saya ingin memulai dari satu pertanyaan yang mungkin muncul di kandang. Kalau tanda pengenal seekor domba sudah diganti, bagaimana kita bisa memastikan hasil timbang yang baru masuk hari ini memang milik domba tersebut?
+
+2. Pencatatan domba per individu
+Mitra penelitian kami di Kabupaten Bantul memelihara 80 ekor domba Garut. Dalam diskusi pada 2 November lalu, mitra menjelaskan bahwa pencatatan masih dilakukan di atas kertas. Informasi seperti riwayat kesehatan, pakan, dan silsilah juga belum rutin dicatat.
+
+Misalnya, ada calon pembeli yang bertanya, “Berapa bobot terakhir domba ini, dan kapan ditimbang?” Untuk menjawabnya, peternak perlu menemukan angka dan tanggal yang tepat untuk domba yang sedang ditunjuk.
+
+Di sebelah kanan, saya menggunakan contoh domba D1. Dalam rancangan saya, peternak cukup membuka profil D1 untuk melihat riwayat bobot sekaligus catatan pemeliharaannya.
+
+3. Penggantian tag dan gangguan koneksi
+Lalu, bagaimana timbangan mengenali D1? Kami menggunakan tag RFID, yaitu tanda pengenal yang kodenya bisa dibaca melalui gelombang radio.
+
+Ada dua kondisi yang perlu diperhitungkan. Pertama, tag bisa hilang atau rusak. Karakus dan rekan-rekan pernah mendokumentasikan kehilangan tag elektronik pada anak domba. Saat peternak memasang tag baru, riwayat sebelumnya tetap dibutuhkan.
+
+Kedua, koneksi di kandang bisa terputus. Dalam rancangan kami, timbangan tetap bisa menyimpan hasilnya secara lokal dan mengirimkannya ketika koneksi pulih. Persoalannya muncul ketika tag yang terbaca saat penimbangan sudah dilepas sebelum data sampai ke server.
+
+4. Hasil timbang tiba setelah tag A dilepas
+Mari kita ikuti diagram ini dari kiri ke kanan. D1 ditimbang saat masih memakai tag A. Saya sebut sesi penimbangan ini P1. Angka bobot sudah muncul di layar timbangan, tetapi karena jaringan terputus, data P1 masih mengantre di perangkat.
+
+Sebelum unggahan selesai, peternak melepas tag A dan mencatat pelepasannya di aplikasi. Baru setelah itu server menerima P1 dengan kode tag A.
+
+Sekarang, kalau server hanya melihat tag yang aktif, D1 sudah tidak memakai A. Bahkan, A bisa saja sudah dipakai domba lain. Jadi, informasi apa yang perlu disimpan supaya server tetap bisa menemukan profil yang tepat?
+
+5. Rumusan masalah
+Dari contoh tadi, saya merumuskan tiga pertanyaan penelitian.
+
+Pertama, bagaimana menghubungkan aplikasi dengan timbangan agar catatan yang diisi peternak dan hasil timbang otomatis masuk ke profil yang tepat?
+
+Kedua, ketika peternak mengganti tag, bagaimana ia masih bisa melihat seluruh riwayat bobot melalui profil yang sama?
+
+Ketiga, bagaimana sistem menangani hasil timbang yang baru diterima setelah tag dilepas, sekaligus mencegah satu penimbangan tercatat dua kali ketika perangkat mengirim ulang datanya?
+
+6. Tujuan dan ruang lingkup
+Tujuan saya adalah mengembangkan aplikasi Android yang terhubung dengan timbangan berbasis Internet of Things, atau IoT. Peternak akan mengisi catatan pemeliharaan melalui aplikasi, sedangkan bobot dan waktu pengukuran akan berasal dari timbangan.
+
+Saya akan mengembangkan cara untuk menyimpan riwayat penggunaan tag dan memeriksa setiap unggahan terhadap riwayat tersebut. Proses pencocokan inilah yang saya maksud dengan rekonsiliasi.
+
+Pengembangan dibatasi pada satu peternakan mitra dan satu timbangan. Manfaat yang saya harapkan adalah peternak bisa menelusuri perubahan bobot seekor domba tanpa harus mencari kembali catatan berdasarkan kode tag lamanya.
+
+7. Penelitian terdahulu
+Dari kajian pustaka di proposal, empat studi ini membantu menjelaskan bagian-bagian dari masalah tadi.
+
+Aisuwarya dan rekan-rekan memperlihatkan fitur penggantian tag pada aplikasi pencatatan sapi. Wardhana dan rekan-rekan menghubungkan timbangan IoT dengan aplikasi pemantauan kambing.
+
+Untuk kondisi jaringan, saya merujuk pada penelitian Savoia dan rekan-rekan mengenai pencatatan ternak secara luring. Sementara itu, Lee dan rekan-rekan membahas cara mengenali permintaan yang dikirim ulang dalam sistem penyimpanan terdistribusi.
+
+Prinsip dari studi terakhir ini relevan karena dua penimbangan bisa menghasilkan angka yang sama. Jadi, untuk mengenali kiriman ulang, sistem perlu mengetahui sesi asalnya.
+
+8. Posisi dan kebaruan penelitian
+Dalam studi aplikasi ternak yang saya telaah, saya belum menemukan laporan pengujian yang mengikuti satu hasil timbang sejak tag lama terbaca sampai datanya diterima setelah tag itu dilepas.
+
+Di situlah saya menempatkan kontribusi penelitian ini. Saya akan menggabungkan identitas domba yang tetap, riwayat pemakaian setiap tag, dan pengenal unik untuk setiap sesi penimbangan.
+
+Untuk menilai rancangan ini, saya akan memeriksa tiga hal. Ke profil mana bobot masuk, apakah bukti pengukurannya masih bisa ditelusuri, dan berapa kali bobot itu tercatat setelah pengiriman ulang.
+
+9. Alur penelitian
+Penelitian ini menggunakan pendekatan pengembangan prototipe dengan pengujian berbasis skenario. Sampai tahap proposal, rancangan alur kerja dan model awal basis data sudah tersedia.
+
+Berikutnya, saya akan merinci kebutuhan peternak menjadi kriteria yang bisa diuji. Misalnya, kebutuhan untuk melihat riwayat setelah tag diganti menentukan data apa yang harus disimpan dan apa yang perlu tampil di aplikasi.
+
+Setelah itu, kami akan menyepakati format pertukaran data, mengembangkan masing-masing komponen, lalu mengintegrasikannya. Pada tahap pengujian, kami akan menelusuri satu sesi dari timbangan sampai hasilnya terlihat di profil domba.
+
+10. Arsitektur sistem dan pembagian tugas
+Pada bagian atas diagram ada dua komponen yang berkomunikasi dengan server. Di kiri, timbangan mengirimkan data sesi. Di kanan, aplikasi peternak mengirimkan permintaan seperti mengganti tag atau membuka riwayat.
+
+Di tengah, server Next.js menerima permintaan tersebut. Untuk menentukan profil tujuan, server memeriksa riwayat penugasan tag di basis data PostgreSQL pada Supabase.
+
+Dalam proyek ini, Lutfi menangani perangkat timbangan, termasuk pembacaan RFID dan pemilihan bobot stabil pada ESP32. Saya menangani aplikasi, layanan pertukaran data atau API, basis data, serta aturan rekonsiliasi. Kami akan menguji bersama apakah hasil yang muncul di timbangan bisa ditelusuri sampai ke aplikasi.
+
+11. Rancangan identitas dan basis data
+Mari kita lihat bagian kiri atas diagram. Profil D1 memiliki identitas tetap. Catatan kesehatan, pakan, dan reproduksi mengacu langsung ke profil tersebut.
+
+Di bawah profil ada riwayat penugasan tag. Setiap penugasan menyimpan kapan sebuah tag mulai digunakan oleh D1 dan kapan penggunaannya berakhir. Dengan begitu, saat tag berganti, sistem masih bisa menjawab pertanyaan, “Siapa yang memakai tag A pada waktu tertentu?”
+
+Sekarang lihat bagian kanan bawah. Setiap sesi memiliki sampel pengukuran dan keputusan pencatatan. Kalau bobot masuk ke riwayat, keputusan itu merujuk ke penugasan tag yang menjadi dasarnya. Hubungan ini memungkinkan saya menelusuri alasan suatu bobot masuk ke D1.
+
+12. Rancangan antarmuka peternak
+Dari sisi peternak, ada dua contoh layar. Di kiri, peternak bisa memastikan bahwa ia sedang membuka D1, melihat tag aktif, lalu memeriksa kode pengganti sebelum menyimpan perubahan.
+
+Di kanan ada contoh riwayat bobot. Misalnya, pada 1 November bobot D1 sebesar 30 kilogram. Empat belas hari kemudian, bobotnya menjadi 31,4 kilogram. Selisihnya 1,4 kilogram, atau sekitar 4,7 persen dari bobot awal. Kalau dibagi 14 hari, rata-rata pertambahannya 100 gram per hari. Angka ini disebut pertambahan bobot badan harian, atau PBBH.
+
+Aplikasi akan mengurutkan data berdasarkan waktu penimbangan. Jadi, hasil lama yang baru masuk tetap menempati tanggal pengukuran yang sesuai.
+
+13. Penggantian RFID pada profil D1
+Sekarang kita kembali ke D1. Saat peternak melepas tag A dan mencatat pelepasannya, sistem menutup masa penggunaan A pada D1. Riwayat penugasan A tetap tersimpan.
+
+Ketika akan memasang tag B, peternak membuka profil D1 dan meminta timbangan memindai tag baru. Server kemudian memeriksa apakah B masih aktif pada domba lain. Jika tersedia, peternak bisa mengonfirmasi pemasangannya pada D1.
+
+Ada satu hal yang perlu diperhatikan di sini. Di antara pelepasan A dan pemasangan B, D1 bisa saja belum memakai tag apa pun. Justru pada jeda itulah kita akan menguji kedatangan P1.
+
+14. Rekonsiliasi unggahan tertunda
+Saat P1 tiba, server menerima kode tag A, identitas sesi, dan waktu pengukuran. Server akan memeriksa kelengkapan dan validitas sesi, lalu mencocokkan waktu ukur dengan riwayat penggunaan A.
+
+Dalam contoh kita, A masih terpasang pada D1 ketika P1 diukur. Jika waktunya dapat dipercaya dan tepat satu penugasan cocok, bobot P1 masuk ke riwayat D1. Jadi, pertanyaan pada awal presentasi tadi bisa dijawab meskipun saat data diterima D1 sudah tidak memakai A.
+
+Lalu bagaimana kalau jam perangkat meragukan, tidak ada penugasan yang cocok, atau ada lebih dari satu kemungkinan pemilik? Server akan menyimpan bukti sesi lengkap beserta alasannya dan menahan bobot itu dari riwayat. Dengan begitu, asal pengukuran masih bisa diperiksa.
+
+15. Pengiriman ulang sesi penimbangan
+Sekarang perhatikan garis putus-putus di tengah diagram. Server sudah menyimpan P1, tetapi bukti simpannya tidak sampai ke timbangan. Dari sisi perangkat, belum ada kepastian bahwa pengiriman berhasil. Karena itu, ESP32 akan mengirim P1 lagi.
+
+Kalau ID sesi dan isinya sama, server menggunakan data yang sudah tersimpan dan mengirimkan kembali bukti simpan. Setelah menerima konfirmasi yang sesuai, perangkat bisa mengeluarkan P1 dari antrean.
+
+Ada juga kemungkinan ID-nya sama tetapi isinya berbeda. Dalam kondisi ini, server mempertahankan data awal dan mencatat konflik untuk diperiksa. Dengan cara ini, satu kiriman ulang bisa dibedakan dari penimbangan baru yang kebetulan menghasilkan bobot sama.
+
+16. Skenario pengujian
+Untuk menguji rancangan tadi, saya menyiapkan empat skenario utama.
+
+Pada skenario pertama, saya akan memasukkan catatan kesehatan, pakan, dan reproduksi ke D1, lalu membuka D1 dan D2 untuk memeriksa apakah ada catatan yang salah masuk. Pada skenario kedua, saya akan mencocokkan bobot akhir dari ESP32 dengan angka di aplikasi untuk sesi yang sama.
+
+Selanjutnya, saya akan menimbang D1 sebelum dan sesudah penggantian tag. Pada skenario terakhir, saya akan menunda unggahan sampai tag A dilepas, lalu mengirim ulang sesi tersebut.
+
+Saya akan membandingkan log perangkat, isi basis data, dan tampilan aplikasi. Dari layar saja, kita sulit membedakan sesi yang sengaja ditahan dan sesi yang belum pernah diterima server.
+
+17. Kriteria penerimaan
+Pada tabel ini, P0 adalah hasil awal yang sudah ada pada D1. P1 adalah hasil saat D1 masih memakai tag A, dan P2 adalah hasil berikutnya setelah D1 memakai tag B.
+
+Saya akan membandingkan dua kondisi. Pada baris pertama, P1 sampai sebelum A dilepas. Pada baris kedua, P1 baru sampai setelah A dilepas dan perangkat mengirimkannya lagi.
+
+Kedua kondisi harus menghasilkan riwayat D1 yang sama, yaitu P0, P1, dan P2, masing-masing satu kali sesuai waktu ukur. Jika P1 hilang, muncul dua kali, atau masuk ke profil lain, skenario tersebut gagal.
+
+Untuk sesi yang harus ditahan, saya juga akan memastikan bukti pengukuran dan alasan penahanannya bisa ditemukan kembali.
+
+18. Jadwal penelitian
+Penelitian ini dijadwalkan dari November 2026 hingga Februari 2027. Tahap awal mencakup studi literatur dan perancangan sistem. Pada Desember, fokus pengembangan ada pada basis data, API, dan antarmuka aplikasi.
+
+Pengerjaan rekonsiliasi berlanjut hingga awal Januari, diikuti integrasi dengan timbangan dan pengujian skenario penggantian tag. Sebelum pengambilan data lapangan, jumlah domba dan pengulangan akan kami tetapkan bersama mitra dan pembimbing.
+
+Tahap akhir mencakup analisis hasil uji dan penyelesaian laporan pada Februari.
+
+19. Penutup
+Untuk menutup presentasi ini, saya ingin kembali ke pertanyaan awal. Ketika peternak membuka profil D1 setelah tag diganti, apakah ia masih bisa melihat riwayat bobot yang tepat?
+
+Melalui penelitian ini, saya akan menguji apakah setiap hasil timbang yang valid bisa ditelusuri ke domba yang benar dan tercatat satu kali, sekalipun datanya datang terlambat atau dikirim ulang.
+
+Demikian pemaparan proposal saya. Terima kasih atas perhatian Bapak dan Ibu. Saya siap menerima pertanyaan dan masukan untuk menyempurnakan rancangan penelitian ini.
+
+Wassalamu’alaikum warahmatullahi wabarakatuh.
