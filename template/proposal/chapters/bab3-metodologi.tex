@@ -4,6 +4,58 @@
 \tikzset{bnode/.style={draw,rounded corners=2pt,fill=white,align=center,font=\small,inner sep=4pt},
 blabel/.style={fill=white,align=center,font=\scriptsize,inner sep=1.5pt}}
 \section{Deskripsi Umum Penelitian}
+\label{sec:b3-deskripsi}
+
+\subsection{Pembagian Tugas}
+\begin{sesudahrevisi}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Muhamad Hafiz Saputra (penulis)} akan mengembangkan aplikasi
+seluler, API Next.js, dan basis data PostgreSQL pada Supabase. Tugas penulis
+mencakup pengelolaan penugasan RFID, penerimaan dan rekonsiliasi unggahan
+penimbangan, serta pengujian perangkat lunak.
+\item \textbf{Lutfi (rekan satu tim)} akan mengembangkan platform timbang
+dan program kendali ESP32 untuk membaca tag dan sensor, menentukan bobot
+stabil, menampilkan hasil, serta menyimpan dan mengirim ulang data timbang.
+\item \textbf{Tugas bersama} mencakup penyepakatan format pesan unggahan dan
+permintaan pindai, tanggapan server, serta pengujian dari timbangan hingga
+hasil tampil pada profil domba.
+\end{itemize}
+\end{sesudahrevisi}
+
+\subsection{Arsitektur Sistem}
+
+\begin{figure}[H]
+\centering
+\setstretch{1}
+\begin{tikzpicture}[scale=.87,transform shape,
+  lingkuppenulis/.style={bnode,fill=blue!8,draw=blue!55!black}]
+\node[bnode,text width=5.35cm] (timbangan) at (-3,0)
+  {\textbf{Timbangan IoT (Lutfi)}\\
+   Sel beban, RFID, inframerah\\
+   ESP32 dan deteksi bobot stabil\\
+   LCD, jam, microSD};
+\node[lingkuppenulis,text width=5.35cm] (aplikasi) at (3,0)
+  {\textbf{Aplikasi seluler}\\Expo / React Native\\
+   Profil, catatan pemeliharaan\\
+   Ganti tag, riwayat bobot};
+\node[lingkuppenulis,text width=5.5cm] (api) at (0,-3.35)
+  {\textbf{Server Next.js}\\API perangkat dan aplikasi\\
+   Pindai dan penerimaan unggahan\\Rekonsiliasi data penimbangan};
+\node[lingkuppenulis,text width=5.5cm] (db) at (0,-5.9)
+  {\textbf{PostgreSQL pada Supabase}\\
+   Profil, riwayat penugasan tag,\\data sesi dan catatan bobot};
+\draw[<->] (timbangan.south) -- node[blabel,right=3pt]
+  {HTTPS\\Unggah dan pindai\\Bukti simpan} (api.north west);
+\draw[<->] (aplikasi.south) -- node[blabel,left=3pt]
+  {HTTPS\\Profil, pindai, riwayat} (api.north east);
+\draw[<->] (api) -- node[blabel,right=3pt] {Baca dan simpan data} (db);
+\node[font=\small,anchor=north] at (0,-6.9)
+  {Kotak biru menunjukkan lingkup pekerjaan penulis (Hafiz)};
+\node[anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-arsitektur-gambar}{}};
+\end{tikzpicture}
+\caption{Hubungan timbangan, server Next.js, basis data, dan aplikasi peternak}
+\label{fig:b3-arsitektur}
+\end{figure}
 
 Penelitian ini berfokus pada pengembangan aplikasi pencatatan domba yang terintegrasi dengan timbangan berbasis \textit{Internet of Things} (IoT). Saat seekor domba ditimbang, peternak memerlukan hasil yang dapat dibaca. Pada penimbangan berikutnya, peternak perlu menemukan hasil sebelumnya untuk melihat perubahan bobot dan menelusuri catatan kesehatan, pemberian pakan, atau reproduksi pada periode yang sama. Aplikasi akan menghimpun hasil timbang dan catatan pemeliharaan pada satu profil yang tetap digunakan sepanjang pemeliharaan domba.
 
@@ -11,25 +63,18 @@ Hubungan antara hasil timbang dan profil perlu dipertahankan ketika peternak men
 
 Satu sesi penimbangan dalam penelitian ini merupakan satu percobaan menimbang seekor domba. Setelah membaca tag, perangkat akan mengukur bobot domba. Ketika hasil pengukuran sudah cukup stabil, perangkat akan menetapkan bobot akhir dan menyimpan data sesi. Ketika jaringan terputus, perangkat tetap dapat menampilkan hasil lokal dan menunda unggahan. Server yang dibangun dengan Next.js menyediakan antarmuka pemrograman aplikasi (API) untuk menerima data timbangan. Server ini memeriksa unggahan dan riwayat penugasan tag sebelum menentukan apakah bobot dapat dicatat pada profil. \hyperlink{b3-arsitektur-gambar}{Gambar~\getrefnumber{fig:b3-arsitektur}} menunjukkan hubungan timbangan dan aplikasi peternak dengan Next.js serta basis data.
 
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}
-\node[bnode,text width=4.3cm] (a) at (0,0) {Timbangan ESP32\\RFID, sensor, LCD, microSD};
-\node[bnode,text width=4.3cm] (b) at (6,0) {Aplikasi peternak\\Profil dan riwayat domba};
-\node[bnode,text width=5.3cm] (api) at (3,-3.1) {Server Next.js\\API perangkat dan aplikasi\\Penerimaan dan rekonsiliasi};
-\node[bnode,text width=5.3cm] (db) at (3,-5.1) {Supabase / PostgreSQL\\Penyimpanan sesi, penugasan, dan keputusan};
-\draw[<->] (a.south) -- node[blabel]{sesi, bukti simpan, pindai} (api.north west);
-\draw[<->] (b.south) -- node[blabel]{profil, pindai, riwayat} (api.north east);
-\draw[<->] (api) -- node[blabel,right]{baca dan simpan data} (db);
-\node[anchor=south,inner sep=0pt] at (current bounding box.north) {\hypertarget{b3-arsitektur-gambar}{}};
-\end{tikzpicture}
-\caption{Hubungan timbangan, server Next.js, basis data, dan aplikasi peternak}
-\label{fig:b3-arsitektur}
-\end{figure}
-
 \hyperlink{b3-arsitektur-gambar}{Gambar~\getrefnumber{fig:b3-arsitektur}} memperlihatkan dua jenis permintaan yang masuk ke server Next.js. Timbangan mengunggah data sesi yang memuat kode tag dan hasil timbang. Aplikasi peternak mengirim permintaan untuk memindai tag, menyimpan penggantian tag, atau membuka riwayat bobot. Saat menerima unggahan, Next.js memeriksa riwayat penugasan di PostgreSQL dan menentukan apakah hasil timbang dapat dicatat pada profil.
 
+\begin{sebelumrevisi}
 Penulis akan mengembangkan aplikasi seluler, basis data, dan server penerima data serta merancang aturan rekonsiliasi dan pengujian perangkat lunak. Rekan satu tim akan mengembangkan platform timbang, program yang berjalan pada ESP32, pembacaan RFID, deteksi keberadaan domba, pemilihan bobot stabil, dan penyimpanan lokal. Keduanya akan menyepakati pertukaran pesan serta menguji sistem dari pembacaan tag hingga penelusuran hasil pada aplikasi.
+\end{sebelumrevisi}
+\begin{sesudahrevisi}
+Penulis akan menentukan format data yang diterima API, termasuk identitas sesi
+dan bukti simpan yang dikembalikan server. Lutfi akan menerapkan format tersebut
+pada program timbangan. Saat integrasi, keduanya akan mencocokkan data yang
+disimpan timbangan dengan data yang diterima server menggunakan identitas sesi
+yang sama.
+\end{sesudahrevisi}
 
 Pengujian bersama akan mengikuti urutan kejadian yang dihadapi peternak. Tim akan membandingkan keadaan ketika hasil timbang sudah tercatat sebelum tag diganti dengan keadaan ketika unggahan dari tag lama baru selesai sesudah penggantian. Perbandingan ini menjadi dasar untuk menilai apakah riwayat bobot pada profil tetap tepat dan apakah setiap hasil yang tertunda masih dapat ditelusuri ke sesi asalnya.
 
@@ -56,7 +101,17 @@ Alur pada \hyperlink{b3-metode-gambar}{Gambar~\getrefnumber{fig:b3-metode}} dapa
 
 \subsection{Analisis Kebutuhan Sistem}
 
+\begin{sebelumrevisi}
 Analisis kebutuhan sistem akan merumuskan fungsi yang diperlukan peternak serta kriteria untuk memeriksanya berdasarkan tiga rumusan masalah pada Bab~1. Pada pencatatan pemeliharaan, peternak menentukan profil tujuan ketika membuka formulir. Pada penimbangan, sistem perlu menentukan profil dari tag yang dibaca perangkat, meskipun tag itu sudah diganti ketika hasil diterima. Dari kedua alur tersebut, tim akan merumuskan kebutuhan berikut sebagai dasar skenario penerimaan.
+\end{sebelumrevisi}
+\begin{sesudahrevisi}
+Analisis kebutuhan sistem akan menerjemahkan dua masalah pada Bab~1 menjadi
+kriteria penerimaan. Penggantian tag perlu mempertahankan riwayat pada profil
+yang sama. Saat penimbangan selesai diunggah setelah koneksi pulih, sistem
+perlu menentukan profil dari kode tag dan waktu ukur. Pengujian catatan
+pemeliharaan dan penimbangan dengan koneksi stabil akan digunakan untuk
+memeriksa fungsi dasar aplikasi sebelum kedua masalah diuji.
+\end{sesudahrevisi}
 \begin{enumerate}
 \item Peternak perlu membuat, mencari, dan memperbarui profil, termasuk ketika domba belum memiliki tag. Setiap catatan pemeliharaan harus dapat ditemukan kembali melalui profil, tanggal kejadian, dan isi yang disimpan.
 \item
@@ -216,7 +271,20 @@ Sebagai contoh penerapan Tabel~\ref{tab:b3-kerja}, rekan satu tim akan menunjukk
 
 Pengujian perangkat lunak akan memeriksa apakah hasil dari timbangan tersimpan sekali dan dapat ditelusuri ke sesi asal. Pada setiap skenario, penguji akan membandingkan profil tujuan, isi riwayat, dan jumlah sesi tersimpan dengan urutan pengukuran, perubahan tag, serta penerimaan unggahan.
 
+\begin{sebelumrevisi}
 Pengujian akan mencakup fungsi aplikasi, pemulihan setelah gangguan, dan alur menyeluruh dari timbangan hingga profil. Setiap kasus akan mencatat kondisi awal, versi aplikasi, versi program ESP32, konfigurasi timbangan, tindakan penguji, hasil aktual, serta keputusan lulus atau gagal. Penguji akan mencocokkan log perangkat, isi basis data, dan tampilan aplikasi jika relevan. Tabel~\ref{tab:b3-uji} memuat empat skenario utama untuk menjawab tiga rumusan masalah. Dua skenario pertama memeriksa rumusan pertama melalui pengujian pencatatan pemeliharaan dan integrasi hasil timbang secara terpisah. D1 dan D2 merupakan dua identitas domba uji, sedangkan A dan B merupakan dua kode tag.
+\end{sebelumrevisi}
+\begin{sesudahrevisi}
+Pengujian akan mencakup fungsi aplikasi, pemulihan setelah gangguan, dan alur
+dari timbangan hingga profil. Penguji akan mencatat kondisi awal, versi
+aplikasi dan program ESP32, konfigurasi timbangan, tindakan, hasil aktual,
+serta keputusan lulus atau gagal pada setiap kasus. Penguji akan mencocokkan
+log perangkat, isi basis data, dan tampilan aplikasi sesuai skenario.
+Pada Tabel~\ref{tab:b3-uji}, dua skenario awal memeriksa fungsi dasar aplikasi.
+Dua skenario berikutnya memeriksa kesinambungan riwayat setelah pergantian tag
+dan pencatatan unggahan tertunda atau berulang. D1 dan D2 adalah identitas dua
+domba uji, sedangkan A dan B adalah dua kode tag.
+\end{sesudahrevisi}
 
 \begin{table}[H]\centering
 \caption{Skenario utama dan kriteria penerimaan untuk empat kebutuhan penelitian}\label{tab:b3-uji}
