@@ -63,9 +63,11 @@ mencakup pengelolaan profil dan catatan pemeliharaan, pencatatan hasil
 timbang IoT yang memenuhi syarat pada profil yang tepat, penggantian tag RFID
 dengan riwayat bobot yang tetap dapat ditelusuri pada profil yang sama, serta
 rekonsiliasi unggahan tertunda dan berulang. Setelah penggantian tag,
-sesi tertunda dari tag lama tetap tersimpan untuk penelusuran di luar
-riwayat bobot resmi. Pengiriman ulang data yang sama tidak menambah catatan
-bobot resmi.
+sesi tertunda dari tag lama yang waktu ukurnya tepercaya dan berada dalam
+interval penugasan tetap dicatat pada profil pemilik penugasan tersebut,
+sedangkan sesi di luar interval atau dengan jam meragukan disimpan untuk
+penelusuran di luar riwayat bobot resmi. Pengiriman ulang data yang sama
+tidak menambah catatan bobot resmi.
 
 \subsection{Perancangan Basis Data}
 Siapkan diagram relasi entitas yang
@@ -99,9 +101,10 @@ pengujian menyeluruh dari timbangan hingga aplikasi.
 Rancang format data sesi, penomoran sampel, pemeriksaan kelengkapan,
 serta konfirmasi penyimpanan kepada perangkat. Jelaskan syarat pencatatan
 bobot resmi berdasarkan keabsahan hasil ukur, kelengkapan data, waktu
-pengukuran yang tepercaya, dan satu penugasan tag yang cocok saat pengukuran
-serta masih aktif. Siapkan diagram urutan yang memperlihatkan waktu
-pengukuran, penggantian tag, penyelesaian unggahan, dan pengiriman ulang.
+pengukuran yang tepercaya, dan tepat satu penugasan tag yang intervalnya
+memuat waktu ukur (meskipun penugasan sudah berakhir saat unggahan tiba).
+Siapkan diagram urutan yang memperlihatkan waktu pengukuran, penggantian tag,
+penyelesaian unggahan, dan pengiriman ulang.
 Gunakan istilah sesi penimbangan untuk satu percobaan menimbang seekor domba
 sesuai SRS. Gambarkan satu rekaman sesi berisi seluruh sampel dan hasil lokal
 yang disimpan dalam satu transaksi. Perlihatkan kapan perangkat menerima
@@ -124,11 +127,12 @@ Aplikasi seluler & Expo dan React Native. &
 Antarmuka peternak untuk profil, catatan pemeliharaan, dan riwayat bobot.
 Cantumkan platform ponsel setelah perangkat uji ditetapkan. \\
 Layanan sisi server & Next.js. &
-Menangani permintaan pindai dan rekonsiliasi data penimbangan.
+Menerima unggahan sesi ESP32, melayani permintaan pindai, menjalankan
+rekonsiliasi, dan menyediakan API aplikasi seluler.
 Cantumkan lingkungan eksekusi dan lokasi penerapan setelah ditetapkan. \\
-Basis data dan API unggahan & Supabase (PostgreSQL) dan Supabase PostgREST melalui HTTPS. &
-PostgreSQL menyimpan rekaman penimbangan. ESP32 mengirim rekaman sesi
-melalui PostgREST. \\
+Basis data & PostgreSQL pada Supabase. &
+Menyimpan profil, penugasan tag, sesi penimbangan, sampel, dan keputusan
+melalui skema privat \texttt{sheep\_recording}. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -185,7 +189,7 @@ Ganti tag A pada D1 dengan B. Timbang kembali dan buka daftar serta grafik D1 (U
 Kedua bobot resmi, masing-masing dari A dan B, tampil pada ID domba yang sama sesuai waktu ukur. \\
 Rekonsiliasi unggahan tertunda &
 Selesaikan unggahan sesi tertunda dari tag A setelah penggantian ke B, lalu kirim ulang (U-14). &
-Sesi lama dapat ditelusuri melalui ID, tag asal, dan alasan penahanan. Unggahan dan pengiriman ulang menghasilkan nol bobot resmi tambahan. \\
+Satu sesi lama tersimpan dengan bukti, dan bobotnya tercatat satu kali pada D1 menurut waktu ukur. Pengiriman ulang menghasilkan nol bobot resmi tambahan. \\
 \bottomrule
 \end{tabularx}
 \end{table}
