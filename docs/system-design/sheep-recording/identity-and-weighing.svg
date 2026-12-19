@@ -58,7 +58,7 @@
     <rect width="7" height="114" rx="3" fill="#285c84" />
     <text x="20" y="33" font-size="20" font-weight="bold" font-family="Consolas, monospace">weighing_passes</text>
     <text x="20" y="65" font-size="15" font-family="Consolas, monospace">PK  pass_id</text>
-    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">FK  batch_id</text>
+    <text x="20" y="93" font-size="15" font-family="Consolas, monospace">FK  scale_id, batch_id?</text>
   </g>
   <g transform="translate(930 400)">
     <rect width="306" height="114" rx="9" fill="white" stroke="#bccdcf" stroke-width="1.5" />
@@ -69,6 +69,6 @@
   </g>
   <rect x="44" y="550" width="1192" height="66" rx="8" fill="#e7eeea" />
   <text x="63" y="578" font-size="17" font-weight="600">Jika unggahan tiba setelah penugasan tag berakhir</text>
-  <text x="63" y="602" font-size="16">Lintasan dan sampel tetap tersimpan. Keputusan merujuk penugasan lama, dan riwayat bobot kedua domba tetap utuh.</text>
+  <text x="63" y="602" font-size="16">Lintasan dan sampel tersimpan. Jika waktu ukur tepercaya berada dalam interval penugasan lama, bobot tercatat pada pemilik lama dan tidak berpindah ke pemilik baru.</text>
   <text x="45" y="644" font-size="14" fill="#405a63">PK = kunci primer   ·   FK = kunci asing   ·   0..1 = opsional   ·   0..n = nol atau lebih   ·   1..n = sedikitnya satu</text>
 </svg>
