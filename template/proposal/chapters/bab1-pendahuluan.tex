@@ -48,6 +48,13 @@ dkk.~(\citeyear{wardhana2026pemantauan}) juga menghubungkan timbangan dengan apl
 yang menyimpan riwayat pakan serta kesehatan.
 Pada sistem berbasis \textit{Internet of Things} (IoT) ini, timbangan mengirim hasil ukur langsung ke aplikasi. Peternak melengkapi profil yang sama dengan mencatat, misalnya, jenis pakan yang diberikan atau tanggal vaksinasi.
 
+Dalam proyek kolaboratif ini, rekan satu tim akan mengembangkan timbangan yang membaca
+tag RFID, menentukan bobot stabil, dan menyimpan hasil secara lokal saat
+koneksi terputus. Penulis akan mengembangkan aplikasi
+seluler, layanan server, dan basis data yang menghubungkan hasil timbang dengan
+profil domba. Keduanya akan menguji apakah hasil yang tampil pada timbangan
+dapat ditelusuri pada profil yang tepat setelah koneksi pulih.
+
 Pengukuran yang terkumpul pada satu individu dapat menjawab pertanyaan yang tidak
 terjawab oleh satu angka timbang, yaitu seberapa besar bobot berubah dan dalam rentang
 waktu berapa lama. Pada domba perah, Decandia dkk.~(\citeyear{decandia2026domba})
@@ -97,7 +104,6 @@ yang mungkin sudah tersimpan. Proses pencocokan ini disebut rekonsiliasi. Ketepa
 proses tersebut menentukan data yang akhirnya muncul pada grafik bobot dan digunakan
 untuk menghitung perkembangan individu.
 
-\begin{sebelumrevisi}
 Sistem penimbangan dan pencatatan ini dikembangkan melalui proyek kolaboratif
 (\textit{capstone}) dua mahasiswa. Rekan satu tim bertanggung jawab atas platform
 timbang, pembacaan tag dan sensor, pemilihan bobot stabil pada mikrokontroler ESP32, serta penyimpanan
@@ -105,12 +111,6 @@ lokal saat jaringan terputus. Penulis bertanggung jawab atas aplikasi seluler, b
 data, layanan permintaan pindai, penerimaan unggahan, dan rekonsiliasi. Kedua anggota akan menyepakati rincian antarmuka
 dan menguji alur dari pembacaan perangkat hingga hasil yang dapat ditemukan kembali pada
 profil.
-\end{sebelumrevisi}
-\begin{sesudahrevisi}
-Proyek kolaboratif (\textit{capstone}) ini menggabungkan timbangan IoT dan
-aplikasi pencatatan agar peternak dapat menelusuri hasil timbang pada profil
-domba. Pembagian tanggung jawab pengembangan dijelaskan pada Subbab~\ref{sec:batasan-bab1}.
-\end{sesudahrevisi}
 
 Pengembangan tersebut berkaitan dengan bidang lingkungan cerdas dalam draf
 peta jalan penelitian 2023--2027 dari DIKE FMIPA UGM~(\citeyear{dike2023petajalan},
@@ -121,39 +121,20 @@ peternak melalui aplikasi. Agar hasil ukur dapat digunakan untuk membaca riwayat
 perangkat lunak perlu menjaga hubungan antara domba, tag yang digunakan, dan waktu
 pengukuran hingga data tersimpan.
 \par
-\begin{sebelumrevisi}
-Kebutuhan itu mendasari perumusan masalah mulai dari
-pencatatan individu sampai penanganan unggahan tertunda dan berulang.
-\end{sebelumrevisi}
-\begin{sesudahrevisi}
 Kebutuhan itu mendasari perumusan masalah tentang kesinambungan identitas
 domba setelah pergantian tag dan pencatatan hasil timbang ketika koneksi tidak
 selalu stabil.
-\end{sesudahrevisi}
 
 \section{Rumusan Masalah}
 
-\begin{sebelumrevisi}
-Penyusunan riwayat per domba memerlukan aplikasi yang menghimpun catatan
-pemeliharaan dan hasil penimbangan dari timbangan IoT pada profil yang sesuai.
-Profil tersebut perlu tetap dapat digunakan setelah peternak mengganti tag RFID.
-Riwayat penugasan tag menjadi dasar bagi server untuk menangani data penimbangan
-yang baru selesai diunggah setelah penugasannya berakhir. Berdasarkan kebutuhan
-tersebut, penelitian ini merumuskan tiga pertanyaan berikut.
+Peternak memerlukan riwayat bobot yang dapat ditelusuri melalui profil domba
+yang sama dari satu penimbangan ke penimbangan berikutnya. Kebutuhan ini
+menjadi penting ketika peternak mengganti tag RFID atau ketika timbangan harus
+menunda pengiriman karena koneksi terputus. Server dapat menerima hasil
+setelah penugasan tag berubah atau menerima lebih dari satu kiriman untuk sesi
+yang sama. Berdasarkan kondisi tersebut, penelitian ini merumuskan dua
+masalah berikut.
 
-\begin{enumerate}
-\setlength{\emergencystretch}{1.5em}
-\item Bagaimana mengembangkan aplikasi seluler yang terintegrasi dengan timbangan
-berbasis IoT agar peternak dapat mencatat dan menelusuri riwayat kesehatan,
-pemberian pakan, reproduksi, dan bobot pada profil domba yang sesuai?
-\item Bagaimana mengelola penggantian tag RFID agar peternak tetap dapat
-menelusuri riwayat bobot melalui profil domba yang sama?
-\item Bagaimana merekonsiliasi data penimbangan yang selesai diunggah setelah
-penugasan tag RFID berakhir agar data tersebut tetap dapat ditelusuri dan
-pengiriman ulang sesi yang sama tidak menghasilkan catatan bobot ganda?
-\end{enumerate}
-\end{sebelumrevisi}
-\begin{sesudahrevisi}
 \begin{enumerate}
 \item Pergantian tag RFID mengubah kode yang terbaca pada timbangan.
 Jika profil domba hanya dikenali melalui kode tag yang sedang dipakai, riwayat
@@ -164,25 +145,22 @@ atau digunakan kembali saat unggahan diterima, hasil timbang berisiko dikaitkan
 dengan profil yang keliru. Pengiriman ulang juga dapat menghasilkan catatan
 bobot ganda.
 \end{enumerate}
-\end{sesudahrevisi}
 
 \section{Batasan Masalah}
 \label{sec:batasan-bab1}
 
-\begin{sebelumrevisi}
-Proyek kolaboratif ini melibatkan pekerjaan di kandang, pengukuran oleh perangkat, dan
-pengolahan data pada aplikasi. Penetapan batas diperlukan agar hasil pengembangan
-penulis dapat dinilai sejak peternak memilih profil hingga hasil ukur tersedia untuk
-penelusuran. Perilaku timbangan dibahas sejauh menentukan masukan yang diterima
-perangkat lunak atau diperlukan untuk menguji integrasi. Dengan dasar tersebut, batasan
-penelitian ditetapkan sebagai berikut.
-\end{sebelumrevisi}
+Lingkup pekerjaan penulis mencakup pengembangan dan pengujian aplikasi seluler,
+layanan server, serta basis data. Penulis akan memeriksa kelengkapan data yang
+diterima server, menentukan profil berdasarkan riwayat penugasan tag pada waktu
+ukur, dan menangani pengiriman ulang sesi yang sama. Penulis akan menguji
+integrasi dengan timbangan yang dikembangkan rekan satu tim. Pengujian
+bersama mencakup penelusuran hasil timbang stabil yang disimpan secara lokal
+dan dikirim ulang setelah koneksi pulih. Keduanya akan mencocokkan data pada
+timbangan dengan data yang tersimpan di server dan riwayat bobot pada aplikasi.
+
 \begin{sesudahrevisi}
-Penulis menangani aplikasi seluler, layanan sisi server, basis data, dan
-pengujian perangkat lunak. Lutfi, rekan satu tim, menangani perangkat keras dan
-program kendali timbangan. Keduanya menyepakati pertukaran data antarkomponen
-dan menguji integrasi dari timbangan hingga profil domba. Pembagian tugas dan
-hubungan antarkomponen dijelaskan pada Subbab~\ref{sec:b3-deskripsi}.
+Subbab~\ref{sec:b3-arsitektur} menjelaskan pembagian tanggung jawab dan hubungan
+antarkomponen yang ditampilkan pada Gambar~\ref{fig:b3-arsitektur}.
 \end{sesudahrevisi}
 
 \begin{enumerate}
@@ -229,24 +207,6 @@ timbang yang masuk ke riwayat bobot untuk setiap sesi.
 
 \section{Tujuan Penelitian}
 
-\begin{sebelumrevisi}
-Penelitian ini bertujuan mengembangkan sistem pencatatan yang memungkinkan peternak
-mengikuti riwayat seekor domba melalui satu profil, dari pencatatan pemeliharaan hingga
-penelusuran hasil penimbangan. Tujuan khusus penelitian ini meliputi:
-\begin{enumerate}
-\item Mengembangkan aplikasi seluler yang terintegrasi dengan timbangan IoT melalui
-server. Aplikasi memungkinkan peternak mengelola profil, mencatat dan menelusuri
-informasi kesehatan, pemberian pakan, dan reproduksi berdasarkan tanggal, serta
-melihat hasil timbang yang memenuhi syarat dan pengukuran yang mendasari
-perubahan bobot individu.
-\item Merancang penyimpanan identitas tetap domba dan riwayat penugasan tag RFID,
-termasuk pemeriksaan ketersediaan tag pengganti, agar riwayat bobot tetap
-terhubung dengan profil yang sama.
-\item Mengembangkan rekonsiliasi berdasarkan riwayat penugasan tag untuk mencatat bobot unggahan tertunda pada profil yang tepat menurut interval penugasan saat pengukuran, menyimpan bukti sesi yang tidak memenuhi syarat, dan mengenali pengiriman
-ulang sesi yang sama agar tidak terbentuk catatan bobot ganda.
-\end{enumerate}
-\end{sebelumrevisi}
-\begin{sesudahrevisi}
 Penelitian ini bertujuan mengembangkan aplikasi pencatatan domba yang
 terintegrasi dengan timbangan IoT. Aplikasi menyajikan catatan pemeliharaan dan
 riwayat bobot pada profil setiap domba. Dua tujuan khusus penelitian adalah
@@ -260,7 +220,6 @@ dikirim ulang akibat gangguan koneksi. Pengujian akan memeriksa ketepatan profil
 berdasarkan penugasan tag pada waktu ukur, penyimpanan bukti sesi yang ditahan,
 dan jumlah catatan bobot yang dihasilkan oleh pengiriman ulang.
 \end{enumerate}
-\end{sesudahrevisi}
 
 Pencapaian tujuan akan diperiksa melalui tugas pencatatan peternak dan
 skenario integrasi timbangan dan aplikasi.
