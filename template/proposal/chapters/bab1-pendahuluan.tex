@@ -16,13 +16,13 @@ Agar catatan itu membentuk riwayat yang utuh, hasil timbang dan catatan vaksinas
 
 Kebutuhan tersebut terlihat ketika peternak ingin menjelaskan kondisi seekor domba
 kepada orang lain.
-Mitra penelitian adalah peternak di Kabupaten Bantul, Daerah Istimewa Yogyakarta, yang memelihara 80 ekor domba Garut. Dalam diskusi tatap muka pada 2 November 2026, mitra menjelaskan bahwa pencatatan dilakukan secara manual di atas kertas. Informasi mengenai kesehatan, pemberian pakan, dan silsilah domba belum dicatat secara rutin.
+Mitra penelitian adalah peternak di Kabupaten Bantul, Daerah Istimewa Yogyakarta, yang memelihara 80 ekor domba lokal Awasi dan Dorper. Dalam diskusi tatap muka pada 2 November 2026, mitra menjelaskan bahwa pencatatan dilakukan secara manual di atas kertas. Informasi mengenai kesehatan, pemberian pakan, dan silsilah domba belum dicatat secara rutin.
 Menurut mitra, ketersediaan riwayat per
 individu akan membantunya menjawab pertanyaan calon pembeli. Jika bobot ditanyakan,
 peternak dapat merujuk pada hasil timbang beserta tanggal pengukurannya. Jika pertanyaan
 beralih pada pemeliharaan, peternak dapat menunjukkan jenis pakan yang pernah diberikan
 atau tanggal dan jenis vaksin sepanjang informasi itu memang tercatat.
-Dengan menyebut tanggal timbang, peternak dapat menjelaskan kapan domba mencapai bobot yang ditanyakan pembeli.
+
 
 Bobot juga muncul sebagai salah satu pertimbangan dalam penelitian mengenai pembelian
 domba. Pada segmen domba potong harian di Kabupaten Garut, Firdausa
@@ -46,7 +46,7 @@ Pada penimbangan kambing, Amrulloh dkk.~(\citeyear{amrulloh2024integrasi}) mengg
 layanan web untuk meneruskan identitas dan bobot ke aplikasi. Wardhana
 dkk.~(\citeyear{wardhana2026pemantauan}) juga menghubungkan timbangan dengan aplikasi
 yang menyimpan riwayat pakan serta kesehatan.
-Pada sistem berbasis \textit{Internet of Things} (IoT) ini, timbangan mengirim hasil ukur langsung ke aplikasi. Peternak melengkapi profil yang sama dengan mencatat, misalnya, jenis pakan yang diberikan atau tanggal vaksinasi.
+Pada sistem berbasis \textit{Internet of Things} (IoT) yang diusulkan, timbangan mengirim hasil ukur ke \textit{server}. Aplikasi menampilkan bobot pada profil domba setelah \textit{server} menentukan profil tujuan. Peternak melengkapi profil yang sama dengan mencatat, misalnya, jenis pakan yang diberikan atau tanggal vaksinasi.
 
 Dalam proyek kolaboratif ini, rekan satu tim akan mengembangkan timbangan yang membaca
 \textit{tag} RFID, menentukan bobot stabil, dan menyimpan hasil secara lokal saat
@@ -81,25 +81,17 @@ Karakus dkk.~(\citeyear{karakus2015tag}) mendokumentasikan
 kehilangan \textit{tag} telinga elektronik pada anak domba selama pengamatan di Turki. Aisuwarya
 dkk.~(\citeyear{aisuwarya2019rfid}) juga memperlihatkan antarmuka penggantian \textit{tag} yang
 hilang pada aplikasi pencatatan sapi.
-Saat memindai \textit{tag} pengganti, peternak perlu tetap dapat melihat bobot terakhir dan tanggal vaksinasi domba itu. Riwayat juga perlu dijaga ketika peternak melepas \textit{tag} menjelang penjualan domba dan kemudian memasangnya pada domba lain. Pada peternakan domba, penjualan ternak berlangsung secara rutin, terutama menjelang hari raya seperti Iduladha, sehingga pelepasan dan pemakaian kembali \textit{tag} dapat terjadi jauh lebih sering dibandingkan kasus kehilangan atau kerusakan \textit{tag}. Jika \textit{tag} yang sama kemudian dipasang pada domba baru, unggahan bobot yang tertunda dari domba sebelumnya berisiko masuk ke profil yang salah apabila \textit{server} hanya memeriksa pemilik \textit{tag} saat ini. Dengan mencocokkan waktu pengukuran terhadap periode penggunaan \textit{tag}, data tertunda tetap diarahkan ke profil domba yang mengenakan \textit{tag} tersebut saat penimbangan dilakukan.
+Saat memindai \textit{tag} pengganti, peternak perlu tetap dapat melihat bobot terakhir dan tanggal vaksinasi domba itu. Menjelang penjualan, peternak dapat melepas \textit{tag} dari seekor domba dan kemudian memasangnya pada domba lain. Jika \textit{tag} yang sama kemudian dipasang pada domba baru, unggahan bobot yang tertunda dari domba sebelumnya berisiko masuk ke profil yang salah apabila \textit{server} hanya memeriksa pemilik \textit{tag} saat ini. Dengan mencocokkan waktu pengukuran terhadap periode penggunaan \textit{tag}, data tertunda tetap diarahkan ke profil domba yang mengenakan \textit{tag} tersebut saat penimbangan dilakukan.
 Oleh
 sebab itu, aplikasi akan menggunakan identitas domba yang tetap pada profil dan
 menyimpan periode penggunaan setiap \textit{tag} pada profil domba. Saat mengganti \textit{tag}, peternak akan memilih profil
-domba yang telah dikenali, meminta pemindaian, memeriksa kode yang tampil, lalu
+domba yang telah dikenali, meminta pemindaian, memeriksa ID \textit{tag} yang tampil, lalu
 menyimpan perubahan. Petunjuk kesiapan timbangan dan hasil pemindaian di layar
 diperlukan agar peternak dapat menyelesaikan tugas itu tanpa harus mengatur sendiri
 komunikasi perangkat IoT.
 
-\baru{Pencatatan penggantian \textit{tag} di aplikasi dan penerimaan data dari timbangan dapat terjadi pada waktu yang berbeda.}
-Gangguan koneksi dapat menyebabkan hasil timbang baru diterima setelah \textit{tag} diganti atau dipasang pada domba lain. Agar hasil tersebut masuk ke riwayat domba yang tepat, \textit{server} perlu mencocokkan kode \textit{tag} dan waktu pengukuran dengan riwayat penggunaan \textit{tag} tersebut. Proses rekonsiliasi ini ditunjukkan pada Gambar~\ref{fig:b3-urutan}.
-
-Sistem penimbangan dan pencatatan ini dikembangkan melalui proyek kolaboratif
-(\textit{capstone}) dua mahasiswa. Rekan satu tim bertanggung jawab atas platform
-timbang, pembacaan \textit{tag} dan sensor, pemilihan bobot stabil pada mikrokontroler ESP32, serta penyimpanan
-lokal saat jaringan terputus. Penulis bertanggung jawab atas aplikasi seluler, basis
-data, layanan permintaan pindai, penerimaan unggahan, dan rekonsiliasi. Kedua anggota akan menyepakati rincian antarmuka
-dan menguji alur dari pembacaan perangkat hingga hasil yang dapat ditemukan kembali pada
-profil.
+Pencatatan penggantian \textit{tag} di aplikasi dan penerimaan data dari timbangan dapat terjadi pada waktu yang berbeda.
+Gangguan koneksi dapat menyebabkan hasil timbang baru diterima setelah \textit{tag} diganti atau dipasang pada domba lain. Agar hasil tersebut masuk ke riwayat domba yang tepat, \textit{server} perlu mencocokkan ID \textit{tag} dan waktu pengukuran dengan riwayat penggunaan \textit{tag} tersebut. Proses rekonsiliasi ini ditunjukkan pada Gambar~\ref{fig:b3-urutan}.
 
 Pengembangan tersebut berkaitan dengan bidang lingkungan cerdas dalam draf
 peta jalan penelitian 2023--2027 dari DIKE FMIPA UGM~(\citeyear{dike2023petajalan},
@@ -119,14 +111,12 @@ selalu stabil.
 Peternak memerlukan riwayat bobot yang dapat ditelusuri melalui profil domba
 yang sama dari satu penimbangan ke penimbangan berikutnya. Kebutuhan ini
 menjadi penting ketika peternak mengganti \textit{tag} RFID atau ketika timbangan harus
-menunda pengiriman karena koneksi terputus. \textit{Server} dapat menerima hasil
-setelah \textit{tag} berpindah ke domba lain, misalnya, atau menerima lebih dari satu kiriman untuk sesi
-yang sama. Berdasarkan kondisi tersebut, penelitian ini merumuskan dua
+menunda pengiriman karena koneksi terputus. Hasil timbang dapat tiba di \textit{server} setelah \textit{tag} dipasang pada domba lain. Jika timbangan mengirim ulang hasil tersebut, \textit{server} juga dapat menerima sesi yang sama lebih dari sekali. Berdasarkan kondisi tersebut, penelitian ini merumuskan dua
 masalah berikut.
 
 \begin{enumerate}
-\item Pergantian \textit{tag} RFID mengubah kode yang terbaca pada timbangan.
-Jika profil domba hanya dikenali melalui kode \textit{tag} yang sedang dipakai, riwayat
+\item Pergantian \textit{tag} RFID mengubah ID \textit{tag} yang terbaca pada timbangan.
+Jika profil domba hanya dikenali melalui ID \textit{tag} yang sedang dipakai, riwayat
 bobot sebelum dan sesudah pergantian berisiko terpisah.
 \item Koneksi antara timbangan dan \textit{server} tidak selalu stabil sehingga data
 penimbangan dapat terlambat diterima atau dikirim ulang. Jika \textit{tag} telah diganti
@@ -153,14 +143,13 @@ antarkomponen yang ditampilkan pada Gambar~\ref{fig:b3-arsitektur}.
 \item Penelitian mencakup satu peternakan mitra, satu timbangan, dan aplikasi Android yang digunakan peternak. Pencatatan
 mencakup profil, kesehatan, pemberian pakan, reproduksi, serta riwayat bobot per
 individu.
-Peternak memasukkan catatan pemeliharaan melalui formulir, sedangkan hasil yang
+Peternak memasukkan catatan pemeliharaan melalui aplikasi, sedangkan hasil yang
 masuk ke riwayat bobot berasal dari timbangan.
 Informasi yang dapat digunakan peternak dalam
-percakapan dengan calon pembeli berada dalam lingkup penelusuran catatan. \textit{Platform} jual
-beli, alur pembeli, dan transaksi berada pada tahap pengembangan lanjutan.
+percakapan dengan calon pembeli berada dalam lingkup penelusuran catatan.
 \item Satu sesi penimbangan adalah satu percobaan menimbang seekor domba. Lintasan fisik
 domba pada platform menjadi konteks pengukuran. ESP32 membentuk identitas sesi setelah
-satu kode \textit{tag} terkonfirmasi dan terus memeriksa sampel dalam sesi yang sama sampai
+satu ID \textit{tag} terkonfirmasi dan terus memeriksa sampel dalam sesi yang sama sampai
 memperoleh bobot stabil. Pengembangan penulis mencakup pertukaran data dengan timbangan,
 basis data, layanan sisi \textit{server}, dan aplikasi seluler.
 \item Perangkat dapat menyelesaikan penimbangan dan menyimpan hasil lokal saat jaringan
@@ -171,7 +160,7 @@ menghasilkan rekaman parsial di layanan. Perangkat mempertahankan salinan lokal 
 memperoleh bukti penyimpanan lengkap.
 \item
 Layanan mencatat hasil timbang satu kali dalam riwayat bobot jika sesi lengkap,
-konsisten, dan valid. Waktu ukur harus tepercaya dan cocok dengan tepat satu periode penggunaan \textit{tag}, sehingga sesi dari \textit{tag} yang kemudian diganti atau dilepas tetap dicatat pada domba yang menggunakan \textit{tag} saat penimbangan. Jika waktu ukur tidak cocok dengan periode penggunaan \textit{tag} mana pun, identitas ambigu, atau waktu ukur meragukan, layanan menyimpan bukti sesi lengkap
+konsisten, dan valid. Bobot dicatat pada profil domba jika ID \textit{tag} dan waktu ukur cocok dengan tepat satu periode penggunaan, termasuk ketika \textit{tag} telah diganti atau dilepas. Jika tidak ada periode yang cocok atau lebih dari satu periode cocok, layanan menyimpan bukti sesi lengkap
 beserta alasannya di luar riwayat bobot.
 Kiriman identik mempertahankan keputusan terdahulu, sedangkan isi yang
 bertentangan pada identitas sesi yang sama ditahan untuk pemeriksaan. Konfirmasi manual
@@ -185,7 +174,7 @@ berada di luar tujuan pengukuran ini.
 \item Pengujian integrasi mencakup perbandingan hasil timbang dengan timbangan acuan,
 pembacaan yang belum stabil, serta kondisi angka tampak stabil ketika domba belum
 sepenuhnya berada di platform. Pada sisi perangkat lunak, skenario meliputi penggantian
-\textit{tag}, periode penggunaan \textit{tag} yang bertumpang tindih, waktu ukur meragukan, permintaan terputus, unggahan tertunda,
+\textit{tag}, periode penggunaan \textit{tag} yang bertumpang tindih, permintaan terputus, unggahan tertunda,
 dan pengiriman ulang.
 Pemeriksaan diarahkan pada bukti yang tersimpan, profil tujuan, dan jumlah hasil
 timbang yang masuk ke riwayat bobot untuk setiap sesi.
@@ -220,9 +209,7 @@ catatan bertanggal pada profil domba untuk menjawab pertanyaan tentang kondisi
 ternak. Saat membaca perubahan bobot, peternak dapat melihat dua pengukuran
 pembanding dan menelusuri catatan pemeliharaan pada rentang waktu yang sama.
 Setelah \textit{tag} diganti, akses ke profil yang sama diharapkan memudahkan peternak
-menemukan kembali riwayat terdahulu. Hasil timbang bertanggal dan catatan
-pemeliharaan juga dapat membantu peternak menjelaskan kondisi domba berdasarkan
-informasi yang tercatat.
+menemukan kembali riwayat terdahulu.
 \item \textbf{Manfaat akademik.} Rancangan identitas tetap dan riwayat penggunaan \textit{tag}
 diharapkan menjadi rujukan bagi pengembangan aplikasi ternak yang perlu
 mempertahankan hubungan antara individu dan pengukuran dari waktu ke waktu.
