@@ -460,8 +460,8 @@ FUNCTION {format.number.series}
     { number empty$
         { series field.or.null }
         { output.state mid.sentence =
-            { "number" }
-            { "Number" }
+            { "nomor" }
+            { "Nomor" }
           if$
           number tie.or.space.connect
           series empty$
@@ -512,8 +512,8 @@ FUNCTION {format.pages}
 { pages empty$
     { "" }
     { pages multi.page.check
-        { "pages" pages n.dashify tie.or.space.connect }
-        { "page" pages tie.or.space.connect }
+        { "hlm." pages n.dashify tie.or.space.connect }
+        { "hlm." pages tie.or.space.connect }
       if$
     }
   if$
